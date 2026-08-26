@@ -9,7 +9,7 @@
     },
     {
       "path": "/api/cron/insights-news",
-      "schedule": "0 */4 * * *"
+      "schedule": "0 1 * * *"
     }
   ],
   "headers": [
