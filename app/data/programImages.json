@@ -1,0 +1,82 @@
+{
+  "formation": {
+    "source": "assets/images/masters/pages/programs/sections/how-programs-begin-transparent-4k-v2.png", "trim": true, "width": 3781, "height": 1405,
+    "fallback": "/images/pages/programs/sections/optimized/program-formation-1280.webp",
+    "avif": [
+      { "src": "/images/pages/programs/sections/optimized/program-formation-768.avif", "width": 768 }, { "src": "/images/pages/programs/sections/optimized/program-formation-1280.avif", "width": 1280 }, { "src": "/images/pages/programs/sections/optimized/program-formation-2560.avif", "width": 2560 }
+    ],
+    "webp": [
+      { "src": "/images/pages/programs/sections/optimized/program-formation-768.webp", "width": 768 }, { "src": "/images/pages/programs/sections/optimized/program-formation-1280.webp", "width": 1280 }, { "src": "/images/pages/programs/sections/optimized/program-formation-2560.webp", "width": 2560 }
+    ]
+  },
+  "governance": {
+    "source": "assets/images/masters/pages/programs/sections/governance-by-design-transparent-4k-v2.png", "trim": true, "width": 2848, "height": 2051,
+    "fallback": "/images/pages/programs/sections/optimized/program-governance-1280.webp",
+    "avif": [
+      { "src": "/images/pages/programs/sections/optimized/program-governance-768.avif", "width": 768 }, { "src": "/images/pages/programs/sections/optimized/program-governance-1280.avif", "width": 1280 }, { "src": "/images/pages/programs/sections/optimized/program-governance-2560.avif", "width": 2560 }
+    ],
+    "webp": [
+      { "src": "/images/pages/programs/sections/optimized/program-governance-768.webp", "width": 768 }, { "src": "/images/pages/programs/sections/optimized/program-governance-1280.webp", "width": 1280 }, { "src": "/images/pages/programs/sections/optimized/program-governance-2560.webp", "width": 2560 }
+    ]
+  },
+  "impact": {
+    "source": "assets/images/masters/pages/programs/sections/evidence-to-impact-transparent-4k-v2.png", "trim": true, "width": 3621, "height": 2071,
+    "fallback": "/images/pages/programs/sections/optimized/program-impact-1280.webp",
+    "avif": [
+      { "src": "/images/pages/programs/sections/optimized/program-impact-768.avif", "width": 768 }, { "src": "/images/pages/programs/sections/optimized/program-impact-1280.avif", "width": 1280 }, { "src": "/images/pages/programs/sections/optimized/program-impact-2560.avif", "width": 2560 }
+    ],
+    "webp": [
+      { "src": "/images/pages/programs/sections/optimized/program-impact-768.webp", "width": 768 }, { "src": "/images/pages/programs/sections/optimized/program-impact-1280.webp", "width": 1280 }, { "src": "/images/pages/programs/sections/optimized/program-impact-2560.webp", "width": 2560 }
+    ]
+  },
+  "sharedWork": {
+    "source": "assets/images/masters/pages/programs/sections/shared-work-transparent-4k-v2.png", "trim": true, "width": 3237, "height": 1987,
+    "fallback": "/images/pages/programs/sections/optimized/program-shared-work-1280.webp",
+    "avif": [
+      { "src": "/images/pages/programs/sections/optimized/program-shared-work-768.avif", "width": 768 }, { "src": "/images/pages/programs/sections/optimized/program-shared-work-1280.avif", "width": 1280 }, { "src": "/images/pages/programs/sections/optimized/program-shared-work-2560.avif", "width": 2560 }
+    ],
+    "webp": [
+      { "src": "/images/pages/programs/sections/optimized/program-shared-work-768.webp", "width": 768 }, { "src": "/images/pages/programs/sections/optimized/program-shared-work-1280.webp", "width": 1280 }, { "src": "/images/pages/programs/sections/optimized/program-shared-work-2560.webp", "width": 2560 }
+    ]
+  },
+  "cardNeurodata": {
+    "source": "assets/images/masters/pages/programs/cards/neurodata-governance-4k.jpg", "width": 3840, "height": 2160, "fallback": "/images/pages/programs/cards/optimized/neurodata-governance-640.webp",
+    "avif": [{ "src": "/images/pages/programs/cards/optimized/neurodata-governance-320.avif", "width": 320 }, { "src": "/images/pages/programs/cards/optimized/neurodata-governance-640.avif", "width": 640 }, { "src": "/images/pages/programs/cards/optimized/neurodata-governance-1280.avif", "width": 1280 }],
+    "webp": [{ "src": "/images/pages/programs/cards/optimized/neurodata-governance-320.webp", "width": 320 }, { "src": "/images/pages/programs/cards/optimized/neurodata-governance-640.webp", "width": 640 }, { "src": "/images/pages/programs/cards/optimized/neurodata-governance-1280.webp", "width": 1280 }]
+  },
+  "cardBiosensing": {
+    "source": "assets/images/masters/pages/programs/cards/ai-biosensing-4k.jpg", "width": 3840, "height": 2160, "fallback": "/images/pages/programs/cards/optimized/ai-biosensing-640.webp",
+    "avif": [{ "src": "/images/pages/programs/cards/optimized/ai-biosensing-320.avif", "width": 320 }, { "src": "/images/pages/programs/cards/optimized/ai-biosensing-640.avif", "width": 640 }, { "src": "/images/pages/programs/cards/optimized/ai-biosensing-1280.avif", "width": 1280 }],
+    "webp": [{ "src": "/images/pages/programs/cards/optimized/ai-biosensing-320.webp", "width": 320 }, { "src": "/images/pages/programs/cards/optimized/ai-biosensing-640.webp", "width": 640 }, { "src": "/images/pages/programs/cards/optimized/ai-biosensing-1280.webp", "width": 1280 }]
+  },
+  "cardDigitalPsychology": {
+    "source": "assets/images/masters/pages/programs/cards/digital-psychology-4k.jpg", "width": 3840, "height": 2160, "fallback": "/images/pages/programs/cards/optimized/digital-psychology-640.webp",
+    "avif": [{ "src": "/images/pages/programs/cards/optimized/digital-psychology-320.avif", "width": 320 }, { "src": "/images/pages/programs/cards/optimized/digital-psychology-640.avif", "width": 640 }, { "src": "/images/pages/programs/cards/optimized/digital-psychology-1280.avif", "width": 1280 }],
+    "webp": [{ "src": "/images/pages/programs/cards/optimized/digital-psychology-320.webp", "width": 320 }, { "src": "/images/pages/programs/cards/optimized/digital-psychology-640.webp", "width": 640 }, { "src": "/images/pages/programs/cards/optimized/digital-psychology-1280.webp", "width": 1280 }]
+  },
+  "cardMultiomics": {
+    "source": "assets/images/masters/pages/programs/cards/multiomics-cognitive-health-4k.jpg", "width": 3840, "height": 2160, "fallback": "/images/pages/programs/cards/optimized/multiomics-cognitive-health-640.webp",
+    "avif": [{ "src": "/images/pages/programs/cards/optimized/multiomics-cognitive-health-320.avif", "width": 320 }, { "src": "/images/pages/programs/cards/optimized/multiomics-cognitive-health-640.avif", "width": 640 }, { "src": "/images/pages/programs/cards/optimized/multiomics-cognitive-health-1280.avif", "width": 1280 }],
+    "webp": [{ "src": "/images/pages/programs/cards/optimized/multiomics-cognitive-health-320.webp", "width": 320 }, { "src": "/images/pages/programs/cards/optimized/multiomics-cognitive-health-640.webp", "width": 640 }, { "src": "/images/pages/programs/cards/optimized/multiomics-cognitive-health-1280.webp", "width": 1280 }]
+  },
+  "cardNeuroRights": {
+    "source": "assets/images/masters/pages/programs/cards/neuro-rights-4k.jpg", "width": 3840, "height": 2160, "fallback": "/images/pages/programs/cards/optimized/neuro-rights-640.webp",
+    "avif": [{ "src": "/images/pages/programs/cards/optimized/neuro-rights-320.avif", "width": 320 }, { "src": "/images/pages/programs/cards/optimized/neuro-rights-640.avif", "width": 640 }, { "src": "/images/pages/programs/cards/optimized/neuro-rights-1280.avif", "width": 1280 }],
+    "webp": [{ "src": "/images/pages/programs/cards/optimized/neuro-rights-320.webp", "width": 320 }, { "src": "/images/pages/programs/cards/optimized/neuro-rights-640.webp", "width": 640 }, { "src": "/images/pages/programs/cards/optimized/neuro-rights-1280.webp", "width": 1280 }]
+  },
+  "cardRobotics": {
+    "source": "assets/images/masters/pages/programs/cards/robotics-embodiment-4k.jpg", "width": 3840, "height": 2160, "fallback": "/images/pages/programs/cards/optimized/robotics-embodiment-640.webp",
+    "avif": [{ "src": "/images/pages/programs/cards/optimized/robotics-embodiment-320.avif", "width": 320 }, { "src": "/images/pages/programs/cards/optimized/robotics-embodiment-640.avif", "width": 640 }, { "src": "/images/pages/programs/cards/optimized/robotics-embodiment-1280.avif", "width": 1280 }],
+    "webp": [{ "src": "/images/pages/programs/cards/optimized/robotics-embodiment-320.webp", "width": 320 }, { "src": "/images/pages/programs/cards/optimized/robotics-embodiment-640.webp", "width": 640 }, { "src": "/images/pages/programs/cards/optimized/robotics-embodiment-1280.webp", "width": 1280 }]
+  },
+  "cardWellbeing": {
+    "source": "assets/images/masters/pages/programs/cards/public-wellbeing-4k.jpg", "width": 3840, "height": 2160, "fallback": "/images/pages/programs/cards/optimized/public-wellbeing-640.webp",
+    "avif": [{ "src": "/images/pages/programs/cards/optimized/public-wellbeing-320.avif", "width": 320 }, { "src": "/images/pages/programs/cards/optimized/public-wellbeing-640.avif", "width": 640 }, { "src": "/images/pages/programs/cards/optimized/public-wellbeing-1280.avif", "width": 1280 }],
+    "webp": [{ "src": "/images/pages/programs/cards/optimized/public-wellbeing-320.webp", "width": 320 }, { "src": "/images/pages/programs/cards/optimized/public-wellbeing-640.webp", "width": 640 }, { "src": "/images/pages/programs/cards/optimized/public-wellbeing-1280.webp", "width": 1280 }]
+  },
+  "cardPolicy": {
+    "source": "assets/images/masters/pages/programs/cards/responsible-innovation-policy-4k.jpg", "width": 3840, "height": 2160, "fallback": "/images/pages/programs/cards/optimized/responsible-innovation-policy-640.webp",
+    "avif": [{ "src": "/images/pages/programs/cards/optimized/responsible-innovation-policy-320.avif", "width": 320 }, { "src": "/images/pages/programs/cards/optimized/responsible-innovation-policy-640.avif", "width": 640 }, { "src": "/images/pages/programs/cards/optimized/responsible-innovation-policy-1280.avif", "width": 1280 }],
+    "webp": [{ "src": "/images/pages/programs/cards/optimized/responsible-innovation-policy-320.webp", "width": 320 }, { "src": "/images/pages/programs/cards/optimized/responsible-innovation-policy-640.webp", "width": 640 }, { "src": "/images/pages/programs/cards/optimized/responsible-innovation-policy-1280.webp", "width": 1280 }]
+  }
+}

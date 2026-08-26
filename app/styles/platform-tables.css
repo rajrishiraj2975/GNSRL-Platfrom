@@ -1,0 +1,119 @@
+.featuredPublication {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.featuredPublication .eyebrow {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+.featuredPublication > svg {
+  padding: 25px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--blue);
+}
+
+.libraryHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 25px;
+  gap: 20px;
+}
+
+.libraryHeading input {
+  min-width: 380px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.publicationTable,
+.comparisonTable {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.publicationRow {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 2fr 0.7fr;
+  align-items: center;
+  min-height: 105px;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--line);
+  gap: 20px;
+}
+
+.publicationHead {
+  min-height: 50px;
+  background: #f4f6f9;
+  color: #536079;
+}
+
+.publicationRow strong,
+.publicationRow a {
+  color: var(--blue);
+}
+
+.publicationRow p {
+  font-size: 12px;
+}
+
+.publicationContext {
+  padding: 40px;
+  border: 1px solid #3b76b6;
+  border-radius: 9px;
+  color: #fff;
+  font-size: 18px;
+  text-align: center;
+}
+
+.citationGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.citationGrid article {
+  min-height: 165px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.citationGrid button {
+  margin: 20px 8px 0 0;
+  padding: 9px 14px;
+  border: 1px solid #8eb6f8;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--blue);
+}
+
+.comparisonTable > div {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  min-height: 62px;
+  align-items: center;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+  gap: 15px;
+}
+
+.faqList {
+  margin-top: 45px;
+}
+
+.faqList details {
+  padding: 15px;
+  border-bottom: 1px solid var(--line);
+}
+
+.faqList summary {
+  cursor: pointer;
+  font-weight: 600;
+}

@@ -1,0 +1,36 @@
+{
+  "connectedExpertise": {
+    "source": "assets/images/masters/pages/domains/sections/connected-expertise-matrix-4k-transparent-v2.png",
+    "trim": true,
+    "width": 3637,
+    "height": 952,
+    "fallback": "/images/pages/domains/sections/optimized/domains-connected-expertise-1280.webp",
+    "avif": [
+      { "src": "/images/pages/domains/sections/optimized/domains-connected-expertise-768.avif", "width": 768 },
+      { "src": "/images/pages/domains/sections/optimized/domains-connected-expertise-1280.avif", "width": 1280 },
+      { "src": "/images/pages/domains/sections/optimized/domains-connected-expertise-2560.avif", "width": 2560 }
+    ],
+    "webp": [
+      { "src": "/images/pages/domains/sections/optimized/domains-connected-expertise-768.webp", "width": 768 },
+      { "src": "/images/pages/domains/sections/optimized/domains-connected-expertise-1280.webp", "width": 1280 },
+      { "src": "/images/pages/domains/sections/optimized/domains-connected-expertise-2560.webp", "width": 2560 }
+    ]
+  },
+  "expertiseOutputs": {
+    "source": "assets/images/masters/pages/domains/sections/from-expertise-to-outputs-knowledge-bridge-4k-transparent-v2.png",
+    "trim": true,
+    "width": 3654,
+    "height": 1022,
+    "fallback": "/images/pages/domains/sections/optimized/domains-expertise-outputs-1280.webp",
+    "avif": [
+      { "src": "/images/pages/domains/sections/optimized/domains-expertise-outputs-768.avif", "width": 768 },
+      { "src": "/images/pages/domains/sections/optimized/domains-expertise-outputs-1280.avif", "width": 1280 },
+      { "src": "/images/pages/domains/sections/optimized/domains-expertise-outputs-2560.avif", "width": 2560 }
+    ],
+    "webp": [
+      { "src": "/images/pages/domains/sections/optimized/domains-expertise-outputs-768.webp", "width": 768 },
+      { "src": "/images/pages/domains/sections/optimized/domains-expertise-outputs-1280.webp", "width": 1280 },
+      { "src": "/images/pages/domains/sections/optimized/domains-expertise-outputs-2560.webp", "width": 2560 }
+    ]
+  }
+}

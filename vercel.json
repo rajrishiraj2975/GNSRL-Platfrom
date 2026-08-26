@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "NITRO_PRESET=vercel npm run build",
+  "crons": [
+    {
+      "path": "/api/cron/email",
+      "schedule": "0 1 * * *"
+    },
+    {
+      "path": "/api/cron/insights-news",
+      "schedule": "0 */4 * * *"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    }
+  ]
+}

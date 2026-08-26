@@ -1,0 +1,22 @@
+{
+  "purpose": {
+    "source": "assets/images/masters/pages/membership/sections/membership-purpose-transparent-4k.png", "trim": true, "width": 3695, "height": 2095, "fallback": "/images/pages/membership/sections/optimized/membership-purpose-1280.webp",
+    "avif": [{ "src": "/images/pages/membership/sections/optimized/membership-purpose-768.avif", "width": 768 }, { "src": "/images/pages/membership/sections/optimized/membership-purpose-1280.avif", "width": 1280 }, { "src": "/images/pages/membership/sections/optimized/membership-purpose-2560.avif", "width": 2560 }],
+    "webp": [{ "src": "/images/pages/membership/sections/optimized/membership-purpose-768.webp", "width": 768 }, { "src": "/images/pages/membership/sections/optimized/membership-purpose-1280.webp", "width": 1280 }, { "src": "/images/pages/membership/sections/optimized/membership-purpose-2560.webp", "width": 2560 }]
+  },
+  "experience": {
+    "source": "assets/images/masters/pages/membership/sections/membership-experience-transparent-4k.png", "trim": true, "width": 3767, "height": 2082, "fallback": "/images/pages/membership/sections/optimized/membership-experience-1280.webp",
+    "avif": [{ "src": "/images/pages/membership/sections/optimized/membership-experience-768.avif", "width": 768 }, { "src": "/images/pages/membership/sections/optimized/membership-experience-1280.avif", "width": 1280 }, { "src": "/images/pages/membership/sections/optimized/membership-experience-2560.avif", "width": 2560 }],
+    "webp": [{ "src": "/images/pages/membership/sections/optimized/membership-experience-768.webp", "width": 768 }, { "src": "/images/pages/membership/sections/optimized/membership-experience-1280.webp", "width": 1280 }, { "src": "/images/pages/membership/sections/optimized/membership-experience-2560.webp", "width": 2560 }]
+  },
+  "journey": {
+    "source": "assets/images/masters/pages/membership/sections/membership-journey-transparent-4k.png", "trim": true, "width": 3715, "height": 1190, "fallback": "/images/pages/membership/sections/optimized/membership-journey-1280.webp",
+    "avif": [{ "src": "/images/pages/membership/sections/optimized/membership-journey-768.avif", "width": 768 }, { "src": "/images/pages/membership/sections/optimized/membership-journey-1280.avif", "width": 1280 }, { "src": "/images/pages/membership/sections/optimized/membership-journey-2560.avif", "width": 2560 }],
+    "webp": [{ "src": "/images/pages/membership/sections/optimized/membership-journey-768.webp", "width": 768 }, { "src": "/images/pages/membership/sections/optimized/membership-journey-1280.webp", "width": 1280 }, { "src": "/images/pages/membership/sections/optimized/membership-journey-2560.webp", "width": 2560 }]
+  },
+  "ready": {
+    "source": "assets/images/masters/pages/membership/sections/membership-ready-transparent-4k.png", "trim": true, "width": 2107, "height": 2119, "fallback": "/images/pages/membership/sections/optimized/membership-ready-1280.webp",
+    "avif": [{ "src": "/images/pages/membership/sections/optimized/membership-ready-768.avif", "width": 768 }, { "src": "/images/pages/membership/sections/optimized/membership-ready-1280.avif", "width": 1280 }, { "src": "/images/pages/membership/sections/optimized/membership-ready-2560.avif", "width": 2560 }],
+    "webp": [{ "src": "/images/pages/membership/sections/optimized/membership-ready-768.webp", "width": 768 }, { "src": "/images/pages/membership/sections/optimized/membership-ready-1280.webp", "width": 1280 }, { "src": "/images/pages/membership/sections/optimized/membership-ready-2560.webp", "width": 2560 }]
+  }
+}

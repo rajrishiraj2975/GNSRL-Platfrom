@@ -1,0 +1,80 @@
+.systemSection {
+  padding-block: 76px 80px;
+  background:
+    radial-gradient(circle at 72% 58%, rgb(18 104 243 / 10%), transparent 38%),
+    #01071f;
+  color: #fff;
+}
+
+.systemSectionInner {
+  display: block;
+}
+
+.systemIntroduction h2 {
+  max-width: 980px;
+  color: #fff;
+  font-size: clamp(38px, 4.2vw, 58px);
+  letter-spacing: -0.035em;
+}
+
+.systemIntroduction p {
+  max-width: 900px;
+  color: #c7d6ea;
+  font-size: 18px;
+}
+
+.systemJourney {
+  position: relative;
+  margin-top: 32px;
+  background: #01071f;
+}
+
+.systemJourney::after {
+  position: absolute;
+  inset: -2px;
+  background:
+    linear-gradient(90deg, #01071f 0%, transparent 7%, transparent 93%, #01071f 100%),
+    linear-gradient(180deg, #01071f 0%, transparent 8%, transparent 90%, #01071f 100%);
+  content: "";
+  pointer-events: none;
+}
+
+.systemJourneyImage {
+  display: block;
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.systemMilestones {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 18px 2.5% 0;
+  color: #d8e6f7;
+  font-family: Outfit, Inter, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.systemMilestones span:last-child {
+  color: var(--orange);
+}
+
+.systemImageFrame {
+  overflow: hidden;
+  border-radius: 10px;
+  background: #00152f;
+  box-shadow: 0 12px 30px rgb(0 24 56 / 12%);
+}
+
+.systemImageFrame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2035 / 774;
+  object-fit: cover;
+}

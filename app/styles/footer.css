@@ -1,0 +1,123 @@
+.callToAction {
+  border-bottom: 1px solid #2264a3;
+  background: #001b3a;
+  color: #fff;
+}
+
+.callToActionInner {
+  display: flex;
+  align-items: center;
+  height: 105px;
+  gap: 25px;
+}
+
+.callToAction h2 {
+  margin-right: auto;
+  font-size: 23px;
+}
+
+.pulse {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 72px;
+  color: var(--orange);
+}
+
+.pulse svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.pulseLine {
+  fill: none;
+  stroke: var(--orange);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.pulseRunner {
+  fill: #ffad33;
+  filter: drop-shadow(0 0 5px #ff9300) drop-shadow(0 0 10px rgb(255 147 0 / 72%));
+}
+
+.siteFooter {
+  padding: 20px 0 24px;
+  background: #00172f;
+  color: #fff;
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: 2.2fr 4fr;
+  gap: 32px;
+}
+
+.footerNavigation {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.footerLinkArea {
+  min-width: 0;
+}
+
+.footerLinkArea > .socialLinks {
+  margin-top: 8px;
+}
+
+.footerBrand h2 {
+  font-size: 31px;
+}
+
+.footerBrand strong {
+  font-size: 13px;
+}
+
+.footerBrand p {
+  max-width: 245px;
+  color: #d5deea;
+  font-size: 11.5px;
+}
+
+.socialLinks {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  gap: 10px;
+}
+
+.socialIconButton {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #5f7490;
+  border-radius: 5px;
+  color: #fff;
+  transition: border-color 160ms ease, color 160ms ease,
+    transform 160ms ease;
+}
+
+.socialIconButton:hover,
+.socialIconButton:focus-visible {
+  border-color: var(--orange);
+  color: var(--orange);
+  outline: none;
+  transform: translateY(-2px);
+}
+
+.footerColumn {
+  display: flex;
+  flex-direction: column;
+  font-size: 11.5px;
+  gap: 6px;
+}
+
+.footerColumn a {
+  color: #dbe4f1;
+}

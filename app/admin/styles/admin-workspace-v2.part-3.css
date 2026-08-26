@@ -1,0 +1,326 @@
+@media (max-width: 1020px) {
+  .accountProfileGrid { grid-template-columns: 1fr; }
+  .socialEditorGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .permissionSwitchGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .adminDataHeader,
+  .adminDataTable > article { grid-template-columns: 52px minmax(160px, 1.4fr) .7fr .75fr .5fr 78px; }
+}
+
+@media (max-width: 900px) {
+  .adminLayout,
+  .adminLayout.sidebarCollapsed { display: grid; height: auto; min-height: 100dvh; grid-template-columns: 1fr; overflow: visible; }
+  .adminSidebar { position: relative; height: auto; min-height: 0; }
+  .adminSidebar nav { max-height: 290px; }
+  .adminMainPane { height: auto; min-height: 100dvh; grid-template-rows: 58px auto; overflow: visible; }
+  .adminWorkspace { overflow: visible; }
+}
+
+@media (max-width: 680px) {
+  .adminTopbar { padding-inline: 13px; }
+  .adminTopbarContext span,
+  .adminAccountButton > span { display: none; }
+  .adminAccountButton { width: 38px; padding: 0; justify-content: center; }
+  .adminAccountButton > svg:last-child { display: none; }
+  .adminUtilityPopover { position: fixed; top: 62px; right: 12px; width: min(330px, calc(100vw - 24px)); }
+  .adminWorkspace { padding: 22px 14px 34px; }
+  .adminPanelHeading { align-items: flex-start; }
+  .adminPanelHeading h1 { font-size: 25px; }
+  .contentEditorColumns,
+  .accountChangeStack,
+  .saEmailChoices,
+  .permissionSwitchGrid,
+  .approvalScopeGrid,
+  .roleSelector { grid-template-columns: 1fr; }
+  .accountChangeStack form:last-child,
+  .accountChangeStack .saEmailSelectionForm { grid-column: auto; }
+  .adminDataHeader { display: none; }
+  .adminDataTable > article { grid-template-columns: 44px minmax(0, 1fr) 68px; }
+  .adminDataTable > article > :nth-child(3),
+  .adminDataTable > article > :nth-child(4),
+  .adminDataTable > article > :nth-child(5) { display: none; }
+  .passwordResetTable > article { grid-template-columns: minmax(0, 1fr) 130px; }
+  .passwordResetTable > article > :nth-child(2),
+  .passwordResetTable > article > :nth-child(3),
+  .passwordResetTable > article > :nth-child(4) { display: none; }
+}
+
+@media (max-width: 900px) {
+  .membershipIdCompactForm,
+  .emailMessageForm,
+  .emailPurposeWorkspace,
+  .compactRoleForm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .memberDomainChoices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .membershipIdCompactForm,
+  .emailMessageForm,
+  .emailPurposeWorkspace,
+  .emailPurposeForm,
+  .compactRoleForm,
+  .memberDomainChoices,
+  .roleDetailSummary { grid-template-columns: 1fr; }
+  .membershipIdCompactForm > *,
+  .emailMessageForm > *,
+  .compactRoleForm > * { grid-column: auto !important; }
+}
+
+/* Admin workflow standards: compact tabbed workspaces and row-first records. */
+.adminSubTabs button small { margin-left: 7px; color: inherit; font-size: 9px; }
+
+.membershipApplicationTable > .adminDataHeader,
+.membershipApplicationTable > article { grid-template-columns: minmax(190px, 1.5fr) 1fr .75fr .65fr .65fr 78px; }
+
+.membershipApplicationTable strong small,
+.partnerDataTable strong small { display: block; margin-top: 3px; color: #718198; font-weight: 500; }
+
+.adminIconButton { display: inline-grid; width: 34px; height: 34px; place-items: center; border: 1px solid #d7e1ee; border-radius: 6px; background: #fff; color: #1268f3; cursor: pointer; }
+
+.adminIconButton svg { width: 16px; }
+
+/* Shared text-action system. Icon-only table controls and navigation tabs remain separate. */
+.adminActionButton,
+.adminWorkspace :is(
+  .membershipApplicationViewerHead,
+  .approvalActions,
+  .memberProfileEditorHeading,
+  .memberProfileActions,
+  .adminEditorTitle,
+  .adminRecordViewer > header,
+  .rolePermissionActions,
+  .partnerAdminToolbar,
+  .contactEditorHeading,
+  .membershipBuilderActions,
+  .partnerRecordEditor .adminRowActions
+) :is(button, a):not(.adminIconButton):not(.adminRecordWorkspaceTab),
+.adminWorkspace :is(
+  .adminSettingsForm,
+  .contentWorkflowEditor,
+  .insightEditor,
+  .legalTabbedEditor
+) > button,
+.adminWorkspace :is(
+  .contactSaveButton,
+  .membershipSaveForm,
+  .partnerCategoryEditor > button,
+  .socialEditorGrid article > button
+) {
+  display: inline-flex;
+  min-width: 112px;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 14px;
+  border: 1px solid #1268f3;
+  border-radius: 7px;
+  background: #1268f3;
+  box-shadow: 0 6px 14px rgb(18 104 243 / 12%);
+  color: #fff;
+  cursor: pointer;
+  font: 650 10px/1.2 Manrope, sans-serif;
+  gap: 7px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.adminActionButton svg,
+.adminWorkspace :is(
+  .membershipApplicationViewerHead,
+  .approvalActions,
+  .memberProfileEditorHeading,
+  .memberProfileActions,
+  .adminEditorTitle,
+  .adminRecordViewer > header,
+  .rolePermissionActions,
+  .partnerAdminToolbar,
+  .contactEditorHeading,
+  .membershipBuilderActions,
+  .partnerRecordEditor .adminRowActions
+) :is(button, a):not(.adminIconButton) svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  stroke-width: 2;
+}
+
+.adminActionButton:hover,
+.adminWorkspace :is(
+  .membershipApplicationViewerHead,
+  .approvalActions,
+  .memberProfileEditorHeading,
+  .memberProfileActions,
+  .adminEditorTitle,
+  .adminRecordViewer > header,
+  .rolePermissionActions,
+  .partnerAdminToolbar,
+  .contactEditorHeading,
+  .membershipBuilderActions,
+  .partnerRecordEditor .adminRowActions
+) :is(button, a):not(.adminIconButton):hover,
+.adminWorkspace :is(
+  .adminSettingsForm,
+  .contentWorkflowEditor,
+  .insightEditor,
+  .legalTabbedEditor
+) > button:hover,
+.adminWorkspace :is(
+  .contactSaveButton,
+  .membershipSaveForm,
+  .partnerCategoryEditor > button,
+  .socialEditorGrid article > button
+):hover {
+  border-color: #0c56cb;
+  background: #0c56cb;
+  box-shadow: 0 8px 18px rgb(18 104 243 / 18%);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.adminWorkspace :is(.adminActionSecondary, button.secondary, a.secondaryButton) {
+  border-color: #c8d6e6;
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(20 49 82 / 7%);
+  color: #1d4f83;
+}
+
+.adminWorkspace :is(.adminActionSecondary, button.secondary, a.secondaryButton):hover {
+  border-color: #ff9c15;
+  background: #fff9ef;
+  box-shadow: 0 7px 16px rgb(255 156 21 / 15%);
+  color: #b85d00;
+}
+
+.adminWorkspace .adminActionReview {
+  min-width: 148px;
+  border-color: #ff9c15;
+  background: #fff8eb;
+  box-shadow: 0 6px 16px rgb(255 156 21 / 13%);
+  color: #a95500;
+}
+
+.adminWorkspace .adminActionReview:hover {
+  border-color: #ee8700;
+  background: #ff9c15;
+  box-shadow: 0 8px 18px rgb(255 156 21 / 22%);
+  color: #071731;
+}
+
+.adminWorkspace :is(.adminActionDanger, button.dangerButton) {
+  border-color: #e8bcbc;
+  background: #fff5f5;
+  box-shadow: none;
+  color: #a52a2a;
+}
+
+.adminWorkspace :is(.adminActionDanger, button.dangerButton):hover {
+  border-color: #b73333;
+  background: #b73333;
+  box-shadow: 0 8px 18px rgb(183 51 51 / 16%);
+  color: #fff;
+}
+
+.adminActionButton:focus-visible,
+.adminWorkspace button:focus-visible,
+.adminWorkspace a:focus-visible {
+  outline: 3px solid rgb(255 156 21 / 30%);
+  outline-offset: 2px;
+}
+
+.adminActionButton:disabled,
+.adminWorkspace :is(
+  .approvalActions,
+  .memberProfileActions,
+  .adminEditorTitle,
+  .rolePermissionActions,
+  .partnerAdminToolbar,
+  .contactEditorHeading
+) button:disabled,
+.adminWorkspace :is(.adminSettingsForm, .contentWorkflowEditor, .insightEditor, .legalTabbedEditor) > button:disabled {
+  cursor: not-allowed;
+  opacity: .48;
+  transform: none;
+}
+
+.membershipApplicationViewer,
+.contactReplyEditor,
+.partnerRecordEditor { position: relative; margin-top: 18px; padding: 20px; border: 1px solid #d7e1ee; border-radius: 10px; background: #fff; box-shadow: 0 18px 40px rgb(15 42 75 / 8%); }
+
+.membershipApplicationViewerHead,
+.contactReplyEditor > header,
+.partnerRecordEditor > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+
+.membershipApplicationViewerHead > div:last-child,
+.contactReplyEditor > header > div:last-child { display: flex; gap: 8px; }
+
+.membershipApplicationViewerHead h2,
+.contactReplyEditor h2,
+.partnerRecordEditor h2 { margin: 3px 0; font-size: 20px; }
+
+.membershipReviewTabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 16px; gap: 12px; }
+
+.membershipReviewTabs article { padding: 14px; border: 1px solid #e0e8f2; border-radius: 8px; background: #f9fbfe; }
+
+.membershipReviewTabs header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+
+.membershipReviewTabs header small { display: block; max-width: 320px; color: #718198; }
+
+.membershipReviewTabs header label { display: flex; color: #1f5eaa; font-size: 10px; font-weight: 700; gap: 5px; }
+
+.membershipReviewTabs dl { display: grid; margin: 12px 0 0; gap: 7px; }
+
+.membershipReviewTabs dl div { display: grid; grid-template-columns: minmax(100px, .8fr) 1.4fr; gap: 10px; }
+
+.membershipReviewTabs dt { color: #718198; font-size: 10px; font-weight: 700; }
+
+.membershipReviewTabs dd { margin: 0; color: #223b5b; font-size: 11px; }
+
+.membershipReviewNotes { display: grid; margin-top: 14px; color: #284366; font-size: 11px; font-weight: 700; gap: 6px; }
+
+.membershipReviewNotes textarea,
+.contactReplyEditor textarea { width: 100%; padding: 10px; border: 1px solid #d4deeb; border-radius: 6px; resize: vertical; font: inherit; }
+
+.memberTableHeader,
+.memberTable article { grid-template-columns: 42px 1fr 1.25fr .72fr .72fr .72fr .9fr 120px !important; }
+
+.memberEditButton small { display: block; color: #c76800; font-size: 8px; }
+
+.membershipBuilderSection { display: none; }
+
+.membershipBuilderSection.active { display: block; }
+
+.membershipBuilderTabs { overflow-x: auto; scrollbar-width: none; }
+
+.membershipBuilderTabs::-webkit-scrollbar { display: none; }
+
+.adminRichTextField { display: grid; color: #284366; font-size: 11px; font-weight: 700; gap: 6px; }
+
+.adminRichTextToolbar { display: flex; flex-wrap: wrap; padding: 5px; border: 1px solid #d5dfec; border-bottom: 0; border-radius: 7px 7px 0 0; background: #f6f9fd; gap: 3px; }
+
+.adminRichTextToolbar button { display: grid; width: 30px; height: 28px; place-items: center; border: 0; border-radius: 4px; background: transparent; color: #3a5576; cursor: pointer; }
+
+.adminRichTextToolbar button:hover { background: #e7f0fc; color: #c76800; }
+
+.adminRichTextToolbar svg { width: 15px; }
+
+.adminRichTextSurface { overflow: auto; padding: 11px; border: 1px solid #d5dfec; border-radius: 0 0 7px 7px; background: #fff; color: #1d3554; outline: none; font: 400 12px/1.6 Inter, sans-serif; }
+
+.adminRichTextSurface :is(ul,ol) { margin: 8px 0; padding-left: 24px; }
+
+.adminRichTextSurface :is(ul,ol) :is(ul,ol) { margin: 4px 0; padding-left: 24px; }
+
+.adminRichTextSurface ul { list-style: disc outside; }
+
+.adminRichTextSurface ul ul { list-style-type: circle; }
+
+.adminRichTextSurface ul ul ul { list-style-type: square; }
+
+.adminRichTextSurface ol { list-style: decimal outside; }
+
+.adminRichTextSurface ol ol { list-style-type: lower-alpha; }
+
+.adminRichTextSurface ol ol ol { list-style-type: lower-roman; }
+
+.adminRichTextSurface li { display: list-item; }
+
+.adminRichTextSurface h1 { margin: 20px 0 10px; color: #1c3557; font: 650 22px/1.2 Manrope, sans-serif; }

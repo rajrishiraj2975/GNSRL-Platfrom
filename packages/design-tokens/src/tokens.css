@@ -1,0 +1,18 @@
+:root {
+  --gnsrl-font-display: "Manrope Variable", Manrope, Inter, sans-serif;
+  --gnsrl-font-body: "Inter Variable", Inter, "Segoe UI", sans-serif;
+  --gnsrl-font-size-body-desktop: 16px;
+  --gnsrl-font-size-body-mobile: 15px;
+  --gnsrl-font-size-hero-desktop: 48px;
+  --gnsrl-font-size-hero-mobile: 36px;
+  --gnsrl-font-size-section-desktop: 36px;
+  --gnsrl-font-size-section-mobile: 32px;
+  --gnsrl-color-eyebrow: #ffb24a;
+  --gnsrl-color-ink: #071731;
+  --gnsrl-color-muted: #536079;
+  --gnsrl-color-dark: #00152d;
+  --gnsrl-content-max-width: 1180px;
+  --gnsrl-admin-control-height: 42px;
+  --gnsrl-admin-compact-action-size: 34px;
+  --gnsrl-admin-control-radius: 7px;
+}

@@ -1,0 +1,329 @@
+.memberOrderActions button:disabled {
+  cursor: not-allowed;
+  opacity: .35;
+}
+
+.memberRegistrationEmail small { color: #718198; font-size: 9px; font-weight: 500; }
+
+.memberActivationSwitch {
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  padding: 6px 9px;
+  border: 1px solid #d9e3ef;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #53677f;
+  cursor: pointer;
+  gap: 9px;
+}
+
+.memberActivationSwitch > span { display: grid; color: inherit; font-size: 10px; font-weight: 800; letter-spacing: 0; }
+.memberActivationSwitch small { color: #718198; font-size: 8px; font-weight: 500; }
+
+.memberActivationSwitch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.memberActivationSwitch > i {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  flex: 0 0 36px;
+  border-radius: 999px;
+  background: #a9b5c4;
+  transition: background .18s ease;
+}
+
+.memberActivationSwitch > i::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(7 23 49 / 28%);
+  content: "";
+  transition: transform .18s ease;
+}
+
+.memberActivationSwitch.active { border-color: #b7dfc4; background: #f0faf3; color: #16843b; }
+.memberActivationSwitch.active > i { background: #22a447; }
+.memberActivationSwitch.active > i::after { transform: translateX(16px); }
+.memberActivationSwitch:has(input:focus-visible) { outline: 2px solid rgb(18 104 243 / 35%); outline-offset: 2px; }
+.memberActivationSwitch:has(input:disabled) { cursor: not-allowed; opacity: .55; }
+
+.memberAdminRoles { display: flex; flex-wrap: wrap; gap: 4px; }
+
+.memberAdminRoles small,
+.memberLoginState {
+  display: inline-flex;
+  width: fit-content;
+  padding: 4px 7px;
+  border-radius: 999px;
+  background: #eef2f7;
+  color: #53677f;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.memberLoginState.active { background: #e6f7eb; color: #16843b; }
+.memberListStatus { display: inline-flex; align-items: center; color: #38516f; font-size: 10px; font-weight: 800; gap: 7px; }
+.memberInactiveDetail { overflow: hidden; color: #687b95; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+
+.memberOrderActions svg {
+  width: 15px;
+  height: 15px;
+}
+
+.memberPlacementFields legend {
+  width: 100%;
+  margin: 0 0 6px;
+  color: #c46f00;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.memberPlacementFields label,
+.memberPlacementCode {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  color: #284366;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.memberPlacementFields :is(input, select) {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 1px solid #cbd8e8;
+  border-radius: 7px;
+  background: #fff;
+  color: #071731;
+  font: inherit;
+}
+
+.memberPlacementFields :is(input, select):disabled {
+  background: #edf2f8;
+  color: #7b8ba0;
+}
+
+.memberPlacementFields small,
+.memberPlacementCode small {
+  color: #687b95;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.memberPlacementCode strong {
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  padding: 7px 10px;
+  border: 1px solid #bad0ed;
+  border-radius: 7px;
+  background: #eaf2ff;
+  color: #1268f3;
+  font-size: 13px;
+}
+
+.approvalForm .memberPlacementFields,
+.memberApprovalPositionNote {
+  grid-column: 1 / -1;
+}
+
+.memberApprovalPositionNote {
+  margin: -4px 0 0;
+  color: #687b95;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.memberImageUpload {
+  position: relative;
+}
+
+.memberImageUpload input {
+  position: absolute;
+  width: 1px !important;
+  height: 1px;
+  opacity: 0;
+}
+
+.memberImageUpload span {
+  display: grid;
+  min-height: 43px;
+  place-items: center;
+  border: 1px dashed #91a8c7;
+  border-radius: 6px;
+  background: #f7faff;
+  color: #1268f3;
+  cursor: pointer;
+}
+
+@media (max-width: 1180px) {
+  .memberProfileFields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .memberProfileLowerGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.memberProfileVisibility {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.memberProfileVisibility label {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  padding: 14px;
+  border: 1px solid #dce5f1;
+  border-radius: 8px;
+}
+
+.memberProfileVisibility input {
+  width: 18px;
+  height: 18px;
+  grid-row: 1 / 3;
+  accent-color: #1268f3;
+}
+
+.memberProfileVisibility small {
+  font-weight: 400;
+}
+
+.memberProfileActions {
+  justify-content: flex-end;
+}
+
+.memberProfileActions button {
+  border-color: #1268f3;
+  background: #1268f3;
+  color: #fff;
+}
+
+.memberTableHeader {
+  color: #617086;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.memberTable article {
+  border: 1px solid #e0e6ee;
+  border-radius: 7px;
+  background: #fff;
+}
+
+.membershipPreview,
+.adminNotice,
+.adminEmpty {
+  padding: 14px;
+  border-radius: 6px;
+  background: #eaf2ff;
+  color: #24476b;
+}
+
+.roleChoiceGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 850px) {
+  .memberTableHeader {
+    display: none;
+  }
+
+  .memberTable article {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .memberProfileEditorGrid,
+  .memberProfileVisibility {
+    grid-template-columns: 1fr;
+  }
+
+  .memberProfileMedia {
+    grid-template-columns: 104px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .memberProfileMediaLabel { grid-column: 2; grid-row: 1; }
+
+  .memberProfileMedia .memberProfilePreview {
+    grid-column: 1;
+    grid-row: 1 / 4;
+  }
+
+  .memberProfileMedia .memberImageUpload { grid-column: 2; grid-row: 2; }
+
+  .memberProfileMedia .adminMediaGuidance {
+    grid-column: 2;
+    grid-row: 3;
+    margin: 0;
+  }
+
+  .memberPositionWorkspace,
+  .memberPlacementFields {
+    grid-template-columns: 1fr;
+  }
+
+  .memberOrderRow {
+    grid-template-columns: 30px 42px minmax(0, 1fr) auto;
+  }
+
+  .memberOrderVisibility {
+    display: none;
+  }
+
+  .memberPositionApply {
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .memberProfileEditor {
+    padding: 14px;
+  }
+
+  .memberProfileEditorHeading,
+  .memberProfileEditorControls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .memberProfileFields,
+  .memberProfileMedia {
+    grid-template-columns: 1fr;
+  }
+
+  .memberRegistrationEmail,
+  .memberProfileBio {
+    grid-column: auto;
+  }
+
+  .memberProfileMedia .memberProfilePreview,
+  .memberProfileMedia .adminMediaGuidance {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .memberProfileMediaLabel,
+  .memberProfileMedia .memberImageUpload {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}

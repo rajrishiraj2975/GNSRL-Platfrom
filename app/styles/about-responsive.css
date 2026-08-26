@@ -1,0 +1,121 @@
+@media (max-width: 1023px) {
+  :is(.aboutSectionContent, .aboutTeamContent, .teamDirectoryContent).shell {
+    width: calc(100% - 48px);
+  }
+
+  :is(.aboutPageRoot, .teamPageRoot) > .innerPageHero,
+  :is(.aboutPageRoot, .teamPageRoot) > .innerPageHero .innerHeroGrid,
+  .aboutContent > section {
+    height: auto;
+    min-height: 0;
+  }
+
+  .aboutContent > section,
+  .teamContent > .teamDirectorySection {
+    padding-block: 56px;
+  }
+
+  .aboutSectionIntro,
+  .teamDirectoryIntro {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .aboutDisciplineLabels {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 36px;
+  }
+
+  .aboutDirectionGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .aboutHeroPeopleVisual {
+    width: min(560px, 94vw);
+    height: 280px !important;
+    max-height: 280px !important;
+    margin: 0 auto;
+  }
+
+  :is(.aboutPageRoot, .teamPageRoot) > .innerPageHeroImmersive .innerHeroVisual {
+    top: 0 !important;
+    bottom: auto !important;
+    height: 280px !important;
+  }
+
+  :is(.aboutPageRoot, .teamPageRoot) > .innerPageHeroImmersive .innerHeroCopy {
+    padding-top: 340px;
+  }
+
+  .aboutHeroPeopleImage {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 767px) {
+  :is(.aboutSectionContent, .aboutTeamContent, .teamDirectoryContent).shell {
+    width: calc(100% - 32px);
+  }
+
+  :is(.aboutPageRoot, .teamPageRoot) > .innerPageHero .innerHeroCopy h1 {
+    font-size: 36px;
+  }
+
+  :is(.aboutContent, .teamContent) h2 {
+    font-size: 32px;
+  }
+
+  :is(.aboutPageRoot, .teamPageRoot) > .innerPageHero .innerHeroCopy .eyebrow,
+  :is(.aboutContent, .teamContent) .eyebrow {
+    font-size: 13px;
+  }
+
+  :is(.aboutPageRoot, .teamPageRoot) > .innerPageHero :is(.innerHeroTitle, .innerHeroCopy > p:last-of-type),
+  :is(.aboutContent, .teamContent) p {
+    font-size: 15px;
+  }
+
+  .aboutDisciplineLabels {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .aboutDirectionGrid article {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    padding: 28px;
+  }
+
+  .aboutDisciplineArtwork {
+    max-height: 300px;
+  }
+
+  :is(.aboutPageRoot, .teamPageRoot) > .innerPageHeroImmersive .innerHeroVisual {
+    height: 240px !important;
+  }
+
+  .aboutHeroPeopleVisual {
+    height: 240px !important;
+    max-height: 240px !important;
+  }
+
+  :is(.aboutPageRoot, .teamPageRoot) > .innerPageHeroImmersive .innerHeroCopy {
+    padding-top: 280px;
+  }
+
+  .teamMemberGrid {
+    --pla-card-height: 570px;
+    --pla-card-image-height: 340px;
+    grid-auto-rows: 570px;
+  }
+
+  .teamMemberSkeleton {
+    height: 570px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .teamMemberSkeleton { animation: none; }
+}

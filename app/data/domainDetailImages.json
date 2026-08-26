@@ -1,0 +1,104 @@
+{
+  "neurodata": {
+    "source": "assets/images/masters/pages/domains/detail-heroes/neurodata-governance-hero-transparent-4k.png",
+    "trim": true,
+    "width": 3789,
+    "height": 1912,
+    "fallback": "/images/pages/domains/detail-heroes/optimized/neurodata-governance-hero-4k-1280.webp",
+    "avif": [
+      { "src": "/images/pages/domains/detail-heroes/optimized/neurodata-governance-hero-4k-768.avif", "width": 768 },
+      { "src": "/images/pages/domains/detail-heroes/optimized/neurodata-governance-hero-4k-1280.avif", "width": 1280 },
+      { "src": "/images/pages/domains/detail-heroes/optimized/neurodata-governance-hero-4k-1920.avif", "width": 1920 }
+    ],
+    "webp": [
+      { "src": "/images/pages/domains/detail-heroes/optimized/neurodata-governance-hero-4k-768.webp", "width": 768 },
+      { "src": "/images/pages/domains/detail-heroes/optimized/neurodata-governance-hero-4k-1280.webp", "width": 1280 },
+      { "src": "/images/pages/domains/detail-heroes/optimized/neurodata-governance-hero-4k-1920.webp", "width": 1920 }
+    ]
+  },
+  "ai-biosensing": {
+    "source": "assets/images/masters/pages/domains/detail-heroes/ai-biosensing-hero-transparent-4k.png",
+    "trim": true,
+    "width": 3783,
+    "height": 1993,
+    "fallback": "/images/pages/domains/detail-heroes/optimized/ai-biosensing-hero-4k-1280.webp",
+    "avif": [
+      { "src": "/images/pages/domains/detail-heroes/optimized/ai-biosensing-hero-4k-768.avif", "width": 768 },
+      { "src": "/images/pages/domains/detail-heroes/optimized/ai-biosensing-hero-4k-1280.avif", "width": 1280 },
+      { "src": "/images/pages/domains/detail-heroes/optimized/ai-biosensing-hero-4k-1920.avif", "width": 1920 }
+    ],
+    "webp": [
+      { "src": "/images/pages/domains/detail-heroes/optimized/ai-biosensing-hero-4k-768.webp", "width": 768 },
+      { "src": "/images/pages/domains/detail-heroes/optimized/ai-biosensing-hero-4k-1280.webp", "width": 1280 },
+      { "src": "/images/pages/domains/detail-heroes/optimized/ai-biosensing-hero-4k-1920.webp", "width": 1920 }
+    ]
+  },
+  "digital-psychology": {
+    "source": "assets/images/masters/pages/domains/detail-heroes/digital-psychology-hero-transparent-4k.png",
+    "trim": true,
+    "width": 3693,
+    "height": 2089,
+    "fallback": "/images/pages/domains/detail-heroes/optimized/digital-psychology-hero-4k-1280.webp",
+    "avif": [
+      { "src": "/images/pages/domains/detail-heroes/optimized/digital-psychology-hero-4k-768.avif", "width": 768 },
+      { "src": "/images/pages/domains/detail-heroes/optimized/digital-psychology-hero-4k-1280.avif", "width": 1280 },
+      { "src": "/images/pages/domains/detail-heroes/optimized/digital-psychology-hero-4k-1920.avif", "width": 1920 }
+    ],
+    "webp": [
+      { "src": "/images/pages/domains/detail-heroes/optimized/digital-psychology-hero-4k-768.webp", "width": 768 },
+      { "src": "/images/pages/domains/detail-heroes/optimized/digital-psychology-hero-4k-1280.webp", "width": 1280 },
+      { "src": "/images/pages/domains/detail-heroes/optimized/digital-psychology-hero-4k-1920.webp", "width": 1920 }
+    ]
+  },
+  "multiomics-cognitive-health": {
+    "source": "assets/images/masters/pages/domains/detail-heroes/multiomics-cognitive-health-hero-transparent-4k.png",
+    "trim": true,
+    "width": 3772,
+    "height": 2039,
+    "fallback": "/images/pages/domains/detail-heroes/optimized/multiomics-cognitive-health-hero-4k-1280.webp",
+    "avif": [
+      { "src": "/images/pages/domains/detail-heroes/optimized/multiomics-cognitive-health-hero-4k-768.avif", "width": 768 },
+      { "src": "/images/pages/domains/detail-heroes/optimized/multiomics-cognitive-health-hero-4k-1280.avif", "width": 1280 },
+      { "src": "/images/pages/domains/detail-heroes/optimized/multiomics-cognitive-health-hero-4k-1920.avif", "width": 1920 }
+    ],
+    "webp": [
+      { "src": "/images/pages/domains/detail-heroes/optimized/multiomics-cognitive-health-hero-4k-768.webp", "width": 768 },
+      { "src": "/images/pages/domains/detail-heroes/optimized/multiomics-cognitive-health-hero-4k-1280.webp", "width": 1280 },
+      { "src": "/images/pages/domains/detail-heroes/optimized/multiomics-cognitive-health-hero-4k-1920.webp", "width": 1920 }
+    ]
+  },
+  "neuro-rights": {
+    "source": "assets/images/masters/pages/domains/detail-heroes/neuro-rights-hero-transparent-4k.png",
+    "trim": true,
+    "width": 3709,
+    "height": 2049,
+    "fallback": "/images/pages/domains/detail-heroes/optimized/neuro-rights-hero-4k-1280.webp",
+    "avif": [
+      { "src": "/images/pages/domains/detail-heroes/optimized/neuro-rights-hero-4k-768.avif", "width": 768 },
+      { "src": "/images/pages/domains/detail-heroes/optimized/neuro-rights-hero-4k-1280.avif", "width": 1280 },
+      { "src": "/images/pages/domains/detail-heroes/optimized/neuro-rights-hero-4k-1920.avif", "width": 1920 }
+    ],
+    "webp": [
+      { "src": "/images/pages/domains/detail-heroes/optimized/neuro-rights-hero-4k-768.webp", "width": 768 },
+      { "src": "/images/pages/domains/detail-heroes/optimized/neuro-rights-hero-4k-1280.webp", "width": 1280 },
+      { "src": "/images/pages/domains/detail-heroes/optimized/neuro-rights-hero-4k-1920.webp", "width": 1920 }
+    ]
+  },
+  "robotics-neuro-embodied-systems": {
+    "source": "assets/images/masters/pages/domains/detail-heroes/robotics-embodiment-hero-transparent-4k.png",
+    "trim": true,
+    "width": 3778,
+    "height": 2063,
+    "fallback": "/images/pages/domains/detail-heroes/optimized/robotics-embodiment-hero-4k-1280.webp",
+    "avif": [
+      { "src": "/images/pages/domains/detail-heroes/optimized/robotics-embodiment-hero-4k-768.avif", "width": 768 },
+      { "src": "/images/pages/domains/detail-heroes/optimized/robotics-embodiment-hero-4k-1280.avif", "width": 1280 },
+      { "src": "/images/pages/domains/detail-heroes/optimized/robotics-embodiment-hero-4k-1920.avif", "width": 1920 }
+    ],
+    "webp": [
+      { "src": "/images/pages/domains/detail-heroes/optimized/robotics-embodiment-hero-4k-768.webp", "width": 768 },
+      { "src": "/images/pages/domains/detail-heroes/optimized/robotics-embodiment-hero-4k-1280.webp", "width": 1280 },
+      { "src": "/images/pages/domains/detail-heroes/optimized/robotics-embodiment-hero-4k-1920.webp", "width": 1920 }
+    ]
+  }
+}

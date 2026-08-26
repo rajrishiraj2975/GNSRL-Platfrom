@@ -1,0 +1,181 @@
+/* Domains page standards. Shared header, prefooter and footer are untouched. */
+.domainsPage h2 {
+  max-width: 720px;
+  font-family: "Manrope Variable", Manrope, Inter, sans-serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.domainsPage > section p {
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.domainsPage .eyebrow {
+  margin-bottom: 16px;
+  color: #ffb24a !important;
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.domainsPage.domainsPage > :is(
+  .domainsMethodSection,
+  .connectedExpertiseSection,
+  .expertiseOutputsSection,
+  .researchAudienceSection
+) {
+  display: flex;
+  height: 710px;
+  min-height: 710px;
+  align-items: center;
+  padding-block: 64px;
+  overflow: hidden;
+}
+
+.domainsPage.domainsPage > .researchFieldsDarkSection {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding-block: 64px;
+  padding-inline: max(32px, calc((100% - 1180px) / 2));
+  overflow: visible;
+}
+
+.domainsMethodHeading,
+.connectedExpertiseHeading {
+  grid-template-columns: minmax(0, 1.08fr) minmax(330px, 0.92fr);
+  align-items: end;
+  gap: 48px;
+}
+
+.domainsMethodHeading .eyebrow,
+.connectedExpertiseHeading .eyebrow,
+.expertiseOutputsHeading .eyebrow {
+  margin-bottom: 16px;
+}
+
+.domainsMethodFlow {
+  margin-top: 48px;
+}
+
+.domainsMethodSection > .shell {
+  width: 100%;
+  padding-inline: 0;
+}
+
+.domainsPage > .expertiseOutputsSection {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.expertiseOutputsHeadingShell,
+.expertiseOutputsContent {
+  flex: 0 0 auto;
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+.connectedExpertiseContent,
+.expertiseOutputsContent {
+  width: 100%;
+  padding-inline: 0;
+}
+
+.connectedExpertiseVisual,
+.expertiseOutputsVisual {
+  width: 100%;
+  max-width: 1180px;
+  height: 400px;
+  margin: 32px auto 0;
+  overflow: hidden;
+}
+
+.connectedExpertiseVisual {
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+}
+
+.domainsPage img.connectedExpertiseImage.sectionArtworkStandard,
+.domainsPage img.expertiseOutputsImage.sectionArtworkStandard {
+  width: 100% !important;
+  height: 400px !important;
+  max-width: 1180px !important;
+  max-height: 400px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+.expertiseOutputsVisual {
+  aspect-ratio: auto;
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+}
+
+.expertiseOutputsVisual::before,
+.expertiseOutputsVisual::after {
+  display: none;
+}
+
+.expertiseOutputsLabels span {
+  bottom: 4%;
+  font-family: "Manrope Variable", Manrope, Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.domainsPage .researchAudienceGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.domainsPage .researchAudienceLayout.shell {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+.domainsPage .researchAudienceCard.plaCard {
+  display: flex !important;
+  width: 100% !important;
+  height: 360px !important;
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+.domainsPage img.researchAudienceImage.plaCardImage {
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+.domainsPage :is(.researchAudienceDescription, .fieldDescription) {
+  color: #d9e5f4;
+}
+
+.domainsPage .researchAudienceDescription {
+  color: #536079;
+}
+
+.domainsPage :is(.fieldCard, .researchAudienceCard).plaHoverStandard::after {
+  width: 112px;
+  height: 4px;
+  background: #ff9300;
+}
+
+.domainsPage :is(.fieldCard, .researchAudienceCard).plaHoverStandard:is(:hover, :focus-visible, :focus-within),
+.domainsPage .fieldCard.plaHoverStandard.activeField {
+  border-color: #ff9300 !important;
+  box-shadow: 0 14px 34px rgb(255 147 0 / 18%) !important;
+  transform: none !important;
+}

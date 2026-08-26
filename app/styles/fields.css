@@ -1,0 +1,139 @@
+.fieldGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.fieldCard {
+  position: relative;
+  min-height: 275px;
+  padding: 27px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: #071731;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: center;
+  transition: border-color 180ms ease, box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.fieldCard:hover,
+.fieldCard:focus-visible {
+  border-color: #9bbdf3;
+  box-shadow: 0 10px 28px rgb(18 104 243 / 8%);
+  outline: none;
+  transform: translateY(-3px);
+}
+
+.activeField,
+.activeField:hover,
+.activeField:focus-visible {
+  border-color: var(--orange);
+}
+
+.activeField::after {
+  position: absolute;
+  bottom: -2px;
+  left: 30%;
+  width: 40%;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--orange);
+  content: "";
+}
+
+.fieldIcon {
+  display: grid;
+  place-items: center;
+  height: 65px;
+  color: var(--blue);
+}
+
+.fieldCard strong {
+  display: grid;
+  place-items: center;
+  min-height: 43px;
+  font-family: "Manrope Variable", Manrope, Inter, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.fieldDescription {
+  display: block;
+  color: var(--muted);
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.fieldCouncilAction {
+  display: block;
+  margin-top: 16px;
+  color: var(--blue);
+  font-family: "Manrope Variable", Manrope, Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.activeField .fieldCouncilAction {
+  color: var(--orange);
+}
+
+.researchFieldsDarkSection.researchFieldsDarkSection {
+  background:
+    radial-gradient(circle at 80% 16%, rgb(18 104 243 / 18%), transparent 34%),
+    linear-gradient(118deg, #001226, #001b39 68%, #022b59);
+  color: #fff;
+}
+
+.researchFieldsDarkSection .sectionHeading h2 {
+  color: #fff;
+}
+
+.researchFieldsDarkSection .sectionHeading .eyebrow {
+  color: var(--orange);
+}
+
+.fieldGridDark .fieldCard {
+  border-color: rgb(111 164 238 / 34%);
+  background: linear-gradient(150deg, rgb(7 42 82 / 90%), rgb(0 23 51 / 96%));
+  color: #fff;
+  box-shadow: 0 18px 42px rgb(0 7 20 / 22%);
+}
+
+.fieldGridDark .fieldDescription {
+  color: #c7d7eb;
+}
+
+.fieldGridDark .fieldCouncilAction {
+  color: #67a9ff;
+}
+
+.fieldGridDark .fieldCard:hover,
+.fieldGridDark .fieldCard:focus-visible {
+  border-color: #6ea7ff;
+  box-shadow: 0 18px 42px rgb(18 104 243 / 18%);
+}
+
+.fieldGridDark .activeField,
+.fieldGridDark .activeField:hover,
+.fieldGridDark .activeField:focus-visible {
+  border-color: var(--orange);
+  box-shadow: 0 18px 42px rgb(255 147 0 / 16%);
+}
+
+.fieldGridDark .activeField .fieldCouncilAction {
+  color: var(--orange);
+}
+
+@media (max-width: 600px) {
+  .fieldCard strong {
+    font-size: 18px;
+  }
+}

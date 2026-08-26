@@ -1,0 +1,8 @@
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1
+sqlalchemy>=2.0,<3
+sqlalchemy-libsql>=0.2,<1
+psycopg[binary]>=3.2,<4
+python-multipart>=0.0.20,<1
+email-validator>=2.2,<3
+vercel>=0.5,<1

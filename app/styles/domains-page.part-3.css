@@ -1,0 +1,189 @@
+@media (max-width: 600px) {
+  .domainsPageRoot .innerHeroCopy h1 {
+    font-size: 36px;
+  }
+
+  .domainsPage h2 {
+    font-size: 32px;
+  }
+
+  .domainsPageRoot .innerHeroActions .button {
+    font-size: 15px;
+  }
+
+  .domainsPageRoot .innerHeroCopy > p:last-of-type,
+  .domainsPage > section p {
+    font-size: 15px;
+  }
+
+  .domainsPage :is(
+    .domainsMethodStage h3,
+    .fieldCard strong,
+    .researchAudienceCard h3
+  ) {
+    font-size: 18px;
+  }
+
+  .domainsPageRoot .innerHeroCopy .eyebrow,
+  .domainsPage .eyebrow {
+    font-size: 13px;
+  }
+
+  .domainsPageRoot .innerHeroTitle,
+  .domainsPage :is(.connectedExpertiseLegend span, .expertiseOutputsLabels span) {
+    font-size: 15px;
+  }
+
+  .domainsPage :is(th, td, .tableHeading, .tableContent) {
+    font-size: 13px;
+  }
+
+  .domainsPageRoot .innerPageHero {
+    height: 740px;
+    min-height: 740px;
+  }
+
+  .domainsPageRoot .innerHeroGrid {
+    height: auto;
+    min-height: 660px;
+    padding-block: 34px 42px;
+  }
+
+  .domainsPageRoot .innerPageHeroImmersive .innerHeroGrid {
+    min-height: 660px;
+    padding: 0;
+  }
+
+  .domainsPageRoot .innerPageHeroImmersive .innerHeroCopy {
+    padding: 0;
+  }
+
+  .domainsPageRoot .innerPageHeroImmersive .innerHeroVisual {
+    height: auto;
+  }
+
+  .domainsPageRoot .innerPageHeroImmersive .innerHeroVisual::after {
+    background: linear-gradient(90deg, rgb(0 18 38 / 82%) 0%, rgb(0 18 38 / 55%) 68%, rgb(0 18 38 / 15%) 100%);
+  }
+
+  .domainsPage.domainsPage > .contentSection,
+  .domainsPage.domainsPage > .connectionBand,
+  .domainsPage.domainsPage > .domainsContributeSection {
+    padding-block: 56px 62px;
+  }
+
+  .domainsContributeGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .domainsMethodFlow {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-top: 38px;
+    padding: 0;
+  }
+
+  .domainsMethodLoop {
+    display: block;
+    top: 48px;
+    right: auto;
+    bottom: 48px;
+    left: 48px;
+    width: 1.5px;
+    border: 0;
+    border-radius: 0;
+    background: rgb(18 104 243 / 55%);
+  }
+
+  .domainsMethodLoop::after {
+    display: none;
+  }
+
+  .domainsMethodStage {
+    display: grid;
+    grid-template-columns: 98px minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+    padding: 0;
+    text-align: left;
+  }
+
+  .domainsMethodStage:not(:last-child)::after {
+    display: block;
+    top: auto;
+    right: auto;
+    bottom: -18px;
+    left: 43px;
+    border-top: 9px solid rgb(18 104 243 / 82%);
+    border-right: 5px solid transparent;
+    border-bottom: 0;
+    border-left: 5px solid transparent;
+  }
+
+  .domainsMethodIcon {
+    margin: 0;
+  }
+
+  .domainsMethodStage h3 {
+    margin-top: 0;
+  }
+
+  .domainsMethodStage p {
+    max-width: 260px;
+    margin: 0;
+  }
+
+  .domainsPage.domainsPage > .connectedExpertiseSection {
+    padding-block: 56px 62px;
+  }
+
+  .domainsPage.domainsPage > .expertiseOutputsSection {
+    padding-block: 56px 0;
+  }
+
+  .connectedExpertiseLegend {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .connectedExpertiseVisual {
+    width: calc(100vw - 32px);
+    margin-top: 28px;
+    margin-left: calc(50% - 50vw + 16px);
+    overflow-x: auto;
+    border-radius: 8px;
+  }
+
+  .connectedExpertiseImage {
+    width: 920px;
+    max-width: none;
+  }
+
+  .expertiseOutputsVisual {
+    width: 100%;
+    aspect-ratio: auto;
+    margin-top: 24px;
+    margin-left: 0;
+    overflow-x: auto;
+  }
+
+  .expertiseOutputsImage,
+  .expertiseOutputsLabels {
+    width: 920px;
+    height: 330px;
+    max-width: none;
+  }
+
+  .expertiseOutputsLabels span {
+    bottom: 4%;
+    font-size: 16px;
+  }
+
+  .domainsContributeCard {
+    min-height: 230px;
+  }
+
+  .domainsContributeCard h3 {
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,48 @@
+@media (max-width: 767px) {
+  .insightInterviewHero {
+    min-height: 0;
+  }
+
+  .insightInterviewHeroGrid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    min-height: 0;
+    padding-block: 40px 48px;
+  }
+
+  .insightInterviewHeroCopy h1 {
+    font-size: 36px;
+  }
+
+  .insightInterviewStorySection {
+    padding-block: 48px;
+  }
+
+  .insightInterviewStoryGrid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .insightInterviewProfile {
+    position: static;
+    padding: 24px;
+  }
+
+  .insightInterviewArticle > h2 {
+    font-size: 32px;
+  }
+
+  .insightInterviewContent {
+    margin-top: 32px;
+  }
+
+  .insightInterviewContent :is(h2, h3) {
+    margin-top: 38px;
+    font-size: 20px;
+  }
+
+  .insightInterviewContent p,
+  .insightInterviewContent li {
+    font-size: 15px;
+  }
+}

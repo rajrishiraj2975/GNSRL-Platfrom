@@ -1,0 +1,8 @@
+{
+  "name": "GNSRL Website",
+  "version": "3.5.0",
+  "release": "v3.5.0",
+  "buildDate": "2026-08-25",
+  "deploymentTarget": "Vercel",
+  "database": "Existing Turso database; no schema reset or data replacement"
+}

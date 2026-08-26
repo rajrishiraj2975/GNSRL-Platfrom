@@ -1,0 +1,79 @@
+{
+  "name": "gnsrl-web-platform",
+  "version": "3.5.0",
+  "private": true,
+  "packageManager": "npm@10.9.2",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vinext dev",
+    "build": "vinext build",
+    "images:home": "node scripts/optimize-home-images.mjs",
+    "images:heroes": "node scripts/optimize-page-hero-images.mjs",
+    "images:research": "node scripts/optimize-research-images.mjs",
+    "images:domains": "node scripts/optimize-domain-images.mjs",
+    "images:domain-details": "node scripts/optimize-domain-detail-images.mjs",
+    "images:programs": "node scripts/optimize-program-images.mjs",
+    "images:publications": "node scripts/optimize-publication-images.mjs",
+    "images:membership": "node scripts/optimize-membership-images.mjs",
+    "images:partnerships": "node scripts/optimize-partnership-images.mjs",
+    "images:about": "node scripts/optimize-about-images.mjs",
+    "images:join": "node scripts/optimize-join-images.mjs",
+    "images:insights": "node scripts/optimize-insight-images.mjs",
+    "images:all": "npm run images:home && npm run images:heroes && npm run images:research && npm run images:domains && npm run images:domain-details && npm run images:programs && npm run images:publications && npm run images:membership && npm run images:partnerships && npm run images:about && npm run images:join && npm run images:insights",
+    "start": "vinext start",
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check:workspaces": "turbo run typecheck test",
+    "check:architecture": "node scripts/check-architecture.mjs",
+    "check:lines": "node scripts/check-line-count.mjs",
+    "check:assets": "node scripts/check-assets.mjs",
+    "check:routes": "node scripts/check-routes.mjs",
+    "check:backend": "python3 -m compileall -q backend/app",
+    "check:quick": "npm run lint && npm run typecheck && npm run test && npm run check:workspaces && npm run check:architecture && npm run check:lines && npm run check:assets && npm run check:backend",
+    "check": "npm run check:quick && npm run build"
+  },
+  "dependencies": {
+    "@gnsrl/access-control": "workspace:*",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/manrope": "^5.3.0",
+    "@libsql/client": "^0.17.4",
+    "@vercel/blob": "^2.8.0",
+    "jszip": "^3.10.1",
+    "lucide-react": "^0.468.0",
+    "mammoth": "^1.11.0",
+    "next": "16.2.12",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "@vitejs/plugin-rsc": "0.5.26",
+    "eslint": "9.39.4",
+    "eslint-config-next": "16.2.6",
+    "nitro": "3.0.260603-beta",
+    "react-server-dom-webpack": "19.2.8",
+    "turbo": "2.10.12",
+    "typescript": "5.9.3",
+    "vinext": "0.0.50",
+    "vite": "8.2.2",
+    "vitest": "3.2.7"
+  },
+  "overrides": {
+    "nanoid": "3.3.18",
+    "postcss": "8.5.26",
+    "ws": "8.21.3",
+    "sharp": "0.35.0"
+  },
+  "type": "module"
+}

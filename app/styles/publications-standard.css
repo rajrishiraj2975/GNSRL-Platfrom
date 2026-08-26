@@ -1,0 +1,59 @@
+/*
+ * Research Library colour authority.
+ *
+ * Public sections alternate between light and dark backgrounds. Library cards
+ * are self-contained light surfaces in either context, so their foreground
+ * colours must not be inherited from the surrounding section. Typography is
+ * deliberately left to the shared Manrope/Inter visual standards.
+ */
+.researchLibraryPage .researchLibraryContent .libraryRecordCard {
+  border-color: #d7e2f1;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--card-shadow);
+}
+
+.researchLibraryPage .researchLibraryContent .libraryRecordCard .plaCardTitle {
+  color: var(--ink);
+}
+
+.researchLibraryPage .researchLibraryContent .libraryRecordCard :is(.libraryAuthors, .libraryAbstract) {
+  color: var(--muted);
+}
+
+.researchLibraryPage .researchLibraryContent .libraryRecordCard .libraryRecordMeta {
+  border-color: var(--line);
+}
+
+.researchLibraryPage .researchLibraryContent .libraryRecordCard .libraryRecordMeta span {
+  color: var(--muted);
+}
+
+.researchLibraryPage .researchLibraryContent .libraryRecordCard .libraryRecordMeta a {
+  color: var(--blue);
+}
+
+.researchLibraryPage .researchLibraryContent .libraryBrowseCard {
+  border-color: #d7e2f1;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--card-shadow);
+}
+
+.researchLibraryPage .researchLibraryContent .libraryBrowseCard > span {
+  border-color: #9bc2f5;
+  background: var(--surface-blue);
+  color: var(--blue);
+}
+
+.researchLibraryPage .researchLibraryContent .libraryBrowseCard .plaCardTitle {
+  color: var(--ink);
+}
+
+.researchLibraryPage .researchLibraryContent .libraryBrowseCard p {
+  color: var(--muted);
+}
+
+.researchLibraryPage .researchLibraryContent .libraryBrowseCard .plaCardAction {
+  color: var(--blue);
+}

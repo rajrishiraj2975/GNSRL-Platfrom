@@ -1,0 +1,309 @@
+.adminLayout {
+  height: 100dvh;
+  min-height: 720px;
+  overflow: hidden;
+  color: #13233b;
+  font-size: 90%;
+}
+
+.adminMainPane {
+  display: grid;
+  min-width: 0;
+  height: 100dvh;
+  grid-template-rows: 62px minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.adminWorkspace {
+  min-width: 0;
+  overflow: auto;
+  padding: 28px 32px 40px;
+  scrollbar-width: thin;
+}
+
+.adminSidebar {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.adminSidebar nav {
+  display: block;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.adminSidebar nav::-webkit-scrollbar { display: none; }
+
+.sidebarCollapse {
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 10px auto 5px 0;
+  padding: 0 !important;
+  border: 1px solid #355578 !important;
+}
+
+.sidebarCollapse svg { width: 17px !important; }
+
+.adminNavGroup { margin-bottom: 6px; }
+
+.adminNavGroupButton {
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 10px !important;
+  color: #89a8c8 !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.adminNavGroupButton svg { width: 15px !important; transition: transform 160ms ease; }
+
+.adminNavGroupButton svg.open { transform: rotate(180deg); }
+
+.adminNavGroupItems { display: none; }
+
+.adminNavGroupItems.open { display: grid; gap: 3px; }
+
+.adminNavGroupItems > button { width: 100%; padding-block: 9px; font-size: 12px; }
+
+.adminSidebar.collapsed .sidebarCollapse { margin-inline: 0 auto; }
+
+.adminSidebar.collapsed .adminNavGroupItems { display: grid; gap: 5px; }
+
+.adminTopbar {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  border-bottom: 1px solid #dce4ef;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 3px 14px rgb(21 45 76 / 5%);
+}
+
+.adminTopbarContext { display: flex; align-items: baseline; gap: 9px; }
+
+.adminTopbarContext strong { font: 600 15px/1.2 Manrope, sans-serif; }
+
+.adminTopbarContext span { color: #728198; font-size: 11px; }
+
+.adminTopbarActions { display: flex; align-items: center; gap: 10px; }
+
+.adminTopbarMenu { position: relative; }
+
+.adminIconButton,
+.adminAccountButton {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  border: 1px solid #d8e1ec;
+  border-radius: 9px;
+  background: #fff;
+  color: #173153;
+  cursor: pointer;
+  gap: 8px;
+}
+
+.adminIconButton { position: relative; width: 38px; justify-content: center; padding: 0; }
+
+.adminIconButton svg { width: 18px; }
+
+.adminAccountButton { max-width: 310px; padding: 0 11px; font: 600 11px/1.2 Inter, sans-serif; }
+
+.adminAccountButton > svg { width: 17px; }
+
+.adminAccountButton > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.notificationBadge { position: absolute; top: -5px; right: -5px; display: grid; min-width: 18px; height: 18px; padding: 0 4px; place-items: center; border: 2px solid #fff; border-radius: 999px; background: #ff9c15; color: #071731; font-size: 9px; font-weight: 800; }
+
+.adminUtilityPopover { position: absolute; top: calc(100% + 9px); right: 0; width: 330px; padding: 10px; border: 1px solid #dce4ef; border-radius: 11px; background: #fff; box-shadow: 0 18px 55px rgb(13 34 62 / 18%); }
+
+.utilityPopoverHeading { display: flex; justify-content: space-between; padding: 7px 8px 11px; border-bottom: 1px solid #edf1f6; }
+
+.utilityPopoverHeading span { color: #718097; font-size: 10px; }
+
+.adminUtilityPopover button { display: flex; width: 100%; align-items: center; justify-content: space-between; padding: 10px 9px; border: 0; border-radius: 7px; background: transparent; color: #173153; cursor: pointer; text-align: left; }
+
+.adminUtilityPopover button:hover { background: #f1f6fd; }
+
+.adminUtilityPopover button span { display: grid; gap: 2px; }
+
+.adminUtilityPopover button small { color: #718097; font-size: 10px; font-weight: 400; }
+
+.adminUtilityPopover button b { color: #1368ef; }
+
+.accountPopover { width: 300px; }
+
+.accountSummary { display: flex; align-items: center; padding: 8px 8px 13px; border-bottom: 1px solid #edf1f6; gap: 10px; }
+
+.accountSummary > svg { width: 30px; }
+
+.accountSummary span { display: grid; min-width: 0; gap: 2px; }
+
+.accountSummary strong { overflow: hidden; text-overflow: ellipsis; font-size: 11px; }
+
+.accountSummary small { color: #718097; font-size: 9px; }
+
+.accountPopover button { justify-content: flex-start; gap: 9px; }
+
+.accountPopover button svg { width: 17px; }
+
+.accountPopover .utilityLogout { color: #ad2f2f; }
+
+.adminPanel { max-width: 1340px; }
+
+.adminPanelHeading { margin-bottom: 22px; }
+
+.adminPanelHeading h1 { font-size: 28.8px; line-height: 1.1; }
+
+.adminPanelHeading p { font-size: 12px; line-height: 1.55; }
+
+.adminEyebrow,
+.adminPanelHeading span { color: #ff9c15; font-size: 10px; }
+
+.adminSubTabs { display: flex; flex-wrap: wrap; margin-bottom: 20px; border-bottom: 1px solid #dce4ef; gap: 3px; }
+
+.adminWorkspace .adminSubTabs button {
+  position: relative;
+  padding: 10px 14px 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #617086;
+  cursor: pointer;
+  font: 600 11px/1.2 Manrope, sans-serif;
+  transition: color 180ms ease;
+}
+
+.adminWorkspace .adminSubTabs button::after {
+  position: absolute;
+  right: 14px;
+  bottom: -1px;
+  left: 14px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--orange, #ff9300);
+  content: "";
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.adminWorkspace .adminSubTabs button:hover,
+.adminWorkspace .adminSubTabs button.active {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--orange, #ff9300);
+}
+
+.adminWorkspace .adminSubTabs button.active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.contentWorkflowEditor,
+.insightEditor { display: grid; max-width: 980px; margin: 0 auto; gap: 14px; }
+
+.contentEditorHeading { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+
+.contentEditorHeading h2 { margin: 0; font-size: 20px; }
+
+.contentEditorColumns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 14px; }
+
+.adminWorkspace .contentEditorColumns > label { align-content: start; }
+
+.adminWorkspace .contentEditorColumns > label > :is(input:not([type="checkbox"]):not([type="radio"]), select) {
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 13px;
+  border: 1px solid #d8e0ea;
+  border-radius: 6px;
+  background: #fff;
+  color: #071731;
+  font: inherit;
+}
+
+.adminWorkspace .publicationCategoryField > select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 13px;
+  border: 1px solid #d8e0ea;
+  border-radius: 6px;
+  background: #fff;
+  color: #071731;
+  font: inherit;
+}
+
+.contentWorkflowEditor > img,
+.insightEditor > img { width: 200px; height: 112px; object-fit: cover; }
+
+.adminMediaGuidance { display: block; margin-top: 5px; color: #6b7d95; font-size: 10px; line-height: 1.45; }
+
+.adminDataTable { display: grid; gap: 7px; }
+
+.adminDataHeader,
+.adminDataTable > article { display: grid; grid-template-columns: 58px minmax(220px, 1.7fr) .7fr .8fr .55fr 86px; align-items: center; min-width: 0; gap: 12px; }
+
+.adminDataHeader { padding: 0 13px 7px; color: #738197; font-size: 9px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+
+.adminDataTable > article { min-height: 58px; padding: 8px 13px; border: 1px solid #dfe6ef; border-radius: 8px; background: #fff; }
+
+.adminDataTable > article > img,
+.adminDataTable .contentImagePlaceholder { width: 46px; height: 42px; border-radius: 5px; object-fit: cover; }
+
+.adminDataTable article strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 12px/1.25 Manrope, sans-serif; }
+
+.adminDataTable article strong small { display: block; overflow: hidden; margin-top: 3px; color: #718198; font: 500 9px/1.25 Inter, sans-serif; text-overflow: ellipsis; }
+
+.adminDataTable article time { overflow: hidden; color: #5e6f86; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+
+.adminDataTable article :is(span, i) { overflow: hidden; color: #5e6f86; font-size: 10px; font-style: normal; text-overflow: ellipsis; text-transform: capitalize; white-space: nowrap; }
+
+.adminRowActions { display: flex; flex-flow: row nowrap; align-items: center; justify-content: flex-end; min-width: max-content; gap: 6px; }
+
+.adminRowActions :is(button, a) { display: grid; width: 30px; height: 30px; padding: 0; place-items: center; border: 1px solid #cdd8e7; border-radius: 6px; background: #fff; color: #1268f3; cursor: pointer; }
+
+.adminRowActions svg { width: 14px; }
+
+.adminRowActions button:disabled { cursor: not-allowed; opacity: .42; }
+
+.adminRowActions button.active { border-color: #ff9300; color: #ff8700; }
+
+.adminRowActions .dangerIconButton { border-color: #f0cccc; color: #a52a2a; }
+
+.passwordResetTable .adminDataHeader,
+.passwordResetTable > article { grid-template-columns: 1.4fr .8fr .8fr .6fr 150px; }
+
+.accessApprovalTable .adminDataHeader,
+.accessApprovalTable > article { grid-template-columns: 1.1fr .75fr 1fr .9fr .65fr 175px; }
+
+.accountProfileGrid { display: grid; grid-template-columns: minmax(320px, .8fr) minmax(430px, 1.2fr); align-items: start; gap: 18px; }
+
+.accountProfileGrid .adminSettingsForm { width: 100%; max-width: none; padding: 20px; gap: 13px; }
+
+.accountProfileGrid h2 { margin: 0; font-size: 17px; }
+
+.accountProfileGrid p { margin: 0; color: #697991; font-size: 10px; line-height: 1.55; }
+
+.accountChangeStack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+.accountChangeStack form:last-child,
+.accountChangeStack .saEmailSelectionForm { grid-column: 1 / -1; }
+
+.profilePasswordField,
+.saPasswordField { display: grid; grid-template-columns: 1fr 38px; border: 1px solid #d8e0ea; border-radius: 6px; overflow: hidden; }

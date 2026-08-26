@@ -1,0 +1,165 @@
+.membershipApplicationNotice {
+  margin: 0 42px 34px;
+  padding: 14px 16px;
+  border: 1px solid #f0c0c0;
+  border-radius: 8px;
+  background: #fff5f5;
+  color: #8d2626;
+}
+
+.membershipApplicationNotice.success {
+  border-color: #b8dfc8;
+  background: #f0fbf4;
+  color: #1e6940;
+}
+
+@media (max-width: 900px) {
+  .membershipPageRoot > .innerPageHero {
+    height: auto;
+    min-height: 680px;
+  }
+
+  .membershipPageRoot > .innerPageHero .innerHeroGrid {
+    height: auto;
+    min-height: 592px;
+  }
+
+  .membershipPageRoot > .innerPageHeroImmersive .innerHeroVisual {
+    right: 0;
+    left: 28%;
+  }
+
+  .membershipContent > section {
+    height: auto;
+    min-height: 680px;
+    padding-block: 64px;
+  }
+
+  .membershipSectionIntro {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .membershipPathwaysSection {
+    min-height: 920px !important;
+  }
+
+  .membershipPathwayGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .membershipExperienceLayout,
+  .membershipReadyContent {
+    grid-template-columns: 1fr;
+  }
+
+  .membershipExperienceArtwork,
+  .membershipReadyArtwork {
+    height: 360px;
+  }
+
+  .membershipChoiceOptions {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 600px) {
+  .membershipPageRoot > .innerPageHero .innerHeroCopy h1,
+  .membershipApplicationHero h1 {
+    font-size: 36px;
+  }
+
+  .membershipContent h2,
+  .membershipApplicationForm h2 {
+    font-size: 32px;
+  }
+
+  .membershipPageRoot > .innerPageHeroImmersive .innerHeroVisual {
+    left: 8%;
+    opacity: 0.4;
+  }
+
+  .membershipContent > section {
+    min-height: 0;
+    padding-block: 56px;
+  }
+
+  .membershipWideArtwork,
+  .membershipJourneyArtwork {
+    height: 280px;
+    min-height: 280px;
+  }
+
+  .membershipWideArtwork img,
+  .membershipJourneyArtwork img {
+    width: 100%;
+    height: calc(100% - 20px);
+  }
+
+  .membershipPathwaysSection {
+    min-height: 0 !important;
+  }
+
+  .membershipPathwayGrid,
+  .membershipExperienceValues,
+  .membershipApplicationFields {
+    grid-template-columns: 1fr;
+  }
+
+  .membershipPathwayCard {
+    min-height: 290px;
+  }
+
+  .membershipExperienceLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .membershipExperienceArtwork,
+  .membershipReadyArtwork {
+    height: 280px;
+  }
+
+  .membershipJourneyLabels span {
+    font-size: 13px;
+  }
+
+  .membershipReadyContent {
+    grid-template-columns: 1fr;
+  }
+
+  .membershipApplicationMain {
+    padding-block: 48px;
+  }
+
+  .membershipApplicationFormHeading,
+  .membershipApplicationSections,
+  .membershipApplicationSubmit {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .membershipApplicationSections > fieldset {
+    padding: 20px 14px;
+  }
+
+  .membershipApplicationSections > fieldset > legend {
+    width: 100%;
+    grid-template-columns: 1fr;
+    padding: 0 6px;
+  }
+
+  .membershipApplicationSubmit {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .membershipApplicationSubmit .button {
+    width: 100%;
+  }
+
+  .membershipApplicationNotice {
+    margin-right: 20px;
+    margin-left: 20px;
+  }
+}

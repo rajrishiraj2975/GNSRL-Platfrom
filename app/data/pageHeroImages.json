@@ -1,0 +1,104 @@
+{
+  "research": {
+    "source": "assets/images/masters/pages/research/hero/research-hero-human-cognition-constellation-4k-transparent.png",
+    "trim": true,
+    "width": 2823,
+    "height": 1981,
+    "fallback": "/images/pages/research/hero/optimized/research-hero-trimmed-1280.webp",
+    "avif": [
+      { "src": "/images/pages/research/hero/optimized/research-hero-trimmed-768.avif", "width": 768 },
+      { "src": "/images/pages/research/hero/optimized/research-hero-trimmed-1280.avif", "width": 1280 },
+      { "src": "/images/pages/research/hero/optimized/research-hero-trimmed-1920.avif", "width": 1920 }
+    ],
+    "webp": [
+      { "src": "/images/pages/research/hero/optimized/research-hero-trimmed-768.webp", "width": 768 },
+      { "src": "/images/pages/research/hero/optimized/research-hero-trimmed-1280.webp", "width": 1280 },
+      { "src": "/images/pages/research/hero/optimized/research-hero-trimmed-1920.webp", "width": 1920 }
+    ]
+  },
+  "domains": {
+    "source": "assets/images/masters/pages/domains/hero/domains-hero-interdisciplinary-convergence-4k-transparent.png",
+    "trim": true,
+    "width": 2504,
+    "height": 2070,
+    "fallback": "/images/pages/domains/hero/optimized/domains-hero-trimmed-1280.webp",
+    "avif": [
+      { "src": "/images/pages/domains/hero/optimized/domains-hero-trimmed-768.avif", "width": 768 },
+      { "src": "/images/pages/domains/hero/optimized/domains-hero-trimmed-1280.avif", "width": 1280 },
+      { "src": "/images/pages/domains/hero/optimized/domains-hero-trimmed-1920.avif", "width": 1920 }
+    ],
+    "webp": [
+      { "src": "/images/pages/domains/hero/optimized/domains-hero-trimmed-768.webp", "width": 768 },
+      { "src": "/images/pages/domains/hero/optimized/domains-hero-trimmed-1280.webp", "width": 1280 },
+      { "src": "/images/pages/domains/hero/optimized/domains-hero-trimmed-1920.webp", "width": 1920 }
+    ]
+  },
+  "programs": {
+    "source": "assets/images/masters/pages/programs/hero/programs-hero-transparent-4k-v2.png",
+    "trim": true,
+    "width": 2477,
+    "height": 1755,
+    "fallback": "/images/pages/programs/hero/optimized/programs-hero-trimmed-1280.webp",
+    "avif": [
+      { "src": "/images/pages/programs/hero/optimized/programs-hero-trimmed-768.avif", "width": 768 },
+      { "src": "/images/pages/programs/hero/optimized/programs-hero-trimmed-1280.avif", "width": 1280 },
+      { "src": "/images/pages/programs/hero/optimized/programs-hero-trimmed-1920.avif", "width": 1920 }
+    ],
+    "webp": [
+      { "src": "/images/pages/programs/hero/optimized/programs-hero-trimmed-768.webp", "width": 768 },
+      { "src": "/images/pages/programs/hero/optimized/programs-hero-trimmed-1280.webp", "width": 1280 },
+      { "src": "/images/pages/programs/hero/optimized/programs-hero-trimmed-1920.webp", "width": 1920 }
+    ]
+  },
+  "publications": {
+    "source": "assets/images/masters/pages/publications/hero/publications-knowledge-hero-transparent-4k.png",
+    "trim": true,
+    "width": 2644,
+    "height": 2093,
+    "fallback": "/images/pages/publications/hero/optimized/publications-hero-trimmed-1280.webp",
+    "avif": [
+      { "src": "/images/pages/publications/hero/optimized/publications-hero-trimmed-768.avif", "width": 768 },
+      { "src": "/images/pages/publications/hero/optimized/publications-hero-trimmed-1280.avif", "width": 1280 },
+      { "src": "/images/pages/publications/hero/optimized/publications-hero-trimmed-1920.avif", "width": 1920 }
+    ],
+    "webp": [
+      { "src": "/images/pages/publications/hero/optimized/publications-hero-trimmed-768.webp", "width": 768 },
+      { "src": "/images/pages/publications/hero/optimized/publications-hero-trimmed-1280.webp", "width": 1280 },
+      { "src": "/images/pages/publications/hero/optimized/publications-hero-trimmed-1920.webp", "width": 1920 }
+    ]
+  },
+  "membership": {
+    "source": "assets/images/masters/pages/membership/hero/membership-community-hero-transparent-4k.png",
+    "trim": true,
+    "width": 2374,
+    "height": 2054,
+    "fallback": "/images/pages/membership/hero/optimized/membership-hero-trimmed-1280.webp",
+    "avif": [
+      { "src": "/images/pages/membership/hero/optimized/membership-hero-trimmed-768.avif", "width": 768 },
+      { "src": "/images/pages/membership/hero/optimized/membership-hero-trimmed-1280.avif", "width": 1280 },
+      { "src": "/images/pages/membership/hero/optimized/membership-hero-trimmed-1920.avif", "width": 1920 }
+    ],
+    "webp": [
+      { "src": "/images/pages/membership/hero/optimized/membership-hero-trimmed-768.webp", "width": 768 },
+      { "src": "/images/pages/membership/hero/optimized/membership-hero-trimmed-1280.webp", "width": 1280 },
+      { "src": "/images/pages/membership/hero/optimized/membership-hero-trimmed-1920.webp", "width": 1920 }
+    ]
+  },
+  "partnerships": {
+    "source": "assets/images/masters/pages/partnerships/hero/partnerships-hero-transparent-4k.png",
+    "trim": true,
+    "width": 2552,
+    "height": 1910,
+    "fallback": "/images/pages/partnerships/hero/optimized/partnerships-hero-trimmed-1280.webp",
+    "avif": [
+      { "src": "/images/pages/partnerships/hero/optimized/partnerships-hero-trimmed-768.avif", "width": 768 },
+      { "src": "/images/pages/partnerships/hero/optimized/partnerships-hero-trimmed-1280.avif", "width": 1280 },
+      { "src": "/images/pages/partnerships/hero/optimized/partnerships-hero-trimmed-1920.avif", "width": 1920 }
+    ],
+    "webp": [
+      { "src": "/images/pages/partnerships/hero/optimized/partnerships-hero-trimmed-768.webp", "width": 768 },
+      { "src": "/images/pages/partnerships/hero/optimized/partnerships-hero-trimmed-1280.webp", "width": 1280 },
+      { "src": "/images/pages/partnerships/hero/optimized/partnerships-hero-trimmed-1920.webp", "width": 1920 }
+    ]
+  }
+}

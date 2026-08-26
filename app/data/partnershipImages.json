@@ -1,0 +1,26 @@
+{
+  "purpose": {
+    "source": "assets/images/masters/pages/partnerships/sections/partnership-shared-purpose-transparent-4k.png", "trim": true, "width": 3652, "height": 2086,
+    "fallback": "/images/pages/partnerships/sections/optimized/partnership-purpose-1280.webp",
+    "avif": [{ "src": "/images/pages/partnerships/sections/optimized/partnership-purpose-768.avif", "width": 768 }, { "src": "/images/pages/partnerships/sections/optimized/partnership-purpose-1280.avif", "width": 1280 }, { "src": "/images/pages/partnerships/sections/optimized/partnership-purpose-2560.avif", "width": 2560 }],
+    "webp": [{ "src": "/images/pages/partnerships/sections/optimized/partnership-purpose-768.webp", "width": 768 }, { "src": "/images/pages/partnerships/sections/optimized/partnership-purpose-1280.webp", "width": 1280 }, { "src": "/images/pages/partnerships/sections/optimized/partnership-purpose-2560.webp", "width": 2560 }]
+  },
+  "pathway": {
+    "source": "assets/images/masters/pages/partnerships/sections/partnership-pathway-transparent-4k.png", "trim": true, "width": 3763, "height": 988,
+    "fallback": "/images/pages/partnerships/sections/optimized/partnership-pathway-1280.webp",
+    "avif": [{ "src": "/images/pages/partnerships/sections/optimized/partnership-pathway-768.avif", "width": 768 }, { "src": "/images/pages/partnerships/sections/optimized/partnership-pathway-1280.avif", "width": 1280 }, { "src": "/images/pages/partnerships/sections/optimized/partnership-pathway-2560.avif", "width": 2560 }],
+    "webp": [{ "src": "/images/pages/partnerships/sections/optimized/partnership-pathway-768.webp", "width": 768 }, { "src": "/images/pages/partnerships/sections/optimized/partnership-pathway-1280.webp", "width": 1280 }, { "src": "/images/pages/partnerships/sections/optimized/partnership-pathway-2560.webp", "width": 2560 }]
+  },
+  "governance": {
+    "source": "assets/images/masters/pages/partnerships/sections/partnership-governance-transparent-4k.png", "trim": true, "width": 3778, "height": 2065,
+    "fallback": "/images/pages/partnerships/sections/optimized/partnership-governance-1280.webp",
+    "avif": [{ "src": "/images/pages/partnerships/sections/optimized/partnership-governance-768.avif", "width": 768 }, { "src": "/images/pages/partnerships/sections/optimized/partnership-governance-1280.avif", "width": 1280 }, { "src": "/images/pages/partnerships/sections/optimized/partnership-governance-2560.avif", "width": 2560 }],
+    "webp": [{ "src": "/images/pages/partnerships/sections/optimized/partnership-governance-768.webp", "width": 768 }, { "src": "/images/pages/partnerships/sections/optimized/partnership-governance-1280.webp", "width": 1280 }, { "src": "/images/pages/partnerships/sections/optimized/partnership-governance-2560.webp", "width": 2560 }]
+  },
+  "benefits": {
+    "source": "assets/images/masters/pages/partnerships/sections/partnership-benefits-transparent-4k.png", "trim": true, "width": 3705, "height": 1976,
+    "fallback": "/images/pages/partnerships/sections/optimized/partnership-benefits-1280.webp",
+    "avif": [{ "src": "/images/pages/partnerships/sections/optimized/partnership-benefits-768.avif", "width": 768 }, { "src": "/images/pages/partnerships/sections/optimized/partnership-benefits-1280.avif", "width": 1280 }, { "src": "/images/pages/partnerships/sections/optimized/partnership-benefits-2560.avif", "width": 2560 }],
+    "webp": [{ "src": "/images/pages/partnerships/sections/optimized/partnership-benefits-768.webp", "width": 768 }, { "src": "/images/pages/partnerships/sections/optimized/partnership-benefits-1280.webp", "width": 1280 }, { "src": "/images/pages/partnerships/sections/optimized/partnership-benefits-2560.webp", "width": 2560 }]
+  }
+}

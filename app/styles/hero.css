@@ -1,0 +1,235 @@
+.heroSection {
+  position: relative;
+  height: 710px;
+  overflow: hidden;
+  background: #001226;
+  color: #ffffff;
+}
+
+.heroSection::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(90deg, #001226 0%, #001226 38%, rgba(0, 18, 38, 0.45) 58%, transparent 84%);
+  content: "";
+  pointer-events: none;
+}
+
+.heroImage {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 0 43%;
+  width: 57%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.heroSignals {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 0 43%;
+  width: 57%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.heroBrainBreathingLayer {
+  opacity: 0.52;
+  animation: heroBrainToneFlicker 2s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+  mix-blend-mode: screen;
+}
+
+@keyframes heroBrainToneFlicker {
+  0%, 100% {
+    filter: brightness(1.02) saturate(1.04) sepia(0.02) drop-shadow(0 0 2px rgb(255 147 0 / 18%));
+    opacity: 0.48;
+  }
+
+  50% {
+    filter: brightness(1.18) saturate(1.42) sepia(0.18) drop-shadow(0 0 13px rgb(255 147 0 / 62%));
+    opacity: 0.88;
+  }
+}
+
+.heroNeuronFire {
+  color: #ffbd52;
+  mix-blend-mode: screen;
+}
+
+.heroNeuronFireBlue {
+  color: #5ab0ff;
+  filter: drop-shadow(0 0 4px rgb(22 130 255 / 92%)) drop-shadow(0 0 9px rgb(22 130 255 / 58%));
+}
+
+.heroNeuronFireGold {
+  color: #ffc35f;
+  filter: drop-shadow(0 0 4px rgb(255 147 0 / 94%)) drop-shadow(0 0 10px rgb(255 147 0 / 62%));
+}
+
+.heroNeuronDendrites {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.35;
+  vector-effect: non-scaling-stroke;
+}
+
+.heroNeuronSoma {
+  fill: currentColor;
+  stroke: #fff8df;
+  stroke-width: 0.8;
+  vector-effect: non-scaling-stroke;
+}
+
+.siteHeader {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  height: 76px;
+  margin-top: 12px;
+  padding: 8px 22px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 999px;
+  background: rgb(18 26 42 / 88%);
+  box-shadow: 0 12px 34px rgb(0 5 17 / 22%);
+  backdrop-filter: blur(16px);
+  gap: 38px;
+}
+
+.brandMark {
+  position: relative;
+  display: block;
+  width: 58px;
+  height: 58px;
+  margin-right: auto;
+  flex: 0 0 auto;
+}
+
+.brandMark img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.86;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.navigation a,
+.joinLink {
+  position: relative;
+  font-size: 16.0875px;
+  transition: color 180ms ease;
+}
+
+.navigation a:hover,
+.navigation a.active,
+.joinLink.active {
+  color: var(--orange);
+}
+
+.navigation a::after,
+.topJoinLink::after {
+  position: absolute;
+  right: 0;
+  bottom: -7px;
+  left: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--orange);
+  content: "";
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.navigation a.active::after,
+.topJoinLink.active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.joinLink {
+  padding: 12px 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--orange);
+}
+
+.joinLink:hover {
+  color: #ffb13b;
+}
+
+.menuButton {
+  display: none;
+  border: 0;
+  background: none;
+  color: #ffffff;
+  font-size: 27px;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 3;
+  padding-top: 72px;
+}
+
+.heroContent h1 {
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+.heroContent h1 strong {
+  font-weight: 700;
+}
+
+.heroContent > p {
+  max-width: 530px;
+  color: #eef4ff;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.buttonRow {
+  display: flex;
+  gap: 17px;
+  margin-top: 25px;
+}
+
+.heroTopics {
+  display: flex;
+  gap: 25px;
+  margin-top: 43px;
+}
+
+.heroTopics span {
+  display: flex;
+  align-items: center;
+  padding-right: 25px;
+  border-right: 1px solid #5c6980;
+  color: #7aa6e8;
+  font-size: 24px;
+  gap: 12px;
+}
+
+.heroTopics span:last-child {
+  border: 0;
+}
+
+.heroTopics b {
+  color: var(--orange);
+  font-size: 14.4px;
+  line-height: 1.2;
+}

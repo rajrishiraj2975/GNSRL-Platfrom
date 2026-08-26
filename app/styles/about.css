@@ -1,0 +1,372 @@
+/* About and Team pages. Shared header, prefooter and footer remain untouched. */
+:is(.aboutPageRoot, .teamPageRoot) > .innerPageHero {
+  height: 710px;
+  min-height: 710px;
+  background: #000d20;
+}
+
+:is(.aboutPageRoot, .teamPageRoot) > .innerPageHero .innerHeroGrid {
+  height: 622px;
+  min-height: 622px;
+}
+
+:is(.aboutPageRoot, .teamPageRoot) > .innerPageHero .innerHeroCopy .eyebrow,
+:is(.aboutContent, .teamContent) .eyebrow {
+  color: #ffb24a !important;
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+:is(.aboutPageRoot, .teamPageRoot) > .innerPageHero .innerHeroCopy h1 {
+  font-family: "Manrope Variable", Manrope, sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+:is(.aboutPageRoot, .teamPageRoot) > .innerPageHero :is(.innerHeroTitle, .innerHeroCopy > p:last-of-type),
+:is(.aboutContent, .teamContent) p {
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+:is(.aboutContent, .teamContent) h2 {
+  font-family: "Manrope Variable", Manrope, sans-serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.aboutHeroPeopleVisual {
+  position: relative;
+  display: grid;
+  width: min(670px, 100%);
+  height: 100%;
+  place-items: center;
+  margin-left: auto;
+  isolation: isolate;
+}
+
+.aboutHeroPeopleVisual::before,
+.aboutHeroPeopleVisual::after {
+  position: absolute;
+  z-index: -1;
+  width: 58%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(18 104 243 / 22%), transparent 66%);
+  content: "";
+  animation: aboutSharedValuePulse 4s ease-in-out infinite alternate;
+}
+
+.aboutHeroPeopleVisual::after {
+  width: 36%;
+  background: radial-gradient(circle, rgb(255 178 74 / 18%), transparent 70%);
+  animation-delay: -2s;
+}
+
+.aboutHeroPeopleVisual .responsivePicture {
+  display: block;
+  width: 100%;
+}
+
+.aboutHeroPeopleImage {
+  display: block;
+  width: 100%;
+  max-height: 540px;
+  object-fit: contain;
+  animation: aboutPeopleDrift 8s ease-in-out infinite alternate;
+}
+
+@keyframes aboutPeopleDrift {
+  from { transform: translate3d(0, 4px, 0) scale(0.99); }
+  to { transform: translate3d(0, -5px, 0) scale(1.01); }
+}
+
+@keyframes aboutSharedValuePulse {
+  from { opacity: 0.62; transform: scale(0.93); }
+  to { opacity: 1; transform: scale(1.08); }
+}
+
+.aboutContent > section {
+  display: flex;
+  height: 710px;
+  min-height: 710px;
+  align-items: center;
+  overflow: hidden;
+  padding-block: 64px;
+}
+
+.aboutStorySection,
+.aboutDirectionSection,
+.aboutTeamSection,
+.teamDirectorySection {
+  background: radial-gradient(circle at 12% 92%, rgb(18 104 243 / 4%), transparent 25%), #fff;
+  color: var(--ink);
+}
+
+.aboutInquirySection,
+.aboutMethodSection {
+  background: radial-gradient(circle at 78% 18%, rgb(18 104 243 / 16%), transparent 34%), linear-gradient(118deg, #001226, #001b39 68%, #022b59);
+  color: #fff;
+}
+
+.aboutSectionContent,
+.aboutTeamContent,
+.teamDirectoryContent {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.aboutSectionIntro,
+.teamDirectoryIntro {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: minmax(0, 1.08fr) minmax(330px, 0.92fr);
+  align-items: end;
+  gap: 48px;
+}
+
+.aboutSectionIntro .eyebrow,
+.teamDirectoryIntro .eyebrow {
+  margin-bottom: 16px;
+}
+
+.aboutSectionIntro h2,
+.teamDirectoryIntro h2 {
+  max-width: 720px;
+  margin: 0;
+}
+
+.aboutSectionIntro > p,
+.teamDirectoryIntro > p {
+  max-width: 530px;
+  margin: 0;
+  color: var(--muted);
+}
+
+:is(.aboutInquirySection, .aboutMethodSection) .aboutSectionIntro > p {
+  color: #cfddf0;
+}
+
+.aboutDisciplineVisual {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.aboutDisciplineVisual .responsivePicture {
+  display: block;
+  width: 100%;
+  min-height: 0;
+}
+
+.aboutDisciplineArtwork {
+  display: block;
+  width: 100%;
+  max-height: 380px;
+  object-fit: contain;
+}
+
+.aboutDisciplineLabels {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-top: 1px solid #dce6f4;
+}
+
+.aboutDisciplineLabels span {
+  padding: 12px 6px 0;
+  color: var(--blue);
+  text-align: center;
+  font-family: "Manrope Variable", Manrope, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.aboutInquiryGrid,
+.aboutMethodGrid {
+  flex: none;
+  margin-top: 32px;
+}
+
+:is(.aboutInquiryCard, .aboutMethodCard).plaCard {
+  padding: 0 !important;
+  border: 1px solid #28527f;
+  border-radius: 16px;
+  background: #002347;
+  box-shadow: none;
+}
+
+:is(.aboutInquiryCard, .aboutMethodCard) .plaCardIcon {
+  background: linear-gradient(180deg, #073563, #002347);
+  color: #6ea7ff;
+}
+
+:is(.aboutInquiryCard, .aboutMethodCard) :is(.plaCardTitle, .plaCardDescription) {
+  color: #fff;
+}
+
+:is(.aboutInquiryCard, .aboutMethodCard) .plaCardDescription {
+  color: #d9e5f4;
+}
+
+.aboutDirectionGrid {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  margin-top: 32px;
+  gap: 24px;
+}
+
+.aboutDirectionGrid article {
+  display: grid;
+  min-height: 270px;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  padding: 40px;
+  border: 1px solid #dce6f4;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--blue);
+  gap: 24px;
+  box-shadow: 0 16px 38px rgb(18 104 243 / 7%);
+}
+
+.aboutDirectionGrid h3 {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Manrope Variable", Manrope, sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.aboutDirectionGrid p {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+.aboutContent > .aboutTeamSection,
+.teamContent > .teamDirectorySection {
+  height: auto;
+  min-height: 710px;
+  overflow: visible;
+  padding-block: 72px 82px;
+}
+
+.teamMemberGrid {
+  --pla-card-height: 500px;
+  --pla-card-image-height: 270px;
+  margin-top: 36px;
+  grid-auto-rows: 500px;
+}
+
+.teamMemberCard.plaCard {
+  padding: 0 !important;
+  border: 1px solid #dce6f4;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.teamMemberImage {
+  background: #edf3fa;
+  object-fit: contain !important;
+  object-position: center top !important;
+}
+
+.teamMemberImageFallback {
+  background: radial-gradient(circle at 50% 24%, #438dff, #073563 55%, #001b39);
+  color: #fff;
+}
+
+.teamMemberImageFallback span {
+  font-family: "Manrope Variable", Manrope, sans-serif;
+  font-size: 48px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.teamMemberBody.plaCardBody {
+  padding: 14px 16px 16px !important;
+}
+
+.teamMemberRole {
+  display: -webkit-box;
+  min-height: 22px;
+  max-height: 22px;
+  margin: 2px 0 0;
+  overflow: hidden;
+  color: var(--blue);
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.6 !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.teamMemberBio.plaCardDescription {
+  min-height: 96px !important;
+  max-height: 96px !important;
+  -webkit-line-clamp: 4;
+}
+
+.teamMemberLinkedInUnavailable {
+  color: #9aa9bc;
+}
+
+.teamMemberSkeleton {
+  height: 500px;
+  border-radius: 16px;
+  background: linear-gradient(105deg, #edf3fa 20%, #f8fbff 42%, #edf3fa 64%);
+  background-size: 240% 100%;
+  animation: teamSkeleton 1.4s linear infinite;
+}
+
+@keyframes teamSkeleton {
+  to { background-position: -140% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aboutHeroPeopleImage,
+  .aboutHeroPeopleVisual::before,
+  .aboutHeroPeopleVisual::after {
+    animation: none;
+  }
+}
+
+.teamMemberEmpty {
+  margin-top: 36px;
+  padding: 56px 24px;
+  border: 1px dashed #b8c8dc;
+  border-radius: 16px;
+  background: #f8fbff;
+  color: var(--muted);
+  text-align: center;
+}
+
+.teamMemberFooter {
+  display: flex;
+  justify-content: center;
+  margin-top: 36px;
+}
+
+.teamContent > .teamDirectorySection {
+  display: flex;
+}
+
+.teamDirectoryIntro > p {
+  align-self: end;
+}

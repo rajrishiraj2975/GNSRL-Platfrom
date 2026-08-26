@@ -1,0 +1,38 @@
+import aboutImageManifest from "./aboutImages.json";
+import homeImageManifest from "./homeImages.json";
+import joinImageManifest from "./joinImages.json";
+import insightImageManifest from "./insightImages.json";
+import domainImageManifest from "./domainImages.json";
+import domainDetailImageManifest from "./domainDetailImages.json";
+import membershipImageManifest from "./membershipImages.json";
+import pageHeroImageManifest from "./pageHeroImages.json";
+import partnershipImageManifest from "./partnershipImages.json";
+import programImageManifest from "./programImages.json";
+import publicationImageManifest from "./publicationImages.json";
+import researchImageManifest from "./researchImages.json";
+import type { ResponsiveImageAsset } from "../components/ResponsiveImage";
+
+type AboutImageKey = keyof typeof aboutImageManifest;
+type HomeImageKey = keyof typeof homeImageManifest;
+type JoinImageKey = keyof typeof joinImageManifest;
+type InsightImageKey = keyof typeof insightImageManifest;
+type DomainImageKey = keyof typeof domainImageManifest;
+type MembershipImageKey = keyof typeof membershipImageManifest;
+type PageHeroImageKey = keyof typeof pageHeroImageManifest;
+type PartnershipImageKey = keyof typeof partnershipImageManifest;
+type ProgramImageKey = keyof typeof programImageManifest;
+type PublicationImageKey = keyof typeof publicationImageManifest;
+type ResearchImageKey = keyof typeof researchImageManifest;
+
+export const aboutImages = aboutImageManifest as Record<AboutImageKey, ResponsiveImageAsset>;
+export const homeImages = homeImageManifest as Record<HomeImageKey, ResponsiveImageAsset>;
+export const joinImages = joinImageManifest as Record<JoinImageKey, ResponsiveImageAsset>;
+export const insightImages = insightImageManifest as Record<InsightImageKey, ResponsiveImageAsset>;
+export const domainImages = domainImageManifest as Record<DomainImageKey, ResponsiveImageAsset>;
+export const domainDetailImages = domainDetailImageManifest as Record<string, ResponsiveImageAsset>;
+export const membershipImages = membershipImageManifest as Record<MembershipImageKey, ResponsiveImageAsset>;
+export const pageHeroImages = pageHeroImageManifest as Record<PageHeroImageKey, ResponsiveImageAsset>;
+export const partnershipImages = partnershipImageManifest as Record<PartnershipImageKey, ResponsiveImageAsset>;
+export const programImages = programImageManifest as Record<ProgramImageKey, ResponsiveImageAsset>;
+export const publicationImages = publicationImageManifest as Record<PublicationImageKey, ResponsiveImageAsset>;
+export const researchImages = researchImageManifest as Record<ResearchImageKey, ResponsiveImageAsset>;

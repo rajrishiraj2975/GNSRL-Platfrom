@@ -1,0 +1,196 @@
+/* Exact typography system for the Research page. */
+.researchPageRoot .innerPageHero {
+  height: 710px;
+  min-height: 710px;
+}
+
+.researchPageRoot .innerHeroGrid {
+  height: 622px;
+  min-height: 622px;
+}
+
+.researchPageRoot .innerPageHeroImmersive .innerHeroVisual {
+  left: 28%;
+}
+
+.researchPageRoot .innerPageHeroImmersive .innerHeroDiagram {
+  object-fit: contain;
+  object-position: right center;
+}
+
+.researchPageRoot .innerHeroCopy h1 {
+  font-family: "Manrope Variable", Manrope, Inter, sans-serif;
+  font-size: 48px;
+  font-weight: 650;
+  line-height: 1.08;
+}
+
+.researchPageRoot .researchPage h2 {
+  font-family: "Manrope Variable", Manrope, Inter, sans-serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.researchPageRoot .siteHeader :is(.navigation a, .joinLink) {
+  font-family: "Manrope Variable", Manrope, Inter, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.researchPageRoot :is(.innerPageHero, .researchPage, .callToAction) .button,
+.researchPageRoot .researchPage button {
+  font-family: "Manrope Variable", Manrope, Inter, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.researchPageRoot .innerHeroCopy > p:last-of-type,
+.researchPageRoot .researchPage > section p,
+.researchPageRoot .callToAction p {
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.researchPageRoot .researchPage :is(.fieldCard strong, .crossDomainCard h3, .researchAudienceCard h3) {
+  font-family: "Manrope Variable", Manrope, Inter, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.researchPageRoot .researchPage :is(.fieldDescription, .crossDomainCard p, .researchAudienceDescription) {
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.researchPageRoot :is(.innerPageHero, .researchPage, .callToAction) .eyebrow {
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.researchPageRoot .innerHeroTitle,
+.researchPageRoot .researchPage :is(.connectedLensLabel, .researchMotionLabels span) {
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.researchPageRoot .researchPage :is(.fieldCouncilAction, .researchAudienceAction),
+.researchPageRoot .researchPage :is(th, .tableHeading) {
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.researchPageRoot .researchPage :is(td, .tableContent) {
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .researchPageRoot .innerPageHero.innerPageHeroImmersive {
+    height: 740px;
+    min-height: 740px;
+  }
+
+  .researchPageRoot .innerPageHeroImmersive .innerHeroGrid {
+    height: 660px;
+    min-height: 660px;
+    padding-bottom: 32px;
+  }
+
+  .researchPageRoot .innerPageHeroImmersive .innerHeroCopy {
+    padding-top: 235px;
+  }
+
+  .researchPageRoot .innerPageHeroImmersive .innerHeroVisual {
+    right: calc((100% - 100vw) / 2);
+    left: calc((100% - 100vw) / 2);
+    height: 300px;
+  }
+
+  .researchPageRoot .innerPageHeroImmersive .innerHeroDiagram {
+    object-position: center;
+  }
+
+  .researchPageRoot .innerHeroCopy h1 {
+    font-size: 36px;
+  }
+
+  .researchPageRoot .researchPage h2 {
+    font-size: 32px;
+  }
+
+  .researchPageRoot .siteHeader :is(.navigation a, .joinLink),
+  .researchPageRoot :is(.innerPageHero, .researchPage, .callToAction) .button,
+  .researchPageRoot .researchPage button {
+    font-size: 15px;
+  }
+
+  .researchPageRoot .innerHeroCopy > p:last-of-type,
+  .researchPageRoot .researchPage > section p,
+  .researchPageRoot .callToAction p {
+    font-size: 15px;
+  }
+
+  .researchPageRoot .researchPage :is(.fieldCard strong, .crossDomainCard h3, .researchAudienceCard h3) {
+    font-size: 18px;
+  }
+
+  .researchPageRoot :is(.innerPageHero, .researchPage, .callToAction) .eyebrow {
+    font-size: 13px;
+  }
+
+  .researchPageRoot .innerHeroTitle,
+  .researchPageRoot .researchPage :is(.connectedLensLabel, .researchMotionLabels span) {
+    font-size: 15px;
+  }
+
+  .researchPageRoot .researchPage :is(th, .tableHeading) {
+    font-size: 13px;
+  }
+
+  .researchPageRoot .researchPage :is(td, .tableContent) {
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .researchPageRoot .innerPageHero.innerPageHeroImmersive {
+    height: 680px;
+    min-height: 680px;
+  }
+
+  .researchPageRoot .innerPageHeroImmersive .innerHeroGrid {
+    height: 592px;
+    min-height: 592px;
+    padding: 28px 0 36px;
+  }
+
+  .researchPageRoot .innerPageHeroImmersive .innerHeroCopy {
+    padding-top: 205px;
+  }
+
+  .researchPageRoot .innerPageHeroImmersive .innerHeroVisual {
+    right: calc((100% - 100vw) / 2);
+    left: calc((100% - 100vw) / 2);
+    height: 285px;
+  }
+
+  .researchPageRoot .innerPageHeroImmersive .innerHeroDiagram {
+    object-position: center;
+  }
+}

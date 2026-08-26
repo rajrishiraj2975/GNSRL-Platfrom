@@ -1,0 +1,361 @@
+/* One shared header, pre-footer call to action and footer for every public page. */
+.siteHeader.siteHeader {
+  width: min(1180px, calc(100% - 64px));
+  height: 76px;
+  margin: 12px auto 0;
+  padding: 8px 22px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 999px;
+  background: rgb(18 26 42 / 88%);
+  box-shadow: 0 12px 34px rgb(0 5 17 / 22%);
+  backdrop-filter: blur(16px);
+  gap: 38px;
+}
+
+.siteHeader .brandMark {
+  position: relative;
+  width: 58px;
+  height: 58px;
+}
+
+.siteHeader .brandNeuronField {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.siteHeader .brandNeuronField svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.siteHeader .brandNeuronPath {
+  fill: none;
+  stroke: #ffb52e;
+  stroke-dasharray: 14 86;
+  stroke-dashoffset: 100;
+  stroke-linecap: round;
+  stroke-width: 2.6;
+  opacity: 0;
+  animation: brandNeuronFire 3.15s linear infinite;
+  animation-delay: -0.35s;
+}
+
+.siteHeader .brandNeuronPath.pathTwo {
+  stroke: #ffe08a;
+  stroke-dasharray: 11 32 7 50;
+  animation-name: brandNeuronFireReverse;
+  animation-duration: 3.8s;
+  animation-delay: -1.7s;
+}
+
+.siteHeader .brandNeuronPath.pathThree {
+  stroke: #ff9f18;
+  stroke-dasharray: 8 42 12 38;
+  animation-duration: 3.45s;
+  animation-delay: -2.55s;
+}
+
+.siteHeader .brandNeuronPath.pathFour {
+  stroke: #ffc857;
+  stroke-dasharray: 9 58 5 28;
+  animation-name: brandNeuronFireDrift;
+  animation-duration: 4.05s;
+  animation-delay: -1.05s;
+}
+
+.siteHeader .brandNeuronSpark {
+  fill: #fffdf1;
+  stroke: #ffae00;
+  stroke-width: 1.8;
+  opacity: 0;
+  animation: brandNeuronIgnite 3.15s ease-out infinite;
+  animation-delay: -0.35s;
+}
+
+.siteHeader .brandNeuronSpark.sparkTwo {
+  animation-duration: 3.8s;
+  animation-delay: -1.7s;
+}
+
+.siteHeader .brandNeuronSpark.sparkThree {
+  animation-duration: 3.45s;
+  animation-delay: -2.55s;
+}
+
+.siteHeader .brandNeuronSpark.sparkFour {
+  animation-duration: 4.05s;
+  animation-delay: -1.05s;
+}
+
+@keyframes brandNeuronFire {
+  0%, 8% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  62% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  76%, 100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+@keyframes brandNeuronIgnite {
+  0%, 7%, 100% {
+    opacity: 0;
+    transform: scale(0.45);
+    transform-origin: center;
+  }
+  11% {
+    opacity: 1;
+    transform: scale(1.45);
+  }
+  20% {
+    opacity: 0.75;
+    transform: scale(0.85);
+  }
+  30% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+}
+
+@keyframes brandNeuronFireReverse {
+  0%, 10% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+  16% {
+    opacity: 1;
+  }
+  58% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  73%, 100% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+}
+
+@keyframes brandNeuronFireDrift {
+  0%, 14% {
+    stroke-dashoffset: 115;
+    opacity: 0;
+  }
+  19% {
+    opacity: 1;
+  }
+  48% {
+    stroke-dashoffset: 34;
+    opacity: 0.92;
+  }
+  57% {
+    opacity: 0.35;
+  }
+  64% {
+    opacity: 1;
+  }
+  82%, 100% {
+    stroke-dashoffset: -105;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .siteHeader :is(.brandNeuronPath, .brandNeuronSpark) {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+.siteHeader .navigation {
+  gap: 36px;
+}
+
+.siteHeader :is(.navigation a, .joinLink) {
+  font-family: "Manrope Variable", Manrope, Inter, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.callToAction.callToAction {
+  border-bottom: 1px solid #2264a3;
+  background: #001b3a;
+  color: #fff;
+  font-family: "Inter Variable", Inter, "Segoe UI", sans-serif;
+}
+
+.callToAction .callToActionInner {
+  display: flex;
+  width: min(1180px, calc(100% - 64px));
+  height: 105px;
+  align-items: center;
+  margin: auto;
+  padding: 0;
+  gap: 25px;
+}
+
+.callToAction .callToActionInner h2 {
+  margin: 0 auto 0 0;
+  color: #fff;
+  font-family: "Manrope Variable", Manrope, Inter, sans-serif;
+  font-size: 28.8px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.callToAction .pulse {
+  width: 112px;
+  height: 72px;
+  flex: 0 0 auto;
+}
+
+.callToAction.callToAction .button {
+  flex: 0 0 auto;
+  font-family: "Manrope Variable", Manrope, Inter, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.siteFooter.siteFooter {
+  padding: 20px 0 24px;
+  background: #00172f;
+  color: #fff;
+  font-family: "Inter Variable", Inter, "Segoe UI", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.siteFooter .footerGrid {
+  width: min(1180px, calc(100% - 64px));
+  grid-template-columns: 2.2fr 4fr;
+  gap: 32px;
+}
+
+.siteFooter .footerNavigation {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.siteFooter .footerBrand h2 {
+  color: #fff;
+  font-family: "Manrope Variable", Manrope, Inter, sans-serif;
+  font-size: 31px;
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.siteFooter .footerBrand strong {
+  color: #fff;
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.65;
+}
+
+.siteFooter .footerBrand p {
+  max-width: 245px;
+  color: #d5deea;
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.siteFooter .footerColumn {
+  font-size: 14px;
+  gap: 6px;
+}
+
+.siteFooter .footerColumn a,
+.siteFooter .socialIconButton {
+  color: #dbe4f1;
+  font-family: "Manrope Variable", Manrope, Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.siteFooter .socialIconButton {
+  width: 34px;
+  height: 34px;
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .siteHeader.siteHeader,
+  .callToAction .callToActionInner,
+  .siteFooter .footerGrid {
+    width: min(calc(100% - 36px), 720px);
+  }
+
+  .callToAction .callToActionInner {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 30px 0;
+  }
+
+  .siteFooter .footerGrid {
+    grid-template-columns: 1.5fr 3fr;
+  }
+
+  .siteFooter .footerNavigation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .siteHeader.siteHeader {
+    width: calc(100% - 32px);
+    height: 68px;
+    padding: 7px 16px;
+  }
+
+  .siteHeader .brandMark {
+    width: 52px;
+    height: 52px;
+  }
+
+  .siteHeader :is(.navigation a, .joinLink) {
+    font-size: 15px;
+  }
+
+  .callToAction .callToActionInner {
+    display: grid;
+    width: calc(100% - 32px);
+  }
+
+  .callToAction .callToActionInner h2 {
+    margin: 0;
+    font-size: 25.6px;
+  }
+
+  .callToAction.callToAction .button {
+    font-size: 15px;
+  }
+
+  .siteFooter .footerGrid {
+    width: calc(100% - 32px);
+    grid-template-columns: 1fr;
+  }
+
+  .siteFooter .footerNavigation {
+    grid-template-columns: 1fr 1fr;
+  }
+}

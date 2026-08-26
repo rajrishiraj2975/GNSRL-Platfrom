@@ -1,0 +1,85 @@
+.participationSection {
+  display: block;
+  padding-block: 76px 82px;
+}
+
+.participationIntroduction h2 {
+  max-width: 920px;
+  letter-spacing: -0.035em;
+}
+
+.participationCardGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 34px;
+}
+
+.participationCard {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.participationCardCopy {
+  min-height: 82px;
+}
+
+.participationCard h3 {
+  color: var(--ink);
+}
+
+.participationCard p {
+  max-width: 470px;
+  margin: 4px 0 0;
+}
+
+.participationVisual {
+  display: grid;
+  overflow: hidden;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  border: 1px solid #e1eaf6;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 52% 46%, rgb(49 132 242 / 12%), transparent 45%),
+    linear-gradient(135deg, #f9fbff, #edf4fd);
+}
+
+.participationVisual.leadVisual {
+  background:
+    radial-gradient(circle at 52% 46%, rgb(255 147 0 / 14%), transparent 45%),
+    linear-gradient(135deg, #fffdf9, #f8f2e8);
+}
+
+.participationImage {
+  display: block;
+  width: 84%;
+  height: 92%;
+  object-fit: contain;
+}
+
+@media (max-width: 960px) {
+  .participationCardGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 22px;
+  }
+}
+
+@media (max-width: 700px) {
+  .participationSection {
+    padding-block: 64px;
+  }
+
+  .participationCardGrid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .participationImage {
+    width: 80%;
+    height: 92%;
+  }
+}

@@ -1,0 +1,130 @@
+@media (max-width: 1000px) {
+  .researchPageRoot .researchPage > .contentSection {
+    padding-inline: 28px;
+  }
+
+  .researchPageRoot .connectedLensSection.connectedLensSection,
+  .researchPageRoot .crossDomainSection.crossDomainSection,
+  .researchPageRoot .researchMotionSection.researchMotionSection,
+  .researchPageRoot .researchAudienceSection.researchAudienceSection,
+  .researchPageRoot .researchFieldsDarkSection.researchFieldsDarkSection {
+    height: auto;
+    min-height: 0;
+    padding-block: 56px;
+  }
+
+  .researchPageRoot .connectedLensContent {
+    width: min(100%, calc(100vw - 56px));
+  }
+
+  .researchPageRoot .connectedLensVisual,
+  .researchPageRoot img.connectedLensImage.sectionArtworkStandard {
+    height: 360px !important;
+    max-height: 360px !important;
+  }
+
+  .researchPageRoot .crossDomainPathway {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .researchPageRoot .crossDomainCard:last-child {
+    grid-column: 1 / -1;
+    width: calc((100% - 20px) / 2);
+  }
+
+  .researchPageRoot .researchMotionContent {
+    min-height: 0;
+  }
+
+  .researchPageRoot .researchMotionVisual,
+  .researchPageRoot img.researchMotionImage.sectionArtworkStandard {
+    height: 300px !important;
+    max-height: 300px !important;
+  }
+
+  .researchPageRoot .fieldGrid,
+  .researchPageRoot .researchAudienceGrid {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .researchPageRoot :is(.innerPageHero, .researchPage) .eyebrow {
+    font-size: 13px !important;
+  }
+
+  .researchPageRoot .researchPage h2 {
+    font-size: 32px !important;
+  }
+
+  .researchPageRoot .researchPage p {
+    font-size: 15px !important;
+  }
+
+  .researchPageRoot .researchPage > .contentSection {
+    padding-inline: 16px;
+  }
+
+  .researchPageRoot .connectedLensSection.connectedLensSection,
+  .researchPageRoot .crossDomainSection.crossDomainSection,
+  .researchPageRoot .researchMotionSection.researchMotionSection,
+  .researchPageRoot .researchAudienceSection.researchAudienceSection,
+  .researchPageRoot .researchFieldsDarkSection.researchFieldsDarkSection {
+    padding-block: 48px;
+  }
+
+  .researchPageRoot .connectedLensContent {
+    width: 100%;
+  }
+
+  .researchPageRoot .connectedLensVisual,
+  .researchPageRoot img.connectedLensImage.sectionArtworkStandard {
+    width: 100% !important;
+    height: 300px !important;
+    max-height: 300px !important;
+  }
+
+  .researchPageRoot .connectedLensLabel {
+    font-size: 12px !important;
+  }
+
+  .researchPageRoot .crossDomainPathway {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .researchPageRoot .crossDomainCard,
+  .researchPageRoot .crossDomainCard:last-child {
+    width: 100%;
+    height: 220px;
+    min-height: 220px;
+    grid-column: auto;
+    align-items: center;
+    text-align: center;
+  }
+
+  .researchPageRoot .crossDomainCard h3 {
+    min-height: 0;
+    font-size: 18px;
+  }
+
+  .researchPageRoot .researchMotionVisual,
+  .researchPageRoot img.researchMotionImage.sectionArtworkStandard {
+    height: 220px !important;
+    max-height: 220px !important;
+  }
+
+  .researchPageRoot .researchMotionLabels {
+    padding: 42px 6px 12px;
+  }
+
+  .researchPageRoot .researchMotionLabels span {
+    font-size: 11px;
+  }
+
+  .researchPageRoot .fieldGrid,
+  .researchPageRoot .researchAudienceGrid {
+    gap: 16px;
+  }
+}

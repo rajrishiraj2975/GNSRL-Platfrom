@@ -1,0 +1,36 @@
+{
+  "heroPeople": {
+    "source": "assets/images/masters/pages/about/hero/about-people-shared-value-transparent-4k.png",
+    "trim": true,
+    "width": 3840,
+    "height": 2505,
+    "fallback": "/images/pages/about/hero/optimized/about-people-1280.webp",
+    "avif": [
+      { "src": "/images/pages/about/hero/optimized/about-people-768.avif", "width": 768 },
+      { "src": "/images/pages/about/hero/optimized/about-people-1280.avif", "width": 1280 },
+      { "src": "/images/pages/about/hero/optimized/about-people-1920.avif", "width": 1920 }
+    ],
+    "webp": [
+      { "src": "/images/pages/about/hero/optimized/about-people-768.webp", "width": 768 },
+      { "src": "/images/pages/about/hero/optimized/about-people-1280.webp", "width": 1280 },
+      { "src": "/images/pages/about/hero/optimized/about-people-1920.webp", "width": 1920 }
+    ]
+  },
+  "connectedDisciplines": {
+    "source": "assets/images/masters/pages/about/sections/about-connected-disciplines-transparent-4k.png",
+    "trim": true,
+    "width": 3840,
+    "height": 1056,
+    "fallback": "/images/pages/about/sections/optimized/about-connected-disciplines-1280.webp",
+    "avif": [
+      { "src": "/images/pages/about/sections/optimized/about-connected-disciplines-768.avif", "width": 768 },
+      { "src": "/images/pages/about/sections/optimized/about-connected-disciplines-1280.avif", "width": 1280 },
+      { "src": "/images/pages/about/sections/optimized/about-connected-disciplines-1920.avif", "width": 1920 }
+    ],
+    "webp": [
+      { "src": "/images/pages/about/sections/optimized/about-connected-disciplines-768.webp", "width": 768 },
+      { "src": "/images/pages/about/sections/optimized/about-connected-disciplines-1280.webp", "width": 1280 },
+      { "src": "/images/pages/about/sections/optimized/about-connected-disciplines-1920.webp", "width": 1920 }
+    ]
+  }
+}

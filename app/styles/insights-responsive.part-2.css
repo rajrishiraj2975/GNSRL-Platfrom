@@ -1,0 +1,343 @@
+@media (max-width: 767px) {
+  .insightsPage > .innerPageHero {
+    min-height: 640px;
+  }
+
+  .insightsPage > .innerPageHero .innerHeroGrid {
+    min-height: 572px;
+  }
+
+  .insightsPage > .innerPageHeroImmersive .innerHeroVisual {
+    right: 0;
+    width: 100vw;
+  }
+
+  .insightsPage > .innerPageHeroImmersive .innerHeroDiagram {
+    object-position: center top;
+  }
+
+  .insightsPage > .innerPageHero h1,
+  .insightDetailHeading h1 {
+    font-size: 36px;
+  }
+
+  .insightsPage :is(.innerPageHero, .insightsContent) .eyebrow {
+    font-size: 13px;
+  }
+
+  .insightsContent h2 {
+    font-size: 32px;
+  }
+
+  .insightsContent p,
+  .insightsPage > .innerPageHero :is(.innerHeroTitle, .innerHeroCopy > p:last-of-type) {
+    font-size: 15px;
+  }
+
+  .insightsContent > section {
+    padding-block: 48px;
+  }
+
+  .insightGrid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+    margin-top: 24px;
+    gap: 16px;
+  }
+
+  .insightCard {
+    min-height: var(--pla-card-height);
+  }
+
+  .insightCard .plaCardTitle {
+    min-height: 48px;
+    font-size: 18px;
+  }
+
+  .insightArchiveControls,
+  .contentArchiveControlsThree {
+    grid-template-columns: 1fr;
+    margin-top: 24px;
+  }
+
+  .insightExploreControls,
+  .insightNewsColumns {
+    grid-template-columns: 1fr;
+  }
+
+  .insightNewsColumn {
+    padding: 20px;
+  }
+
+  .insightNewsList article {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .insightSearch,
+  .contentArchiveSearch {
+    grid-column: auto;
+  }
+
+  .insightArchiveControls :is(input, select),
+  .contentArchiveControls :is(input, select) {
+    height: 52px;
+  }
+
+  .insightDetailHero {
+    min-height: 480px;
+  }
+
+  .insightDetailHeading {
+    min-height: 412px;
+    padding-block: 48px;
+  }
+
+  .insightDetailBody {
+    padding-block: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .insightCard,
+  .insightCard::after {
+    transition: none;
+  }
+}
+
+/* Profile-led GNSRL interview detail */
+.insightInterviewHero {
+  min-height: 710px;
+  overflow: hidden;
+}
+
+.insightInterviewHeroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 900px);
+  align-items: center;
+  gap: 0;
+  min-height: 622px;
+  padding-block: 48px;
+}
+
+.insightInterviewHeroCopy {
+  position: relative;
+  z-index: 2;
+}
+
+.insightInterviewHeroCopy .eyebrow,
+.insightInterviewProfile .eyebrow,
+.insightInterviewArticle .eyebrow {
+  color: #ffb24a;
+}
+
+.insightInterviewHeroCopy h1 {
+  max-width: 650px;
+  margin: 18px 0 0;
+  color: #fff;
+  font: 700 48px/1.08 Manrope, sans-serif;
+}
+
+.insightInterviewStandfirst {
+  max-width: 620px;
+  margin-top: 20px;
+}
+
+.insightInterviewStandfirst p {
+  margin: 0;
+  color: #c8d7ec;
+  font: 400 16px/1.65 Inter, sans-serif;
+}
+
+.insightInterviewHeroMeta {
+  display: grid;
+  gap: 4px;
+  margin-top: 28px;
+  color: #9fb5d3;
+  font: 400 14px/1.5 Inter, sans-serif;
+}
+
+.insightInterviewHeroMeta strong {
+  color: #fff;
+  font: 600 20px/1.3 Manrope, sans-serif;
+}
+
+.insightInterviewHeroVisual {
+  position: relative;
+  height: 500px;
+  overflow: hidden;
+  border: 1px solid rgba(121, 177, 255, 0.35);
+  border-radius: 28px 28px 96px 28px;
+  background: linear-gradient(145deg, rgba(22, 72, 129, 0.72), rgba(3, 28, 57, 0.95));
+  box-shadow: 0 30px 80px rgba(0, 17, 42, 0.42);
+}
+
+.insightInterviewHeroVisual::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 58%, rgba(0, 19, 43, 0.28));
+  content: "";
+  pointer-events: none;
+}
+
+.insightInterviewHeroVisual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.insightInterviewImageFallback {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: rgba(255, 178, 74, 0.8);
+  font: 700 36px/1 Manrope, sans-serif;
+  letter-spacing: 0.18em;
+}
+
+.insightInterviewStorySection {
+  padding-block: 80px;
+  background: radial-gradient(circle at 88% 8%, rgba(224, 237, 255, 0.7), transparent 32%), #fff;
+}
+
+.insightInterviewStoryGrid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.36fr) minmax(0, 0.64fr);
+  align-items: start;
+  gap: 80px;
+}
+
+.insightInterviewProfile {
+  position: sticky;
+  top: 116px;
+  padding: 32px;
+  border: 1px solid #d8e4f4;
+  border-radius: 16px;
+  background: #f3f7fd;
+}
+
+.insightInterviewProfilePortrait {
+  width: 100%;
+  height: 270px;
+  margin-top: 18px;
+  overflow: hidden;
+  border: 1px solid #dce6f4;
+  border-radius: 14px;
+  background: #edf3fa;
+}
+
+.insightInterviewProfilePortrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+}
+
+.insightInterviewProfile h2 {
+  margin: 14px 0 0;
+  color: #071731;
+  font: 600 28px/1.2 Manrope, sans-serif;
+}
+
+.insightInterviewRole {
+  margin: 10px 0 0;
+  color: #536079;
+  font: 400 15px/1.6 Inter, sans-serif;
+}
+
+.insightInterviewFacts {
+  display: grid;
+  gap: 16px;
+  margin: 28px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid #d8e4f4;
+}
+
+.insightInterviewFacts div {
+  display: grid;
+  gap: 3px;
+}
+
+.insightInterviewFacts dt {
+  color: #6d7e97;
+  font: 700 12px/1.2 Inter, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.insightInterviewFacts dd {
+  margin: 0;
+  color: #132846;
+  font: 500 15px/1.5 Inter, sans-serif;
+}
+
+.insightInterviewSource {
+  width: 100%;
+  margin-top: 28px;
+}
+
+.insightInterviewArticle > h2 {
+  max-width: 720px;
+  margin: 14px 0 0;
+  color: #071731;
+  font: 600 36px/1.15 Manrope, sans-serif;
+}
+
+.insightInterviewContent {
+  max-width: 780px;
+  margin-top: 40px;
+}
+
+.insightInterviewContent :is(h2, h3) {
+  margin: 48px 0 14px;
+  color: #071731;
+  font: 600 24px/1.3 Manrope, sans-serif;
+}
+
+.insightInterviewContent :is(h2, h3):first-child {
+  margin-top: 0;
+}
+
+.insightInterviewContent :is(h2, h3)::before {
+  display: block;
+  width: 44px;
+  height: 3px;
+  margin-bottom: 16px;
+  border-radius: 999px;
+  background: #ff9300;
+  content: "";
+}
+
+.insightInterviewContent p,
+.insightInterviewContent li {
+  color: #536079;
+  font: 400 16px/1.65 Inter, sans-serif;
+}
+
+.insightInterviewContent p {
+  margin: 0 0 24px;
+}
+
+.insightInterviewContent :is(ul, ol) {
+  margin: 0 0 24px;
+  padding-left: 24px;
+}
+
+.insightInterviewEmpty {
+  margin-top: 32px;
+  color: #536079;
+  font: 400 16px/1.65 Inter, sans-serif;
+}
+
+@media (max-width: 1023px) {
+  .insightInterviewHeroGrid {
+    grid-template-columns: minmax(0, 900px);
+    gap: 0;
+  }
+
+  .insightInterviewStoryGrid {
+    gap: 40px;
+  }
+}

@@ -1,0 +1,390 @@
+/* Final responsive guardrails shared by every public page.
+   This file is intentionally imported last so page-specific legacy rules
+   cannot reintroduce mobile clipping or inconsistent hero placement. */
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+:is(
+  .homePage,
+  .researchPageRoot,
+  .domainsPageRoot,
+  .programsPage,
+  .publicationsPage,
+  .membershipPageRoot,
+  .partnershipsPage,
+  .aboutPageRoot,
+  .teamPageRoot,
+  .joinPageRoot,
+  .insightsPage,
+  .domainDetailPageRoot
+) {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Keep the shared mobile navigation above every hero artwork layer. Hero
+   visuals use absolute positioning and several legacy stacking contexts, so
+   the menu needs one explicit, opaque foreground layer on every public page. */
+@media (max-width: 900px) {
+  .siteHeader.siteHeader {
+    z-index: 1000 !important;
+    isolation: isolate;
+    overflow: visible;
+  }
+
+  .siteHeader .menuButton {
+    position: relative;
+    z-index: 1002;
+  }
+
+  .siteHeader .navigation,
+  .siteHeader .navigation.open {
+    z-index: 1001;
+    max-height: calc(100dvh - 104px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #121a2a;
+    backdrop-filter: none;
+    scrollbar-width: none;
+  }
+
+  .siteHeader .navigation::-webkit-scrollbar {
+    display: none;
+  }
+
+  section:has(> .siteHeader .navigation.open) {
+    overflow: visible !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  /* About-style hero standard: artwork first, copy below it. */
+  .innerPageHero.innerPageHeroImmersive {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 56px;
+  }
+
+  .innerPageHeroImmersive .innerHeroGrid {
+    position: relative;
+    display: flex !important;
+    width: calc(100% - 48px) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    flex-direction: column;
+    justify-content: flex-start !important;
+    margin-inline: auto !important;
+    padding: 0 !important;
+  }
+
+  .innerPageHeroImmersive .innerHeroCopy {
+    width: 100% !important;
+    max-width: 720px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    display: block !important;
+    justify-content: initial !important;
+    padding: 328px 0 0 !important;
+  }
+
+  body .innerPageHero.innerPageHeroImmersive .innerHeroGrid > .innerHeroVisual {
+    position: absolute !important;
+    top: 0 !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: 50% !important;
+    display: grid !important;
+    width: 100vw !important;
+    height: 280px !important;
+    max-width: none !important;
+    max-height: 280px !important;
+    align-items: center !important;
+    justify-items: center !important;
+    overflow: hidden !important;
+    opacity: 1 !important;
+    transform: translateX(-50%);
+  }
+
+  body .innerPageHero.innerPageHeroImmersive .innerHeroGrid > .innerHeroVisual > .responsivePicture,
+  body .innerPageHero.innerPageHeroImmersive .innerHeroGrid > .innerHeroVisual > :is(div, picture) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  body .innerPageHero.innerPageHeroImmersive .innerHeroGrid > .innerHeroVisual .innerHeroDiagram {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    transform: none !important;
+  }
+
+  body .innerPageHero.innerPageHeroImmersive .innerHeroGrid > .innerHeroVisual::after {
+    background: linear-gradient(0deg, #000d20 0%, rgb(0 13 32 / 58%) 16%, transparent 48%) !important;
+  }
+
+  .domainDetailPageRoot > .innerPageHero .innerHeroGrid::before {
+    display: none !important;
+  }
+
+  /* The application form uses the same image-first internal hero standard. */
+  .membershipApplicationHero {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 56px;
+  }
+
+  .membershipApplicationHeroContent {
+    position: relative;
+    display: flex !important;
+    width: calc(100% - 48px) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    flex-direction: column;
+    margin-inline: auto !important;
+    padding: 0 !important;
+  }
+
+  .membershipApplicationHeroCopy {
+    width: 100% !important;
+    max-width: 720px !important;
+    min-height: 0 !important;
+    padding-top: 328px !important;
+  }
+
+  .membershipApplicationHeroVisual {
+    position: absolute !important;
+    top: 0 !important;
+    left: 50% !important;
+    display: grid !important;
+    width: 100vw !important;
+    height: 280px !important;
+    max-height: 280px !important;
+    overflow: hidden !important;
+    transform: translateX(-50%);
+  }
+
+  .membershipApplicationHeroVisual .responsivePicture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .membershipApplicationHeroImage {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    opacity: 1 !important;
+  }
+
+  /* Home uses the same mobile hero rhythm as About. */
+  .homePage .heroSection {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 56px;
+  }
+
+  .homePage .heroContent {
+    width: calc(100% - 48px) !important;
+    padding: 328px 0 0 !important;
+  }
+
+  .homePage .heroImage {
+    top: 88px !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: 50% !important;
+    width: 100vw !important;
+    height: 280px !important;
+    opacity: 1;
+    object-fit: contain !important;
+    object-position: center !important;
+    transform: translateX(-50%) !important;
+  }
+
+  .homePage .heroSignals {
+    display: none;
+  }
+
+  .homePage .heroSection::after {
+    background: linear-gradient(180deg, transparent 88px, rgb(0 13 32 / 10%) 250px, #000d20 376px) !important;
+  }
+
+  /* Reset the old translated 820px signal artwork rule. */
+  .homePage .signalJourney {
+    min-height: 0 !important;
+    overflow: visible;
+  }
+
+  .homePage .signalJourney > .responsivePicture {
+    display: block;
+    width: 100%;
+  }
+
+  .homePage img.signalStoryImage {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    transform: none !important;
+  }
+
+  .domainsPageRoot .innerHeroCopy,
+  .domainsPageRoot .innerHeroCopy :is(h1, p),
+  .domainsPageRoot .innerHeroActions {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .innerPageHero.innerPageHeroImmersive {
+    padding-bottom: 48px;
+  }
+
+  .innerPageHeroImmersive .innerHeroGrid {
+    width: calc(100% - 32px) !important;
+  }
+
+  .innerPageHeroImmersive .innerHeroCopy {
+    max-width: 100% !important;
+    padding-top: 280px !important;
+  }
+
+  body .innerPageHero.innerPageHeroImmersive .innerHeroGrid > .innerHeroVisual {
+    height: 240px !important;
+    max-height: 240px !important;
+  }
+
+  .membershipApplicationHero {
+    padding-bottom: 48px;
+  }
+
+  .membershipApplicationHeroContent {
+    width: calc(100% - 32px) !important;
+  }
+
+  .membershipApplicationHeroCopy {
+    max-width: 100% !important;
+    padding-top: 280px !important;
+  }
+
+  .membershipApplicationHeroVisual {
+    height: 240px !important;
+    max-height: 240px !important;
+  }
+
+  .membershipApplicationHero h1 {
+    max-width: 100%;
+    font-size: 36px !important;
+    line-height: 1.08 !important;
+    overflow-wrap: break-word;
+  }
+
+  .innerPageHeroImmersive .innerHeroCopy h1 {
+    max-width: 100% !important;
+    font-size: 36px !important;
+    line-height: 1.08 !important;
+    overflow-wrap: break-word;
+  }
+
+  .innerPageHeroImmersive .innerHeroTitle,
+  .innerPageHeroImmersive .innerHeroCopy > p:last-of-type {
+    max-width: 100% !important;
+    font-size: 15px !important;
+  }
+
+  .innerPageHeroImmersive .innerHeroActions {
+    width: 100%;
+  }
+
+  .innerPageHeroImmersive .innerHeroActions .button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .homePage .heroSection {
+    padding-bottom: 48px;
+  }
+
+  .homePage .heroContent {
+    width: calc(100% - 32px) !important;
+    padding: 280px 0 0 !important;
+  }
+
+  .homePage .heroImage {
+    height: 240px !important;
+  }
+
+  .homePage .heroSection::after {
+    background: linear-gradient(180deg, transparent 88px, rgb(0 13 32 / 10%) 220px, #000d20 336px) !important;
+  }
+
+  .homePage .heroContent h1 {
+    max-width: 100%;
+    font-size: 36px !important;
+    overflow-wrap: break-word;
+  }
+
+  .homePage .buttonRow {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .homePage .buttonRow .button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .homePage .heroTopics {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  .homePage .heroTopics span {
+    padding: 0;
+    border: 0;
+    font-size: 18px;
+  }
+
+  .homePage .signalJourney {
+    margin-top: 24px;
+  }
+
+  .homePage .signalMilestones {
+    margin-top: 18px;
+  }
+
+  .domainsPageRoot .innerHeroCopy :is(.eyebrow, .innerHeroTitle, h1, p),
+  .domainsPageRoot .innerHeroActions {
+    margin-left: 0 !important;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aboutHeroPeopleImage {
+    animation: none;
+  }
+}

@@ -1,0 +1,320 @@
+.contactSettingsForm {
+  max-width: 960px;
+}
+
+.contactSettingsForm textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d8e0ea;
+  border-radius: 6px;
+  background: #fff;
+  color: #071731;
+  font: inherit;
+  resize: vertical;
+}
+
+.contactSettingColumns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.contactSettingBlock {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid #e0e6ee;
+  border-radius: 8px;
+}
+
+.contactInterestEditor {
+  display: grid;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.contactEditorHeading,
+.contactInterestRow,
+.contactEnquiryToolbar,
+.contactEnquiryDetailHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.contactEditorHeading > div {
+  display: grid;
+  gap: 4px;
+}
+
+.contactEditorHeading strong {
+  color: #071731;
+}
+
+.contactEditorHeading small {
+  color: #5f6f84;
+}
+
+.contactEditorHeading button,
+.contactInterestActions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: auto;
+  padding: 9px 12px;
+}
+
+.contactEditorHeading svg,
+.contactInterestActions svg {
+  width: 17px;
+  height: 17px;
+}
+
+.contactInterestRow {
+  padding: 12px;
+  border: 1px solid #e0e6ee;
+  border-radius: 8px;
+}
+
+.contactInterestRow > input {
+  flex: 1;
+}
+
+.contactInterestActions {
+  display: flex;
+  gap: 6px;
+}
+
+.contactInterestActions button {
+  padding: 8px;
+  background: #eef4fc;
+  color: #1268f3;
+}
+
+.contactInterestActions button.danger {
+  background: #fff0f0;
+  color: #b42318;
+}
+
+.contactInterestActions button:disabled {
+  cursor: not-allowed;
+  opacity: .35;
+}
+
+.contactSaveButton {
+  justify-self: start;
+}
+
+.contactEnquiryToolbar {
+  margin-bottom: 18px;
+  padding: 16px 20px;
+  border: 1px solid #e0e6ee;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.contactEnquiryToolbar label,
+.contactEnquiryDetailHeading label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #284366;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.contactEnquiryToolbar select,
+.contactEnquiryDetailHeading select {
+  padding: 9px 34px 9px 11px;
+  border: 1px solid #cbd6e5;
+  border-radius: 6px;
+  background: #fff;
+  color: #071731;
+  font: inherit;
+}
+
+.contactEnquiryToolbar > span {
+  color: #5f6f84;
+  font-size: 13px;
+}
+
+.contactEnquiryWorkspace {
+  display: grid;
+  grid-template-columns: minmax(260px, .75fr) minmax(420px, 1.25fr);
+  min-height: 510px;
+  overflow: hidden;
+  border: 1px solid #e0e6ee;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.contactEnquiryList {
+  overflow-y: auto;
+  border-right: 1px solid #e0e6ee;
+}
+
+.contactEnquiryList > button {
+  display: grid;
+  width: 100%;
+  padding: 18px;
+  border: 0;
+  border-bottom: 1px solid #e8edf4;
+  background: #fff;
+  color: #071731;
+  cursor: pointer;
+  text-align: left;
+  gap: 5px;
+}
+
+.contactEnquiryList > button:hover,
+.contactEnquiryList > button.active {
+  background: #f2f7ff;
+}
+
+.contactEnquiryList strong {
+  font-size: 16px;
+}
+
+.contactEnquiryList small,
+.contactEnquiryList time {
+  color: #65758b;
+  font-size: 12px;
+}
+
+.contactStatus {
+  justify-self: start;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #e9f2ff;
+  color: #1268f3;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.contactStatus.in_review {
+  background: #fff5df;
+  color: #9a5b00;
+}
+
+.contactStatus.responded {
+  background: #eaf8ef;
+  color: #18723a;
+}
+
+.contactStatus.archived {
+  background: #edf0f4;
+  color: #5f6f84;
+}
+
+.contactEnquiryDetail {
+  padding: 30px;
+}
+
+.contactEnquiryDetailHeading {
+  padding-bottom: 22px;
+  border-bottom: 1px solid #e4eaf2;
+}
+
+.contactEnquiryDetailHeading span,
+.contactEnquiryMessage span {
+  color: #b46200;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.contactEnquiryDetailHeading h2 {
+  margin: 4px 0 0;
+  color: #071731;
+}
+
+.contactEnquiryDetail dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 26px 0;
+}
+
+.contactEnquiryDetail dl div {
+  display: grid;
+  gap: 4px;
+}
+
+.contactEnquiryDetail dt {
+  color: #65758b;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.contactEnquiryDetail dd {
+  margin: 0;
+  color: #071731;
+}
+
+.contactEnquiryDetail a {
+  color: #1268f3;
+}
+
+.contactEnquiryMessage {
+  padding: 20px;
+  border-radius: 8px;
+  background: #f6f8fb;
+}
+
+.contactEnquiryMessage p {
+  margin: 8px 0 0;
+  color: #284366;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.contactEnquiryEmpty,
+.contactFilterEmpty {
+  padding: 40px;
+  border: 1px dashed #cbd6e5;
+  border-radius: 10px;
+  color: #65758b;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .contactEnquiryWorkspace,
+  .contactSettingColumns {
+    grid-template-columns: 1fr;
+  }
+
+  .contactEnquiryList {
+    max-height: 340px;
+    border-right: 0;
+    border-bottom: 1px solid #e0e6ee;
+  }
+}
+
+@media (max-width: 600px) {
+  .contactEditorHeading,
+  .contactInterestRow,
+  .contactEnquiryToolbar,
+  .contactEnquiryDetailHeading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .contactInterestRow > input,
+  .contactEditorHeading button,
+  .contactSaveButton {
+    width: 100%;
+  }
+
+  .contactEnquiryDetail {
+    padding: 20px;
+  }
+
+  .contactEnquiryDetail dl {
+    grid-template-columns: 1fr;
+  }
+}

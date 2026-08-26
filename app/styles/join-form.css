@@ -1,0 +1,50 @@
+.joinApplication {
+  display: grid;
+  grid-template-columns: 1.7fr 0.8fr;
+  margin-top: 40px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  gap: 35px;
+}
+
+.applicationFields {
+  display: grid;
+  gap: 15px;
+}
+
+.applicationFields label {
+  display: grid;
+  color: #29446f;
+  font-size: 12px;
+  font-weight: 600;
+  gap: 7px;
+}
+
+.applicationFields input,
+.applicationFields textarea,
+.joinApplication select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font: inherit;
+}
+
+.joinApplication aside {
+  padding: 25px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--blue);
+}
+
+.joinApplication aside h3 {
+  margin-top: 15px;
+  color: #071731;
+}
+
+.joinApplication aside .button {
+  width: 100%;
+  margin-top: 20px;
+  border: 0;
+}

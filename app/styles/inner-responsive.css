@@ -1,0 +1,120 @@
+@media (max-width: 900px) {
+  .innerHeroGrid,
+  .councilSplit,
+  .overviewMatrix {
+    grid-template-columns: 1fr;
+  }
+
+  .innerHeroGrid {
+    padding: 45px 0 60px;
+  }
+
+  .innerHeroDiagram {
+    max-height: 340px;
+  }
+
+  .innerPageHeroImmersive .innerHeroGrid {
+    display: flex;
+    min-height: 670px;
+    justify-content: flex-end;
+    padding: 34px 0 46px;
+  }
+
+  .innerPageHeroImmersive .innerHeroCopy {
+    width: 100%;
+    padding: 260px 0 0;
+  }
+
+  .innerPageHeroImmersive .innerHeroVisual {
+    top: 0;
+    right: calc((100% - 100vw) / 2);
+    bottom: auto;
+    left: calc((100% - 100vw) / 2);
+    height: 340px;
+  }
+
+  .innerPageHeroImmersive .innerHeroDiagram {
+    max-height: none;
+    object-position: 56% center;
+  }
+
+  .innerPageHeroImmersive .innerHeroVisual::after {
+    background: linear-gradient(0deg, #001226 0%, transparent 54%);
+  }
+
+  .councilOverviewGrid,
+  .connectionGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .connectionHub {
+    width: 170px;
+  }
+
+  .aboutPrinciples {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .innerHeroGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .innerHeroCopy h1 {
+    font-size: 39px;
+  }
+
+  .innerPageHeroImmersive .innerHeroGrid {
+    min-height: 780px;
+    padding-bottom: 40px;
+  }
+
+  .innerPageHeroImmersive .innerHeroCopy {
+    padding-top: 372px;
+  }
+
+  .innerPageHeroImmersive .innerHeroVisual {
+    height: 340px;
+  }
+
+  .innerPageHeroImmersive .innerHeroDiagram {
+    object-position: 59% center;
+  }
+
+  .innerHeroActions,
+  .councilCallout .shell {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .councilSequence {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .sequenceStep i {
+    display: none;
+  }
+
+  .councilQuestionGrid,
+  .contributionGrid,
+  .scopePrinciples,
+  .visionGrid,
+  .aboutPrinciples {
+    grid-template-columns: 1fr;
+  }
+
+  .councilOverviewGrid article {
+    grid-template-columns: 80px 1fr;
+  }
+
+  .matrixRows > div {
+    grid-template-columns: 130px repeat(6, 1fr);
+    gap: 6px;
+  }
+
+  .councilCallout .button {
+    margin: 8px 0 0;
+  }
+}

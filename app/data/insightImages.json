@@ -1,0 +1,19 @@
+{
+  "hero": {
+    "source": "assets/images/masters/pages/insights/hero/insights-editorial-community-transparent-4k.png",
+    "trim": true,
+    "width": 3727,
+    "height": 2445,
+    "fallback": "/images/pages/insights/hero/optimized/insights-hero-trimmed-1280.webp",
+    "avif": [
+      { "src": "/images/pages/insights/hero/optimized/insights-hero-trimmed-768.avif", "width": 768 },
+      { "src": "/images/pages/insights/hero/optimized/insights-hero-trimmed-1280.avif", "width": 1280 },
+      { "src": "/images/pages/insights/hero/optimized/insights-hero-trimmed-1920.avif", "width": 1920 }
+    ],
+    "webp": [
+      { "src": "/images/pages/insights/hero/optimized/insights-hero-trimmed-768.webp", "width": 768 },
+      { "src": "/images/pages/insights/hero/optimized/insights-hero-trimmed-1280.webp", "width": 1280 },
+      { "src": "/images/pages/insights/hero/optimized/insights-hero-trimmed-1920.webp", "width": 1920 }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+/* Final Admin alignment contract. Imported last so every module shares one field baseline. */
+.adminWorkspace .adminSettingsForm { align-items: start; }
+
+.adminWorkspace :is(
+  .adminSettingsForm,
+  .contentEditorColumns,
+  .contactSettingColumns,
+  .memberProfileFields,
+  .membershipFormSettings,
+  .renewalStartForm,
+  .renewalPaymentForm
+) > * { min-width: 0; }
+
+.adminWorkspace :is(
+  .adminSettingsForm,
+  .contentEditor,
+  .contactSettingColumns,
+  .memberProfileFields,
+  .membershipFormSettings,
+  .renewalStartForm,
+  .renewalPaymentForm
+) label { align-content: start; min-width: 0; }
+
+.adminWorkspace :is(
+  .adminSettingsForm,
+  .contentEditor,
+  .contactSettingColumns,
+  .memberProfileFields,
+  .membershipFormSettings,
+  .renewalStartForm,
+  .renewalPaymentForm
+) label > :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
+
+.adminWorkspace :is(.adminSettingsForm, .memberProfileFields, .renewalStartForm, .renewalPaymentForm) label > small {
+  line-height: 1.4;
+}
+
+.emailMessageForm.systemSenderForm { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.systemSenderForm > label { align-content: start; min-width: 0; }
+
+@media (max-width: 900px) {
+  .emailMessageForm.systemSenderForm { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .systemSenderForm > label:last-of-type { grid-column: 1 / -1; }
+}
+
+@media (max-width: 680px) {
+  .emailMessageForm.systemSenderForm { grid-template-columns: 1fr; }
+  .systemSenderForm > label:last-of-type { grid-column: auto; }
+}

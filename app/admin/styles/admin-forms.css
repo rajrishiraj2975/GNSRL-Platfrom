@@ -1,0 +1,207 @@
+.adminAuthCard,
+.adminSettingsForm,
+.contentEditor,
+.legalEditorGrid article,
+.socialEditorGrid article {
+  display: grid;
+  gap: 18px;
+}
+
+.adminAuthCard label,
+.adminSettingsForm label,
+.contentEditor label,
+.legalEditorGrid label,
+.socialEditorGrid label {
+  display: grid;
+  color: #284366;
+  font-size: 12px;
+  font-weight: 700;
+  gap: 7px;
+}
+
+.adminAuthCard input,
+.adminSettingsForm input,
+.contentEditor input,
+.contentEditor textarea,
+.legalEditorGrid input,
+.legalEditorGrid textarea,
+.socialEditorGrid input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d8e0ea;
+  border-radius: 6px;
+  background: #fff;
+  color: #071731;
+  font: inherit;
+  resize: vertical;
+}
+
+.adminAuthCard button,
+.adminSettingsForm button,
+.contentEditor button,
+.legalEditorGrid button,
+.socialEditorGrid button {
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 6px;
+  background: #1268f3;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.adminSettingsForm {
+  max-width: 700px;
+  padding: 30px;
+  border: 1px solid #e0e6ee;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.adminToggle {
+  display: flex !important;
+  align-items: center;
+  grid-template-columns: auto 1fr;
+  gap: 9px !important;
+}
+
+.adminToggle input {
+  width: 18px !important;
+  height: 18px;
+  accent-color: #1268f3;
+}
+
+.adminError,
+.adminSuccess {
+  padding: 11px;
+  border-radius: 5px;
+  background: #fff1f1;
+  color: #a62a2a;
+}
+
+.adminSuccess {
+  background: #eaf8ef;
+  color: #18723a;
+}
+
+.adminPasswordPolicy {
+  padding: 10px 12px;
+  border: 1px solid #dbe5f1;
+  border-radius: 7px;
+  background: #f7faff;
+  color: #5d7089;
+  font-size: 10px;
+}
+
+.adminPasswordPolicy strong {
+  color: #284366;
+}
+
+.adminPasswordPolicy ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 7px 0 0;
+  padding: 0;
+  gap: 5px 10px;
+  list-style: none;
+}
+
+.adminPasswordPolicy li::before {
+  margin-right: 5px;
+  color: #9aa8b9;
+  content: "○";
+}
+
+.adminPasswordPolicy li.met {
+  color: #18723a;
+}
+
+.adminPasswordPolicy li.met::before {
+  color: #22a447;
+  content: "✓";
+}
+
+.legalEditorGrid {
+  display: grid;
+  gap: 18px;
+}
+
+.legalEditorGrid article {
+  padding: 28px;
+  border: 1px solid #e0e6ee;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.legalEditorHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.socialEditorGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.socialEditorGrid article {
+  padding: 25px;
+  border: 1px solid #e0e6ee;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.socialPlatform {
+  text-transform: capitalize;
+  color: #071731;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+@media (max-height: 700px) {
+  .adminAuthCard {
+    gap: 10px;
+    padding: 20px 28px;
+  }
+
+  .adminAuthCard > img {
+    width: 56px;
+    padding: 7px;
+  }
+
+  .adminAuthCard .adminEyebrow {
+    margin-top: 6px;
+  }
+
+  .adminAuthCard h1 {
+    margin: 2px 0;
+    font-size: 26px;
+  }
+
+  .adminAuthCard p {
+    margin: 0 0 4px;
+  }
+
+  .adminAuthCard input,
+  .adminAuthCard button {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .adminAuthPage {
+    padding: 12px;
+  }
+
+  .adminAuthCard {
+    width: 100%;
+    max-height: calc(100dvh - 24px);
+    padding: 22px;
+  }
+
+  .adminPasswordPolicy ul {
+    grid-template-columns: 1fr;
+  }
+}

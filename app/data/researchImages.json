@@ -1,0 +1,100 @@
+{
+  "connectedLens": {
+    "source": "assets/images/masters/pages/research/sections/research-one-connected-lens-transparent-4k.png",
+    "trim": true,
+    "width": 3741,
+    "height": 2055,
+    "fallback": "/images/pages/research/sections/optimized/research-one-connected-lens-1280.webp",
+    "avif": [
+      { "src": "/images/pages/research/sections/optimized/research-one-connected-lens-768.avif", "width": 768 },
+      { "src": "/images/pages/research/sections/optimized/research-one-connected-lens-1280.avif", "width": 1280 },
+      { "src": "/images/pages/research/sections/optimized/research-one-connected-lens-2560.avif", "width": 2560 }
+    ],
+    "webp": [
+      { "src": "/images/pages/research/sections/optimized/research-one-connected-lens-768.webp", "width": 768 },
+      { "src": "/images/pages/research/sections/optimized/research-one-connected-lens-1280.webp", "width": 1280 },
+      { "src": "/images/pages/research/sections/optimized/research-one-connected-lens-2560.webp", "width": 2560 }
+    ]
+  },
+  "researchMotion": {
+    "source": "assets/images/masters/pages/research/sections/research-in-motion-transparent-4k.png",
+    "trim": true,
+    "width": 3785,
+    "height": 1036,
+    "fallback": "/images/pages/research/sections/optimized/research-in-motion-1280.webp",
+    "avif": [
+      { "src": "/images/pages/research/sections/optimized/research-in-motion-768.avif", "width": 768 },
+      { "src": "/images/pages/research/sections/optimized/research-in-motion-1280.avif", "width": 1280 },
+      { "src": "/images/pages/research/sections/optimized/research-in-motion-2560.avif", "width": 2560 }
+    ],
+    "webp": [
+      { "src": "/images/pages/research/sections/optimized/research-in-motion-768.webp", "width": 768 },
+      { "src": "/images/pages/research/sections/optimized/research-in-motion-1280.webp", "width": 1280 },
+      { "src": "/images/pages/research/sections/optimized/research-in-motion-2560.webp", "width": 2560 }
+    ]
+  },
+  "audienceStudents": {
+    "source": "assets/images/masters/pages/research/cards/research-audience-students-transparent-4k.png",
+    "width": 3840,
+    "height": 2160,
+    "fallback": "/images/pages/research/cards/optimized/research-audience-students-640.webp",
+    "avif": [
+      { "src": "/images/pages/research/cards/optimized/research-audience-students-320.avif", "width": 320 },
+      { "src": "/images/pages/research/cards/optimized/research-audience-students-640.avif", "width": 640 },
+      { "src": "/images/pages/research/cards/optimized/research-audience-students-1280.avif", "width": 1280 }
+    ],
+    "webp": [
+      { "src": "/images/pages/research/cards/optimized/research-audience-students-320.webp", "width": 320 },
+      { "src": "/images/pages/research/cards/optimized/research-audience-students-640.webp", "width": 640 },
+      { "src": "/images/pages/research/cards/optimized/research-audience-students-1280.webp", "width": 1280 }
+    ]
+  },
+  "audienceResearchers": {
+    "source": "assets/images/masters/pages/research/cards/research-audience-researchers-transparent-4k.png",
+    "width": 3840,
+    "height": 2160,
+    "fallback": "/images/pages/research/cards/optimized/research-audience-researchers-640.webp",
+    "avif": [
+      { "src": "/images/pages/research/cards/optimized/research-audience-researchers-320.avif", "width": 320 },
+      { "src": "/images/pages/research/cards/optimized/research-audience-researchers-640.avif", "width": 640 },
+      { "src": "/images/pages/research/cards/optimized/research-audience-researchers-1280.avif", "width": 1280 }
+    ],
+    "webp": [
+      { "src": "/images/pages/research/cards/optimized/research-audience-researchers-320.webp", "width": 320 },
+      { "src": "/images/pages/research/cards/optimized/research-audience-researchers-640.webp", "width": 640 },
+      { "src": "/images/pages/research/cards/optimized/research-audience-researchers-1280.webp", "width": 1280 }
+    ]
+  },
+  "audienceInstitutions": {
+    "source": "assets/images/masters/pages/research/cards/research-audience-institutions-transparent-4k.png",
+    "width": 3840,
+    "height": 2160,
+    "fallback": "/images/pages/research/cards/optimized/research-audience-institutions-640.webp",
+    "avif": [
+      { "src": "/images/pages/research/cards/optimized/research-audience-institutions-320.avif", "width": 320 },
+      { "src": "/images/pages/research/cards/optimized/research-audience-institutions-640.avif", "width": 640 },
+      { "src": "/images/pages/research/cards/optimized/research-audience-institutions-1280.avif", "width": 1280 }
+    ],
+    "webp": [
+      { "src": "/images/pages/research/cards/optimized/research-audience-institutions-320.webp", "width": 320 },
+      { "src": "/images/pages/research/cards/optimized/research-audience-institutions-640.webp", "width": 640 },
+      { "src": "/images/pages/research/cards/optimized/research-audience-institutions-1280.webp", "width": 1280 }
+    ]
+  },
+  "audienceIndustryPolicy": {
+    "source": "assets/images/masters/pages/research/cards/research-audience-industry-policy-transparent-4k.png",
+    "width": 3840,
+    "height": 2160,
+    "fallback": "/images/pages/research/cards/optimized/research-audience-industry-policy-640.webp",
+    "avif": [
+      { "src": "/images/pages/research/cards/optimized/research-audience-industry-policy-320.avif", "width": 320 },
+      { "src": "/images/pages/research/cards/optimized/research-audience-industry-policy-640.avif", "width": 640 },
+      { "src": "/images/pages/research/cards/optimized/research-audience-industry-policy-1280.avif", "width": 1280 }
+    ],
+    "webp": [
+      { "src": "/images/pages/research/cards/optimized/research-audience-industry-policy-320.webp", "width": 320 },
+      { "src": "/images/pages/research/cards/optimized/research-audience-industry-policy-640.webp", "width": 640 },
+      { "src": "/images/pages/research/cards/optimized/research-audience-industry-policy-1280.webp", "width": 1280 }
+    ]
+  }
+}

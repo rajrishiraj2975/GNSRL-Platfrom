@@ -1,0 +1,152 @@
+.partnerDirectory {
+  flex: 0 0 auto;
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid #dce6f4;
+}
+
+.partnerDirectoryHeading {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+
+.partnerDirectoryHeading .eyebrow,
+.partnerDirectoryHeading h3 {
+  margin: 0;
+}
+
+.partnerLogoGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 16px;
+  gap: 12px;
+}
+
+.partnerLogoGrid > :is(a, div) {
+  display: grid;
+  min-height: 104px;
+  grid-template-rows: 56px auto;
+  place-items: center;
+  padding: 12px;
+  border: 1px solid #dce6f4;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  text-align: center;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.partnerLogoGrid > :is(a, div):hover {
+  border-color: var(--orange);
+  transform: translateY(-2px);
+}
+
+.partnerLogoGrid img {
+  display: block;
+  width: 100%;
+  height: 52px;
+  object-fit: contain;
+}
+
+.partnerLogoGrid span {
+  font-family: "Manrope Variable", Manrope, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.partnershipBenefitsSection:has(.partnerDirectory) {
+  height: auto;
+  min-height: 880px;
+}
+
+@media (max-width: 900px) {
+  .partnershipsPage > .innerPageHero,
+  .partnershipsPage > .innerPageHero .innerHeroGrid,
+  .partnershipContent > section {
+    height: auto;
+    min-height: 0;
+  }
+
+  .partnershipsPage > .innerPageHero .innerHeroGrid {
+    padding-block: 52px;
+  }
+
+  .partnershipContent > section {
+    padding-block: 64px;
+  }
+
+  .partnershipSectionIntro,
+  .partnershipBenefitsLayout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .partnershipModelGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .partnershipWideArtwork {
+    min-height: 320px;
+  }
+
+  .partnershipBenefitsSection:has(.partnerDirectory) {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .partnershipsPage > .innerPageHero .innerHeroCopy h1 {
+    font-size: 36px;
+  }
+
+  .partnershipContent h2 {
+    font-size: 32px;
+  }
+
+  .partnershipsPage > .innerPageHero .innerHeroCopy .eyebrow,
+  .partnershipContent .eyebrow {
+    font-size: 13px;
+  }
+
+  .partnershipsPage > .innerPageHero .innerHeroTitle,
+  .partnershipsPage > .innerPageHero .innerHeroCopy > p:last-of-type,
+  .partnershipContent p {
+    font-size: 15px;
+  }
+
+  .partnershipModelGrid,
+  .partnershipBenefitGrid,
+  .partnerLogoGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .partnershipPathwayArtwork {
+    min-height: 220px;
+  }
+
+  .partnershipPathwayLabels {
+    grid-template-columns: 1fr;
+    margin: 4px 0 0;
+    gap: 8px;
+  }
+
+  .partnershipPathwayLabels span {
+    padding: 10px;
+    border-left: 2px solid var(--blue);
+    background: rgb(0 34 72 / 70%);
+    text-align: left;
+  }
+
+  .partnershipModelCard h3,
+  .partnershipBenefitGrid h3,
+  .partnerDirectory h3 {
+    font-size: 18px;
+  }
+
+  .partnerDirectoryHeading {
+    display: grid;
+    gap: 6px;
+  }
+}

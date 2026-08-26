@@ -1,0 +1,56 @@
+@media (max-width: 900px) {
+  .adminLayout,
+  .adminLayout.sidebarCollapsed {
+    grid-template-columns: 1fr;
+  }
+
+  .adminSidebar {
+    position: static;
+    height: auto;
+  }
+
+  .adminSidebar.collapsed {
+    align-items: stretch;
+  }
+
+  .adminSidebar nav {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .adminSidebar .adminLogout {
+    margin-top: 20px;
+  }
+
+  .contentManagerGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .adminWorkspace {
+    padding: 24px 16px;
+  }
+
+  .adminPanelHeading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .adminPanelHeading p {
+    text-align: left;
+  }
+
+  .socialEditorGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .contentEntryList article {
+    grid-template-columns: 80px 1fr;
+  }
+
+  .contentEntryList img,
+  .contentImagePlaceholder {
+    width: 80px;
+    height: 80px;
+  }
+}

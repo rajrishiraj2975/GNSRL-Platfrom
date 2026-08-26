@@ -1,0 +1,201 @@
+@media (max-width: 600px) {
+  body {
+    font-size: 13px;
+  }
+
+  .shell {
+    width: calc(100% - 32px);
+  }
+
+  .siteHeader {
+    height: 68px;
+    padding: 7px 16px;
+  }
+
+  .brandMark {
+    width: 52px;
+    height: 52px;
+  }
+
+  .heroSection {
+    height: 740px;
+  }
+
+  .heroImage {
+    left: 0;
+    width: 100%;
+    object-position: 62% center;
+  }
+
+  .heroSignals {
+    display: none;
+  }
+
+  .heroContent {
+    padding-top: 65px;
+  }
+
+  .heroContent h1 {
+    font-size: 36px;
+  }
+
+  .heroContent > p {
+    font-size: 13px;
+  }
+
+  .heroTopics,
+  .callToActionInner {
+    flex-wrap: wrap;
+  }
+
+  .heroTopics {
+    gap: 15px;
+  }
+
+  .heroTopics span {
+    padding: 0;
+    border: 0;
+  }
+
+  .contentSection {
+    padding: 40px 0;
+  }
+
+  .contentSection h2 {
+    font-size: 27px;
+  }
+
+  .signalStory,
+  .researchPathway,
+  .systemSection {
+    padding-block: 54px 58px;
+  }
+
+  .signalStoryGrid,
+  .researchPathwayGrid {
+    gap: 28px;
+  }
+
+  .signalIntroduction h2,
+  .pathwayIntroduction h2,
+  .systemIntroduction h2 {
+    font-size: 34px;
+  }
+
+  .systemIntroduction p {
+    font-size: 15px;
+  }
+
+  .systemJourneyImage {
+    height: 245px;
+    object-position: center;
+  }
+
+  .systemMilestones {
+    gap: 8px;
+    padding-top: 14px;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+
+  .signalJourney {
+    min-height: 325px;
+    margin-top: 20px;
+  }
+
+  .signalStoryImage {
+    top: 0;
+    left: 50%;
+    width: 820px;
+    max-width: none;
+    height: 310px;
+    object-position: center;
+    transform: translateX(-50%);
+  }
+
+  .signalMilestone {
+    top: 275px;
+    width: 112px;
+    font-size: 15px;
+    line-height: 1.25;
+    white-space: normal;
+  }
+
+  .milestoneHuman { left: 7%; }
+  .milestoneBiological { left: 35%; }
+  .milestoneAI { left: 63%; }
+  .milestoneOutcomes { left: 91%; }
+
+  .researchStages {
+    grid-template-columns: 1fr;
+    gap: 52px;
+    margin-top: 40px;
+  }
+
+  .researchStages::before {
+    top: 5%;
+    bottom: 5%;
+    left: 50%;
+    width: 2px;
+    height: auto;
+  }
+
+  .researchStage {
+    min-height: 230px;
+    padding-top: 82px;
+  }
+
+  .stageNumber {
+    top: -37px;
+    font-size: 76px;
+  }
+
+  .fieldGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .fieldCard {
+    min-height: 240px;
+    padding: 20px 12px;
+  }
+
+  .pathwayGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .contentCardGrid {
+    gap: 22px 14px;
+  }
+
+  .communityImage {
+    height: 220px;
+  }
+
+  .callToActionInner {
+    display: grid;
+  }
+
+  .callToAction h2 {
+    margin: 0;
+  }
+
+  .footerGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .footerBrand {
+    grid-column: auto;
+  }
+
+  .footerNavigation {
+    grid-template-columns: 1fr 1fr;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroSignals,
+  .pulseRunner {
+    display: none;
+  }
+}

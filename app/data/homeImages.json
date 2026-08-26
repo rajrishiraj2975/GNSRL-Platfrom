@@ -1,0 +1,219 @@
+{
+  "hero": {
+    "source": "assets/images/masters/home/hero/home-hero-neural-mind-sharp.jpg",
+    "width": 1672,
+    "height": 941,
+    "fallback": "/images/home/hero/optimized/home-hero-neural-mind-1672.webp",
+    "webp": [
+      { "src": "/images/home/hero/optimized/home-hero-neural-mind-1672.webp", "width": 1672 }
+    ]
+  },
+  "signal": {
+    "source": "assets/images/masters/home/signal/home-why-this-matters-signal-story-compact-4k-transparent.png",
+    "width": 3840,
+    "height": 1550,
+    "fallback": "/images/home/signal/optimized/home-why-this-matters-signal-story-1280.webp",
+    "avif": [
+      { "src": "/images/home/signal/optimized/home-why-this-matters-signal-story-768.avif", "width": 768 },
+      { "src": "/images/home/signal/optimized/home-why-this-matters-signal-story-1280.avif", "width": 1280 },
+      { "src": "/images/home/signal/optimized/home-why-this-matters-signal-story-2560.avif", "width": 2560 }
+    ],
+    "webp": [
+      { "src": "/images/home/signal/optimized/home-why-this-matters-signal-story-768.webp", "width": 768 },
+      { "src": "/images/home/signal/optimized/home-why-this-matters-signal-story-1280.webp", "width": 1280 },
+      { "src": "/images/home/signal/optimized/home-why-this-matters-signal-story-2560.webp", "width": 2560 }
+    ]
+  },
+  "system": {
+    "source": "assets/images/masters/home/system/home-how-work-connects-compact-4k-transparent.png",
+    "width": 3840,
+    "height": 1280,
+    "fallback": "/images/home/system/optimized/home-how-work-connects-1280.webp",
+    "avif": [
+      { "src": "/images/home/system/optimized/home-how-work-connects-768.avif", "width": 768 },
+      { "src": "/images/home/system/optimized/home-how-work-connects-1280.avif", "width": 1280 },
+      { "src": "/images/home/system/optimized/home-how-work-connects-2560.avif", "width": 2560 }
+    ],
+    "webp": [
+      { "src": "/images/home/system/optimized/home-how-work-connects-768.webp", "width": 768 },
+      { "src": "/images/home/system/optimized/home-how-work-connects-1280.webp", "width": 1280 },
+      { "src": "/images/home/system/optimized/home-how-work-connects-2560.webp", "width": 2560 }
+    ]
+  },
+  "insideFeatured": {
+    "source": "assets/images/masters/home/inside-work/home-inside-work-featured-project.webp",
+    "width": 1568,
+    "height": 1003,
+    "fallback": "/images/home/inside-work/optimized/home-inside-work-featured-project-640.webp",
+    "avif": [
+      { "src": "/images/home/inside-work/optimized/home-inside-work-featured-project-320.avif", "width": 320 },
+      { "src": "/images/home/inside-work/optimized/home-inside-work-featured-project-640.avif", "width": 640 },
+      { "src": "/images/home/inside-work/optimized/home-inside-work-featured-project-1280.avif", "width": 1280 }
+    ],
+    "webp": [
+      { "src": "/images/home/inside-work/optimized/home-inside-work-featured-project-320.webp", "width": 320 },
+      { "src": "/images/home/inside-work/optimized/home-inside-work-featured-project-640.webp", "width": 640 },
+      { "src": "/images/home/inside-work/optimized/home-inside-work-featured-project-1280.webp", "width": 1280 }
+    ]
+  },
+  "insidePublications": {
+    "source": "assets/images/masters/home/inside-work/home-inside-work-recent-publications.webp",
+    "width": 1568,
+    "height": 1003,
+    "fallback": "/images/home/inside-work/optimized/home-inside-work-recent-publications-640.webp",
+    "avif": [
+      { "src": "/images/home/inside-work/optimized/home-inside-work-recent-publications-320.avif", "width": 320 },
+      { "src": "/images/home/inside-work/optimized/home-inside-work-recent-publications-640.avif", "width": 640 },
+      { "src": "/images/home/inside-work/optimized/home-inside-work-recent-publications-1280.avif", "width": 1280 }
+    ],
+    "webp": [
+      { "src": "/images/home/inside-work/optimized/home-inside-work-recent-publications-320.webp", "width": 320 },
+      { "src": "/images/home/inside-work/optimized/home-inside-work-recent-publications-640.webp", "width": 640 },
+      { "src": "/images/home/inside-work/optimized/home-inside-work-recent-publications-1280.webp", "width": 1280 }
+    ]
+  },
+  "insideCollaborations": {
+    "source": "assets/images/masters/home/inside-work/home-inside-work-open-collaborations.webp",
+    "width": 1568,
+    "height": 1003,
+    "fallback": "/images/home/inside-work/optimized/home-inside-work-open-collaborations-640.webp",
+    "avif": [
+      { "src": "/images/home/inside-work/optimized/home-inside-work-open-collaborations-320.avif", "width": 320 },
+      { "src": "/images/home/inside-work/optimized/home-inside-work-open-collaborations-640.avif", "width": 640 },
+      { "src": "/images/home/inside-work/optimized/home-inside-work-open-collaborations-1280.avif", "width": 1280 }
+    ],
+    "webp": [
+      { "src": "/images/home/inside-work/optimized/home-inside-work-open-collaborations-320.webp", "width": 320 },
+      { "src": "/images/home/inside-work/optimized/home-inside-work-open-collaborations-640.webp", "width": 640 },
+      { "src": "/images/home/inside-work/optimized/home-inside-work-open-collaborations-1280.webp", "width": 1280 }
+    ]
+  },
+  "insideInterviews": {
+    "source": "assets/images/masters/home/inside-work/home-inside-work-interviews.webp",
+    "width": 1568,
+    "height": 1003,
+    "fallback": "/images/home/inside-work/optimized/home-inside-work-interviews-640.webp",
+    "avif": [
+      { "src": "/images/home/inside-work/optimized/home-inside-work-interviews-320.avif", "width": 320 },
+      { "src": "/images/home/inside-work/optimized/home-inside-work-interviews-640.avif", "width": 640 },
+      { "src": "/images/home/inside-work/optimized/home-inside-work-interviews-1280.avif", "width": 1280 }
+    ],
+    "webp": [
+      { "src": "/images/home/inside-work/optimized/home-inside-work-interviews-320.webp", "width": 320 },
+      { "src": "/images/home/inside-work/optimized/home-inside-work-interviews-640.webp", "width": 640 },
+      { "src": "/images/home/inside-work/optimized/home-inside-work-interviews-1280.webp", "width": 1280 }
+    ]
+  },
+  "pathwayResearchers": {
+    "source": "assets/images/masters/home/pathways/home-find-your-way-researchers-panoramic-4k-v2.png",
+    "width": 3840,
+    "height": 1304,
+    "fallback": "/images/home/pathways/optimized/home-find-your-way-researchers-768.webp",
+    "avif": [
+      { "src": "/images/home/pathways/optimized/home-find-your-way-researchers-480.avif", "width": 480 },
+      { "src": "/images/home/pathways/optimized/home-find-your-way-researchers-768.avif", "width": 768 },
+      { "src": "/images/home/pathways/optimized/home-find-your-way-researchers-1280.avif", "width": 1280 }
+    ],
+    "webp": [
+      { "src": "/images/home/pathways/optimized/home-find-your-way-researchers-480.webp", "width": 480 },
+      { "src": "/images/home/pathways/optimized/home-find-your-way-researchers-768.webp", "width": 768 },
+      { "src": "/images/home/pathways/optimized/home-find-your-way-researchers-1280.webp", "width": 1280 }
+    ]
+  },
+  "pathwayUniversities": {
+    "source": "assets/images/masters/home/pathways/home-find-your-way-universities-panoramic-4k-v2.png",
+    "width": 3840,
+    "height": 1304,
+    "fallback": "/images/home/pathways/optimized/home-find-your-way-universities-768.webp",
+    "avif": [
+      { "src": "/images/home/pathways/optimized/home-find-your-way-universities-480.avif", "width": 480 },
+      { "src": "/images/home/pathways/optimized/home-find-your-way-universities-768.avif", "width": 768 },
+      { "src": "/images/home/pathways/optimized/home-find-your-way-universities-1280.avif", "width": 1280 }
+    ],
+    "webp": [
+      { "src": "/images/home/pathways/optimized/home-find-your-way-universities-480.webp", "width": 480 },
+      { "src": "/images/home/pathways/optimized/home-find-your-way-universities-768.webp", "width": 768 },
+      { "src": "/images/home/pathways/optimized/home-find-your-way-universities-1280.webp", "width": 1280 }
+    ]
+  },
+  "pathwayIndustry": {
+    "source": "assets/images/masters/home/pathways/home-find-your-way-industry-policy-panoramic-4k-v2.png",
+    "width": 3840,
+    "height": 1304,
+    "fallback": "/images/home/pathways/optimized/home-find-your-way-industry-policy-768.webp",
+    "avif": [
+      { "src": "/images/home/pathways/optimized/home-find-your-way-industry-policy-480.avif", "width": 480 },
+      { "src": "/images/home/pathways/optimized/home-find-your-way-industry-policy-768.avif", "width": 768 },
+      { "src": "/images/home/pathways/optimized/home-find-your-way-industry-policy-1280.avif", "width": 1280 }
+    ],
+    "webp": [
+      { "src": "/images/home/pathways/optimized/home-find-your-way-industry-policy-480.webp", "width": 480 },
+      { "src": "/images/home/pathways/optimized/home-find-your-way-industry-policy-768.webp", "width": 768 },
+      { "src": "/images/home/pathways/optimized/home-find-your-way-industry-policy-1280.webp", "width": 1280 }
+    ]
+  },
+  "participationExplore": {
+    "source": "assets/images/masters/home/participation/home-participation-explore-discovery-4k-transparent-v2.png",
+    "width": 3840,
+    "height": 2160,
+    "fallback": "/images/home/participation/optimized/home-participation-explore-640.webp",
+    "avif": [
+      { "src": "/images/home/participation/optimized/home-participation-explore-320.avif", "width": 320 },
+      { "src": "/images/home/participation/optimized/home-participation-explore-640.avif", "width": 640 },
+      { "src": "/images/home/participation/optimized/home-participation-explore-1280.avif", "width": 1280 }
+    ],
+    "webp": [
+      { "src": "/images/home/participation/optimized/home-participation-explore-320.webp", "width": 320 },
+      { "src": "/images/home/participation/optimized/home-participation-explore-640.webp", "width": 640 },
+      { "src": "/images/home/participation/optimized/home-participation-explore-1280.webp", "width": 1280 }
+    ]
+  },
+  "participationConnect": {
+    "source": "assets/images/masters/home/participation/home-participation-connect-collaboration-4k-transparent-v2.png",
+    "width": 3840,
+    "height": 2160,
+    "fallback": "/images/home/participation/optimized/home-participation-connect-640.webp",
+    "avif": [
+      { "src": "/images/home/participation/optimized/home-participation-connect-320.avif", "width": 320 },
+      { "src": "/images/home/participation/optimized/home-participation-connect-640.avif", "width": 640 },
+      { "src": "/images/home/participation/optimized/home-participation-connect-1280.avif", "width": 1280 }
+    ],
+    "webp": [
+      { "src": "/images/home/participation/optimized/home-participation-connect-320.webp", "width": 320 },
+      { "src": "/images/home/participation/optimized/home-participation-connect-640.webp", "width": 640 },
+      { "src": "/images/home/participation/optimized/home-participation-connect-1280.webp", "width": 1280 }
+    ]
+  },
+  "participationContribute": {
+    "source": "assets/images/masters/home/participation/home-participation-contribute-shared-research-4k-transparent-v2.png",
+    "width": 3840,
+    "height": 2160,
+    "fallback": "/images/home/participation/optimized/home-participation-contribute-640.webp",
+    "avif": [
+      { "src": "/images/home/participation/optimized/home-participation-contribute-320.avif", "width": 320 },
+      { "src": "/images/home/participation/optimized/home-participation-contribute-640.avif", "width": 640 },
+      { "src": "/images/home/participation/optimized/home-participation-contribute-1280.avif", "width": 1280 }
+    ],
+    "webp": [
+      { "src": "/images/home/participation/optimized/home-participation-contribute-320.webp", "width": 320 },
+      { "src": "/images/home/participation/optimized/home-participation-contribute-640.webp", "width": 640 },
+      { "src": "/images/home/participation/optimized/home-participation-contribute-1280.webp", "width": 1280 }
+    ]
+  },
+  "participationLead": {
+    "source": "assets/images/masters/home/participation/home-participation-lead-stewardship-4k-transparent-v2.png",
+    "width": 3840,
+    "height": 2160,
+    "fallback": "/images/home/participation/optimized/home-participation-lead-640.webp",
+    "avif": [
+      { "src": "/images/home/participation/optimized/home-participation-lead-320.avif", "width": 320 },
+      { "src": "/images/home/participation/optimized/home-participation-lead-640.avif", "width": 640 },
+      { "src": "/images/home/participation/optimized/home-participation-lead-1280.avif", "width": 1280 }
+    ],
+    "webp": [
+      { "src": "/images/home/participation/optimized/home-participation-lead-320.webp", "width": 320 },
+      { "src": "/images/home/participation/optimized/home-participation-lead-640.webp", "width": 640 },
+      { "src": "/images/home/participation/optimized/home-participation-lead-1280.webp", "width": 1280 }
+    ]
+  }
+}

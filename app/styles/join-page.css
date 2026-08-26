@@ -1,0 +1,402 @@
+/* Join GNSRL page only. Shared header, prefooter and footer remain untouched. */
+.joinPageRoot > .innerPageHero {
+  height: 710px;
+  min-height: 710px;
+  background: #000d20;
+}
+
+.joinPageRoot > .innerPageHero .innerHeroGrid {
+  height: 622px;
+  min-height: 622px;
+}
+
+.joinPageRoot > .innerPageHeroImmersive .innerHeroGrid {
+  grid-template-columns: minmax(410px, 0.9fr) minmax(0, 1.3fr);
+}
+
+.joinPageRoot > .innerPageHeroImmersive .innerHeroCopy {
+  max-width: 530px;
+}
+
+.joinPageRoot > .innerPageHeroImmersive .innerHeroVisual {
+  top: 0;
+  right: min(0px, calc((1180px - 100vw) / 2));
+  bottom: 0;
+  left: auto;
+  display: grid;
+  width: min(57vw, 1095px);
+  height: auto;
+  place-items: center end;
+  overflow: hidden;
+}
+
+.joinPageRoot > .innerPageHeroImmersive .innerHeroDiagram {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  object-fit: contain;
+  object-position: center;
+}
+
+.joinPageRoot > .innerPageHeroImmersive .innerHeroVisual::after {
+  background: linear-gradient(90deg, #001226 0%, rgb(0 18 38 / 88%) 12%, transparent 42%);
+}
+
+.joinPageRoot > .innerPageHero .innerHeroCopy .eyebrow,
+.joinContent .eyebrow {
+  color: #ffb24a !important;
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+}
+
+.joinPageRoot > .innerPageHero .innerHeroCopy h1 {
+  max-width: 530px;
+  font-family: "Manrope Variable", Manrope, sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+.joinPageRoot > .innerPageHero :is(.innerHeroTitle, .innerHeroCopy > p:last-of-type),
+.joinContent p,
+.joinContent :is(input, select, textarea) {
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.joinContent h2 {
+  max-width: 720px;
+  font-family: "Manrope Variable", Manrope, sans-serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.joinContent > section {
+  display: flex;
+  min-height: 710px;
+  align-items: center;
+  overflow: hidden;
+  padding-block: 64px;
+}
+
+.joinContactSection,
+.joinMembershipSection {
+  background: radial-gradient(circle at 12% 92%, rgb(18 104 243 / 4%), transparent 25%), #fff;
+  color: #071731;
+}
+
+.joinRoutingSection {
+  background: radial-gradient(circle at 78% 18%, rgb(18 104 243 / 16%), transparent 34%), linear-gradient(118deg, #001226, #001b39 68%, #022b59);
+  color: #fff;
+}
+
+.joinSectionContent {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.joinSectionIntro {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: minmax(0, 1.08fr) minmax(330px, 0.92fr);
+  align-items: end;
+  gap: 48px;
+}
+
+.joinSectionIntro .eyebrow {
+  margin-bottom: 16px;
+}
+
+.joinSectionIntro h2,
+.joinSectionIntro p {
+  margin: 0;
+}
+
+.joinSectionIntro > p,
+.joinMembershipIntroText > p {
+  max-width: 530px;
+  color: #536079;
+}
+
+.joinRoutingSection .joinSectionIntro > p {
+  color: #d9e5f4;
+}
+
+.joinRoutingVisual,
+.joinMembershipVisual {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.joinRoutingVisual .responsivePicture,
+.joinMembershipVisual .responsivePicture {
+  display: block;
+  width: 100%;
+  min-height: 0;
+}
+
+.joinRoutingArtwork,
+.joinMembershipArtwork {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 1180px !important;
+  margin-inline: auto !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+.joinThreeLabels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  margin-top: 8px;
+  text-align: center;
+  gap: 24px;
+}
+
+.joinThreeLabels span {
+  color: #d9e5f4;
+  font-family: "Manrope Variable", Manrope, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.joinMembershipIntroText {
+  max-width: 530px;
+}
+
+.joinMembershipActions {
+  display: flex;
+  margin-top: 18px;
+  gap: 12px;
+}
+
+.joinMembershipActions .button {
+  min-height: 44px;
+  font-family: "Manrope Variable", Manrope, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.lightSecondaryButton {
+  border: 1px solid #1268f3;
+  color: #1268f3;
+}
+
+.lightSecondaryButton:hover,
+.lightSecondaryButton:focus-visible {
+  border-color: #ff9300;
+  color: #b75e00;
+  outline: none;
+}
+
+.joinMembershipLabels {
+  border-top: 1px solid #dce6f4;
+  padding-top: 12px;
+}
+
+.joinMembershipLabels span {
+  color: #1268f3;
+}
+
+@media (max-width: 1023px) {
+  .joinPageRoot > .innerPageHero {
+    height: auto;
+    min-height: 680px;
+  }
+
+  .joinPageRoot > .innerPageHero .innerHeroGrid {
+    height: auto;
+    min-height: 592px;
+  }
+
+  .joinPageRoot > .innerPageHeroImmersive .innerHeroVisual {
+    top: 0;
+    right: calc((100% - 100vw) / 2);
+    bottom: auto;
+    left: calc((100% - 100vw) / 2);
+    width: 100vw;
+    height: 300px;
+    opacity: 0.86;
+  }
+
+  .joinPageRoot > .innerPageHeroImmersive .innerHeroCopy {
+    width: 100%;
+    padding-top: 260px;
+  }
+
+  .joinContent > section {
+    height: auto;
+    min-height: 0;
+    padding-block: 56px;
+  }
+
+  .joinPageRoot > .innerPageHero .innerHeroCopy h1 {
+    font-size: 42px;
+  }
+
+  .joinContent h2 {
+    font-size: 34px;
+  }
+
+  .joinPageRoot > .innerPageHero .button,
+  .joinMembershipActions .button {
+    font-size: 15px;
+  }
+
+  .joinSectionContent.shell {
+    width: calc(100% - 48px);
+  }
+
+  .joinSectionIntro {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 18px;
+  }
+
+  .joinContactGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .joinContactDetails {
+    min-height: 0;
+  }
+
+  .joinRoutingArtwork,
+  .joinMembershipArtwork {
+    height: auto !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .joinPageRoot > .innerPageHero {
+    min-height: 640px;
+  }
+
+  .joinPageRoot > .innerPageHero .innerHeroGrid {
+    min-height: 552px;
+  }
+
+  .joinPageRoot > .innerPageHeroImmersive .innerHeroVisual {
+    height: 250px;
+    opacity: 0.62;
+  }
+
+  .joinPageRoot > .innerPageHeroImmersive .innerHeroCopy {
+    padding-top: 210px;
+  }
+
+  .joinPageRoot > .innerPageHero .innerHeroCopy h1 {
+    font-size: 36px;
+  }
+
+  .joinContent h2 {
+    font-size: 32px;
+  }
+
+  .joinPageRoot > .innerPageHero .innerHeroCopy .eyebrow,
+  .joinContent .eyebrow {
+    font-size: 13px;
+  }
+
+  .joinPageRoot > .innerPageHero :is(.innerHeroTitle, .innerHeroCopy > p:last-of-type),
+  .joinContent p {
+    font-size: 15px;
+  }
+
+  .joinContent > section {
+    padding-block: 48px;
+  }
+
+  .joinSectionContent.shell {
+    width: calc(100% - 32px);
+  }
+
+  .joinContactForm,
+  .joinContactDetails {
+    padding: 18px;
+  }
+
+  .joinFormGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .joinDescriptionField {
+    grid-column: auto;
+  }
+
+  .joinContactForm :is(input, select, textarea) {
+    min-height: 52px;
+  }
+
+  .joinContactForm textarea {
+    min-height: 144px;
+  }
+
+  .joinPageRoot > .innerPageHero .button {
+    min-height: 48px;
+  }
+
+  .joinFormFooter,
+  .joinMembershipActions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .joinFormFooter .button {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .joinMembershipActions .button {
+    width: 100%;
+    min-height: 48px;
+    text-align: center;
+  }
+
+  .joinThreeLabels {
+    grid-template-columns: 1fr;
+    margin-top: 16px;
+    gap: 10px;
+  }
+
+  .joinThreeLabels span {
+    min-height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgb(111 168 238 / 34%);
+    border-radius: 8px;
+  }
+
+  .joinMembershipLabels span {
+    border-color: #dce6f4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .joinPageRoot *,
+  .joinPageRoot *::before,
+  .joinPageRoot *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

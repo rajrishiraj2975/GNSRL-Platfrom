@@ -1,0 +1,356 @@
+/* Shared standards for Programs, Publications and Membership content. */
+:is(.programsContent, .publicationsContent, .membershipContent) h2 {
+  max-width: 720px;
+  font-family: "Manrope Variable", Manrope, Inter, sans-serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+:is(.programsContent, .publicationsContent, .membershipContent) p {
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+:is(.programsContent, .publicationsContent, .membershipContent) .eyebrow {
+  color: #ffb24a !important;
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+:is(.programSectionIntro, .publicationSectionIntro, .membershipSectionIntro) {
+  grid-template-columns: minmax(0, 1.08fr) minmax(330px, 0.92fr);
+  align-items: end;
+  gap: 48px;
+}
+
+:is(.programSectionIntro, .publicationSectionIntro, .membershipSectionIntro) .eyebrow {
+  margin-bottom: 16px;
+}
+
+.programsContent > :is(.programVisualSection, .programsSharedWorkSection),
+.publicationsContent > :is(.publicationSpotlightSection, .publicationFormsSection, .publicationUseSection),
+.membershipContent > :is(.membershipVisualSection, .membershipJourneySection, .membershipReadySection) {
+  height: 710px;
+  min-height: 710px;
+  padding-block: 64px;
+}
+
+.programsContent > .programsOngoingSection,
+.publicationsContent > :is(.latestPublicationsSection, .publicationArchiveSection),
+.membershipContent > .membershipPathwaysSection {
+  height: auto;
+  min-height: 0;
+  padding-block: 64px;
+  overflow: visible;
+}
+
+:is(.programSectionArtwork, .programsSharedWorkVisual, .publicationWideArtwork,
+  .membershipWideArtwork, .membershipJourneyArtwork, .membershipExperienceArtwork,
+  .membershipReadyArtwork) {
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+
+:is(.programSectionArtwork, .programsSharedWorkVisual, .publicationWideArtwork,
+  .membershipWideArtwork, .membershipJourneyArtwork) img.sectionArtworkStandard {
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+.ongoingProgramsGrid.plaGrid,
+.latestPublicationsGrid.plaGrid {
+  flex: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 360px;
+  gap: 24px;
+  width: 100%;
+  min-height: 0;
+  margin-top: 32px;
+}
+
+.membershipPathwayGrid.plaGrid {
+  flex: none;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: 360px;
+  gap: 24px;
+  width: 100%;
+  min-height: 0;
+  margin-top: 32px;
+}
+
+.membershipContent > .membershipPathwaysSection {
+  height: 710px;
+  min-height: 710px;
+}
+
+.programsOngoingIntro,
+.latestPublicationsSection .publicationSectionIntro {
+  margin-bottom: 0;
+}
+
+:is(.ongoingProgramCard, .latestPublicationCard, .membershipPathwayCard).plaCard {
+  border-radius: 16px;
+  transform: none !important;
+}
+
+:is(.ongoingProgramCard, .latestPublicationCard).plaCard {
+  border: 1px solid #dce6f4;
+  background: #fff;
+  box-shadow: none;
+}
+
+:is(.ongoingProgramCard, .latestPublicationCard).plaCard:hover,
+:is(.ongoingProgramCard, .latestPublicationCard).plaCard:focus-within {
+  transform: none !important;
+}
+
+:is(.ongoingProgramCard, .latestPublicationCard) img.plaCardImage,
+.latestPublicationCard .plaCardImage img {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.ongoingProgramCard img.plaCardImage {
+  object-fit: cover !important;
+}
+
+.latestPublicationCard .plaCardImage img {
+  object-fit: contain !important;
+}
+
+.membershipPathwayCard.plaCard {
+  padding: 0 !important;
+  border: 1px solid #28527f;
+  border-radius: 16px;
+  background: #002347;
+  box-shadow: none;
+}
+
+.membershipPathwayImage.plaCardImage {
+  display: grid !important;
+  grid-template-rows: auto auto;
+  align-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, #073563, #002347);
+  color: #6ea7ff;
+  text-align: center;
+}
+
+.membershipPathwayImage.plaCardImage small {
+  min-height: 0;
+  margin: 0;
+  color: #a9ccff;
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.membershipPathwayBody.plaCardBody {
+  color: #fff;
+}
+
+.membershipPathwayBody .plaCardTitle {
+  color: #fff;
+}
+
+.membershipPathwayBody .plaCardDescription {
+  color: #d9e5f4;
+}
+
+.membershipPathwayBody .plaCardAction {
+  color: #8dbaff;
+}
+
+.membershipPathwayCard.plaHoverStandard:is(:hover, :focus-visible, :focus-within)
+  :is(.plaCardTitle, .plaCardAction) {
+  color: #ff9300 !important;
+}
+
+.membershipExperienceValues article {
+  border-radius: 16px;
+}
+
+.membershipExperienceValues h3 {
+  font-family: "Manrope Variable", Manrope, Inter, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.membershipExperienceValues p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.publicationArchiveSection {
+  min-height: 710px !important;
+}
+
+/* Unified membership route and research progression map. */
+.membershipJourneyMap {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: 20px;
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, 0.72fr);
+  gap: 9px;
+}
+
+.membershipMapLabel {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 26px;
+  color: #ffb24a;
+  font: 700 13px/1.2 "Inter Variable", Inter, sans-serif;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.membershipRouteGrid {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.membershipRouteCard {
+  display: grid;
+  min-width: 0;
+  grid-template-rows: auto auto auto auto;
+  place-items: center;
+  align-content: center;
+  padding: 14px 20px;
+  border: 1px solid rgb(110 167 255 / 62%);
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgb(7 53 99 / 72%), rgb(0 26 56 / 88%));
+  color: #fff;
+  text-align: center;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+  gap: 6px;
+}
+
+.membershipRouteCard:hover,
+.membershipRouteCard:focus-visible {
+  border-color: #ff9300;
+  background: linear-gradient(155deg, rgb(10 63 113 / 82%), rgb(0 26 56 / 94%));
+  box-shadow: 0 14px 32px rgb(255 147 0 / 15%);
+  outline: none;
+}
+
+.membershipRouteCard svg {
+  color: #6ea7ff;
+}
+
+.membershipRouteCard h3,
+.membershipProgression h3 {
+  margin: 0;
+  color: #fff;
+  font: 600 18px/1.3 "Manrope Variable", Manrope, sans-serif;
+}
+
+.membershipRouteCard p,
+.membershipProgression p {
+  margin: 0;
+  color: #cfddf0;
+  font: 400 14px/1.45 "Inter Variable", Inter, sans-serif;
+}
+
+.membershipRouteCard > span {
+  margin-top: 3px;
+  padding: 5px 12px;
+  border: 1px solid rgb(110 167 255 / 25%);
+  border-radius: 999px;
+  color: #9fc7ff;
+  font: 500 12px/1.35 "Inter Variable", Inter, sans-serif;
+}
+
+.membershipProgressionBlock {
+  display: grid;
+  min-height: 0;
+  margin-top: 38px;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 9px;
+}
+
+.membershipProgression {
+  position: relative;
+  display: grid;
+  min-height: 0;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.membershipProgression::before {
+  position: absolute;
+  top: 52px;
+  right: 9%;
+  left: 9%;
+  height: 2px;
+  background: linear-gradient(90deg, #6ea7ff 0%, #6ea7ff 78%, #ffb24a 100%);
+  content: "";
+}
+
+.membershipProgression li {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  grid-template-rows: 42px 14px auto auto;
+  place-items: center;
+  align-content: start;
+  text-align: center;
+  gap: 4px;
+}
+
+.membershipProgressionIcon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid #6ea7ff;
+  border-radius: 12px;
+  background: #002347;
+  color: #8dbaff;
+}
+
+.membershipProgression li:last-child .membershipProgressionIcon {
+  border-color: #ffb24a;
+  color: #ffb24a;
+}
+
+.membershipProgressionNode {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 12px;
+  height: 12px;
+  border: 3px solid #001b39;
+  border-radius: 50%;
+  background: #6ea7ff;
+  box-shadow: 0 0 0 2px #6ea7ff;
+}
+
+.membershipProgression li:last-child .membershipProgressionNode {
+  background: #ffb24a;
+  box-shadow: 0 0 0 2px #ffb24a;
+}
+
+.membershipProgression h3 {
+  margin-top: 2px;
+  font-size: 16px;
+}
+
+.membershipProgression p {
+  font-size: 13px;
+}

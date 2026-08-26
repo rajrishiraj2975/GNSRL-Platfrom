@@ -1,0 +1,52 @@
+{
+  "forms": {
+    "source": "assets/images/masters/pages/publications/sections/publication-forms-transparent-4k.png", "trim": true, "width": 3749, "height": 1178, "fallback": "/images/pages/publications/sections/optimized/publication-forms-1280.webp",
+    "avif": [{ "src": "/images/pages/publications/sections/optimized/publication-forms-768.avif", "width": 768 }, { "src": "/images/pages/publications/sections/optimized/publication-forms-1280.avif", "width": 1280 }, { "src": "/images/pages/publications/sections/optimized/publication-forms-2560.avif", "width": 2560 }],
+    "webp": [{ "src": "/images/pages/publications/sections/optimized/publication-forms-768.webp", "width": 768 }, { "src": "/images/pages/publications/sections/optimized/publication-forms-1280.webp", "width": 1280 }, { "src": "/images/pages/publications/sections/optimized/publication-forms-2560.webp", "width": 2560 }]
+  },
+  "useWork": {
+    "source": "assets/images/masters/pages/publications/sections/use-the-work-transparent-4k.png", "trim": true, "width": 3592, "height": 1043, "fallback": "/images/pages/publications/sections/optimized/publication-use-work-1280.webp",
+    "avif": [{ "src": "/images/pages/publications/sections/optimized/publication-use-work-768.avif", "width": 768 }, { "src": "/images/pages/publications/sections/optimized/publication-use-work-1280.avif", "width": 1280 }, { "src": "/images/pages/publications/sections/optimized/publication-use-work-2560.avif", "width": 2560 }],
+    "webp": [{ "src": "/images/pages/publications/sections/optimized/publication-use-work-768.webp", "width": 768 }, { "src": "/images/pages/publications/sections/optimized/publication-use-work-1280.webp", "width": 1280 }, { "src": "/images/pages/publications/sections/optimized/publication-use-work-2560.webp", "width": 2560 }]
+  },
+  "cardCognitiveLiberty": {
+    "source": "assets/images/masters/pages/publications/cards/cognitive-liberty-transparent-4k.png", "trim": true, "width": 2959, "height": 2511, "fallback": "/images/pages/publications/cards/optimized/cognitive-liberty-640.webp",
+    "avif": [{ "src": "/images/pages/publications/cards/optimized/cognitive-liberty-320.avif", "width": 320 }, { "src": "/images/pages/publications/cards/optimized/cognitive-liberty-640.avif", "width": 640 }, { "src": "/images/pages/publications/cards/optimized/cognitive-liberty-1280.avif", "width": 1280 }],
+    "webp": [{ "src": "/images/pages/publications/cards/optimized/cognitive-liberty-320.webp", "width": 320 }, { "src": "/images/pages/publications/cards/optimized/cognitive-liberty-640.webp", "width": 640 }, { "src": "/images/pages/publications/cards/optimized/cognitive-liberty-1280.webp", "width": 1280 }]
+  },
+  "cardNeurodata": {
+    "source": "assets/images/masters/pages/publications/cards/neurodata-governance-transparent-4k.png", "trim": true, "width": 3671, "height": 2391, "fallback": "/images/pages/publications/cards/optimized/neurodata-governance-640.webp",
+    "avif": [{ "src": "/images/pages/publications/cards/optimized/neurodata-governance-320.avif", "width": 320 }, { "src": "/images/pages/publications/cards/optimized/neurodata-governance-640.avif", "width": 640 }, { "src": "/images/pages/publications/cards/optimized/neurodata-governance-1280.avif", "width": 1280 }],
+    "webp": [{ "src": "/images/pages/publications/cards/optimized/neurodata-governance-320.webp", "width": 320 }, { "src": "/images/pages/publications/cards/optimized/neurodata-governance-640.webp", "width": 640 }, { "src": "/images/pages/publications/cards/optimized/neurodata-governance-1280.webp", "width": 1280 }]
+  },
+  "cardBiosensing": {
+    "source": "assets/images/masters/pages/publications/cards/biosensing-accountability-transparent-4k.png", "trim": true, "width": 3725, "height": 2459, "fallback": "/images/pages/publications/cards/optimized/biosensing-accountability-640.webp",
+    "avif": [{ "src": "/images/pages/publications/cards/optimized/biosensing-accountability-320.avif", "width": 320 }, { "src": "/images/pages/publications/cards/optimized/biosensing-accountability-640.avif", "width": 640 }, { "src": "/images/pages/publications/cards/optimized/biosensing-accountability-1280.avif", "width": 1280 }],
+    "webp": [{ "src": "/images/pages/publications/cards/optimized/biosensing-accountability-320.webp", "width": 320 }, { "src": "/images/pages/publications/cards/optimized/biosensing-accountability-640.webp", "width": 640 }, { "src": "/images/pages/publications/cards/optimized/biosensing-accountability-1280.webp", "width": 1280 }]
+  },
+  "cardDigitalWellbeing": {
+    "source": "assets/images/masters/pages/publications/cards/digital-wellbeing-transparent-4k.png", "trim": true, "width": 3721, "height": 2423, "fallback": "/images/pages/publications/cards/optimized/digital-wellbeing-640.webp",
+    "avif": [{ "src": "/images/pages/publications/cards/optimized/digital-wellbeing-320.avif", "width": 320 }, { "src": "/images/pages/publications/cards/optimized/digital-wellbeing-640.avif", "width": 640 }, { "src": "/images/pages/publications/cards/optimized/digital-wellbeing-1280.avif", "width": 1280 }],
+    "webp": [{ "src": "/images/pages/publications/cards/optimized/digital-wellbeing-320.webp", "width": 320 }, { "src": "/images/pages/publications/cards/optimized/digital-wellbeing-640.webp", "width": 640 }, { "src": "/images/pages/publications/cards/optimized/digital-wellbeing-1280.webp", "width": 1280 }]
+  },
+  "cardMultiomics": {
+    "source": "assets/images/masters/pages/publications/cards/multiomics-cognitive-health-transparent-4k.png", "trim": true, "width": 3687, "height": 2430, "fallback": "/images/pages/publications/cards/optimized/multiomics-cognitive-health-640.webp",
+    "avif": [{ "src": "/images/pages/publications/cards/optimized/multiomics-cognitive-health-320.avif", "width": 320 }, { "src": "/images/pages/publications/cards/optimized/multiomics-cognitive-health-640.avif", "width": 640 }, { "src": "/images/pages/publications/cards/optimized/multiomics-cognitive-health-1280.avif", "width": 1280 }],
+    "webp": [{ "src": "/images/pages/publications/cards/optimized/multiomics-cognitive-health-320.webp", "width": 320 }, { "src": "/images/pages/publications/cards/optimized/multiomics-cognitive-health-640.webp", "width": 640 }, { "src": "/images/pages/publications/cards/optimized/multiomics-cognitive-health-1280.webp", "width": 1280 }]
+  },
+  "cardRobotics": {
+    "source": "assets/images/masters/pages/publications/cards/robotics-human-agency-transparent-4k.png", "trim": true, "width": 3840, "height": 2369, "fallback": "/images/pages/publications/cards/optimized/robotics-human-agency-640.webp",
+    "avif": [{ "src": "/images/pages/publications/cards/optimized/robotics-human-agency-320.avif", "width": 320 }, { "src": "/images/pages/publications/cards/optimized/robotics-human-agency-640.avif", "width": 640 }, { "src": "/images/pages/publications/cards/optimized/robotics-human-agency-1280.avif", "width": 1280 }],
+    "webp": [{ "src": "/images/pages/publications/cards/optimized/robotics-human-agency-320.webp", "width": 320 }, { "src": "/images/pages/publications/cards/optimized/robotics-human-agency-640.webp", "width": 640 }, { "src": "/images/pages/publications/cards/optimized/robotics-human-agency-1280.webp", "width": 1280 }]
+  },
+  "cardTrust": {
+    "source": "assets/images/masters/pages/publications/cards/public-trust-technology-transparent-4k.png", "trim": true, "width": 3699, "height": 2495, "fallback": "/images/pages/publications/cards/optimized/public-trust-technology-640.webp",
+    "avif": [{ "src": "/images/pages/publications/cards/optimized/public-trust-technology-320.avif", "width": 320 }, { "src": "/images/pages/publications/cards/optimized/public-trust-technology-640.avif", "width": 640 }, { "src": "/images/pages/publications/cards/optimized/public-trust-technology-1280.avif", "width": 1280 }],
+    "webp": [{ "src": "/images/pages/publications/cards/optimized/public-trust-technology-320.webp", "width": 320 }, { "src": "/images/pages/publications/cards/optimized/public-trust-technology-640.webp", "width": 640 }, { "src": "/images/pages/publications/cards/optimized/public-trust-technology-1280.webp", "width": 1280 }]
+  },
+  "cardPolicy": {
+    "source": "assets/images/masters/pages/publications/cards/evidence-to-policy-transparent-4k.png", "trim": true, "width": 3778, "height": 2103, "fallback": "/images/pages/publications/cards/optimized/evidence-to-policy-640.webp",
+    "avif": [{ "src": "/images/pages/publications/cards/optimized/evidence-to-policy-320.avif", "width": 320 }, { "src": "/images/pages/publications/cards/optimized/evidence-to-policy-640.avif", "width": 640 }, { "src": "/images/pages/publications/cards/optimized/evidence-to-policy-1280.avif", "width": 1280 }],
+    "webp": [{ "src": "/images/pages/publications/cards/optimized/evidence-to-policy-320.webp", "width": 320 }, { "src": "/images/pages/publications/cards/optimized/evidence-to-policy-640.webp", "width": 640 }, { "src": "/images/pages/publications/cards/optimized/evidence-to-policy-1280.webp", "width": 1280 }]
+  }
+}

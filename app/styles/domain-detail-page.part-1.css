@@ -1,0 +1,352 @@
+/* Shared detail-page standard for all six GNSRL research domains. */
+.domainDetailPageRoot > .innerPageHero {
+  height: 710px;
+  min-height: 710px;
+  background:
+    radial-gradient(circle at 78% 42%, rgb(18 104 243 / 15%), transparent 34%),
+    #000d20;
+}
+
+.domainDetailPageRoot > .innerPageHero .innerHeroGrid {
+  position: relative;
+  display: grid;
+  height: 622px;
+  min-height: 622px;
+  grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+  align-items: center;
+  padding: 0;
+}
+
+.domainDetailPageRoot > .innerPageHero::after {
+  background-image: none;
+  mask-image: none;
+}
+
+.domainDetailPageRoot > .innerPageHero .innerHeroGrid::before {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  background: linear-gradient(
+    90deg,
+    #000d20 0%,
+    rgb(0 13 32 / 98%) 32%,
+    rgb(0 13 32 / 88%) 46%,
+    rgb(0 13 32 / 34%) 61%,
+    transparent 76%
+  );
+  content: "";
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.domainDetailPageRoot > .innerPageHero .innerHeroCopy {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 520px;
+  padding: 0;
+}
+
+.domainDetailPageRoot > .innerPageHero .innerHeroCopy .eyebrow {
+  margin-bottom: 16px;
+  color: #ffb24a !important;
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+}
+
+.domainDetailPageRoot > .innerPageHero .innerHeroTitle {
+  max-width: 500px;
+  margin: 0 0 12px;
+  color: #8dbaff;
+  font-family: "Manrope Variable", Manrope, Inter, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.domainDetailPageRoot > .innerPageHero .innerHeroCopy h1 {
+  max-width: 520px;
+  margin: 0;
+  color: #fff;
+  font-family: "Manrope Variable", Manrope, Inter, sans-serif;
+  font-size: 48px;
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.domainDetailPageRoot > .innerPageHero .innerHeroCopy > p:last-of-type {
+  max-width: 520px;
+  margin: 16px 0 0;
+  color: #d9e5f4;
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.domainDetailPageRoot > .innerPageHero .innerHeroActions {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.domainDetailPageRoot > .innerPageHeroImmersive .innerHeroVisual {
+  position: absolute !important;
+  z-index: 1;
+  top: 0 !important;
+  right: calc(min(0px, calc((1180px - 100vw) / 2)) + 32px) !important;
+  bottom: 0 !important;
+  left: auto !important;
+  display: grid !important;
+  width: min(57vw, 1095px) !important;
+  height: 622px !important;
+  place-items: center end !important;
+  overflow: hidden !important;
+}
+
+.domainDetailPageRoot > .innerPageHeroImmersive .innerHeroVisual::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: none;
+  content: "";
+  pointer-events: none;
+}
+
+.domainDetailPageRoot > .innerPageHeroImmersive .innerHeroDiagram {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  object-fit: contain !important;
+  object-position: right center !important;
+}
+
+.domainDetailPage {
+  overflow: hidden;
+}
+
+.domainDetailPage > .domainDetailSection {
+  display: flex;
+  width: 100%;
+  min-height: 710px;
+  align-items: center;
+  padding: 64px 0;
+  overflow: hidden;
+}
+
+.domainDetailPage > .domainDetailSection:nth-of-type(odd) {
+  background:
+    radial-gradient(circle at 12% 92%, rgb(18 104 243 / 4%), transparent 24%),
+    #fff;
+  color: #071731;
+}
+
+.domainDetailPage > .domainDetailSection:nth-of-type(even) {
+  background:
+    radial-gradient(circle at 78% 18%, rgb(18 104 243 / 16%), transparent 34%),
+    linear-gradient(118deg, #001226, #001b39 68%, #022b59);
+  color: #fff;
+}
+
+.domainDetailPage .shell.domainSectionInner {
+  width: min(1180px, calc(100% - 64px));
+  max-width: 1180px;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.domainSectionInner > *,
+.domainDetailCardGrid,
+.domainDetailPage .councilQuestionGrid,
+.domainResearchPathway {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.domainSectionIntro {
+  max-width: 720px;
+  margin-bottom: 32px;
+}
+
+.domainSectionIntroSplit {
+  display: grid;
+  max-width: none;
+  grid-template-columns: minmax(0, 1.08fr) minmax(330px, 0.92fr);
+  align-items: end;
+  gap: 48px;
+}
+
+.domainDetailPage .eyebrow {
+  margin-bottom: 16px;
+  color: #ffb24a !important;
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+}
+
+.domainDetailPage h2 {
+  max-width: 720px;
+  color: inherit;
+  font-family: "Manrope Variable", Manrope, Inter, sans-serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.domainDetailPage h3 {
+  font-family: "Manrope Variable", Manrope, Inter, sans-serif;
+}
+
+.domainDetailPage p {
+  color: #536079;
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.domainDetailPage > .domainDetailSection:nth-of-type(even) p {
+  color: #d9e5f4;
+}
+
+.domainSectionIntro > p,
+.domainSectionIntroSplit > p {
+  max-width: 560px;
+  margin: 0;
+}
+
+.domainWhyPrinciple {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.domainWhyPrinciple span {
+  display: grid;
+  min-height: 112px;
+  place-items: center;
+  padding: 24px;
+  border: 1px solid #dce6f4;
+  border-radius: 16px;
+  background: #f3f7fd;
+  color: #1268f3;
+  font-family: "Manrope Variable", Manrope, Inter, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.domainDetailCardGrid {
+  gap: 24px;
+}
+
+.domainDetailCard.plaCard {
+  height: 360px !important;
+  min-height: 360px !important;
+  max-height: 360px !important;
+  border: 1px solid #dce6f4;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.domainDetailSection:nth-of-type(even) .domainDetailCard.plaCard {
+  border-color: #28527f;
+  background: linear-gradient(155deg, rgb(7 42 82 / 84%), rgb(0 23 51 / 92%));
+}
+
+.domainDetailCardIcon.plaCardIcon {
+  display: grid;
+  width: 100%;
+  height: 96px !important;
+  min-height: 96px !important;
+  place-items: center;
+  border-bottom: 1px solid #dce6f4;
+  background: #f3f7fd;
+  color: #1268f3;
+}
+
+.domainDetailSection:nth-of-type(even) .domainDetailCardIcon.plaCardIcon {
+  border-color: #28527f;
+  background: rgb(18 104 243 / 8%);
+  color: #6ea7ff;
+}
+
+.domainDetailCardBody.plaCardBody {
+  padding: 24px !important;
+}
+
+.domainDetailCard .plaCardTitle {
+  color: #071731;
+}
+
+.domainDetailCard .plaCardDescription {
+  color: #536079;
+}
+
+.domainDetailSection:nth-of-type(even) .domainDetailCard .plaCardTitle {
+  color: #fff;
+}
+
+.domainDetailSection:nth-of-type(even) .domainDetailCard .plaCardDescription {
+  color: #d9e5f4;
+}
+
+.domainDetailCard .plaCardAction {
+  color: #1268f3;
+}
+
+.domainDetailSection:nth-of-type(even) .domainDetailCard .plaCardAction {
+  color: #8dbaff;
+}
+
+.domainConnectionCard {
+  cursor: pointer;
+}
+
+.domainDetailPage .councilQuestionGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.domainDetailPage .domainQuestionCard {
+  display: flex;
+  min-height: 144px;
+  align-items: center;
+  padding: 24px;
+  border: 1px solid #dce6f4;
+  border-radius: 16px;
+  background: #fff;
+  gap: 16px;
+}
+
+.domainDetailPage .domainQuestionCard > span {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  border: 1px solid #1268f3;
+  border-radius: 50%;
+  color: #1268f3;
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}

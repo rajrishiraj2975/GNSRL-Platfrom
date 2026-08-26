@@ -1,0 +1,330 @@
+.ongoingProgramBody p {
+  display: -webkit-box;
+  margin: 5px 0 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.ongoingProgramBody a {
+  margin-top: auto;
+  color: var(--blue);
+  font-family: "Manrope Variable", Manrope, Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ongoingProgramCard:hover h3,
+.ongoingProgramCard:focus-within h3,
+.ongoingProgramCard:hover a,
+.ongoingProgramCard:focus-within a {
+  color: var(--orange-on-light);
+}
+
+.ongoingProgramSkeleton {
+  border-radius: 10px;
+  background:
+    linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 72%) 48%, transparent 76%) 0 0 / 200% 100%,
+    #eaf1fa;
+  animation: programsSkeleton 1.4s linear infinite;
+}
+
+@keyframes programsSkeleton {
+  to { background-position: -200% 0; }
+}
+
+.ongoingProgramsEmpty {
+  display: grid;
+  flex: 1 1 auto;
+  place-items: center;
+  border: 1px solid #dce6f4;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 50% 48%, rgb(18 104 243 / 8%), transparent 31%),
+    #f8fbff;
+  text-align: center;
+}
+
+.ongoingProgramsEmpty p {
+  max-width: 520px;
+  margin: 0;
+}
+
+.programsSharedWorkContent {
+  gap: 22px;
+}
+
+.programsSharedWorkIntro {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: end;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.programsSharedWorkIntro h2 {
+  max-width: 720px;
+  margin: 10px 0 0;
+}
+
+.programsSharedWorkActions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 12px;
+  padding-bottom: 3px;
+}
+
+.programsSharedWorkVisual {
+  position: relative;
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
+  place-items: center;
+  overflow: hidden;
+}
+
+.programsSharedWorkVisual::after {
+  display: none;
+}
+
+.programsSharedWorkVisual img {
+  display: block;
+  width: 88%;
+  height: calc(100% - 30px);
+  max-height: 400px;
+  object-fit: contain;
+  object-position: center;
+}
+
+@media (max-width: 900px) {
+  .programsPage > .innerPageHero {
+    height: auto;
+    min-height: 680px;
+  }
+
+  .programsPage > .innerPageHero .innerHeroGrid {
+    height: auto;
+    min-height: 592px;
+  }
+
+  .programsPage > .innerPageHeroImmersive .innerHeroVisual {
+    right: 0;
+    left: 30%;
+  }
+
+  .programsPage > .innerPageHeroImmersive .innerHeroDiagram {
+    object-position: right center;
+  }
+
+  .programsContent > section {
+    height: auto;
+    min-height: 680px;
+    padding-block: 64px;
+  }
+
+  .programSectionIntro {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .programSectionArtwork {
+    height: 370px;
+    min-height: 370px;
+  }
+
+  .programSectionArtwork img,
+  .programFormationSection .programSectionArtwork img,
+  .programGovernanceArtwork img,
+  .programImpactSection .programSectionArtwork img,
+  .programsSharedWorkVisual img {
+    width: 94%;
+    max-height: calc(100% - 24px);
+  }
+
+  .programFormationSection .programSectionArtwork {
+    width: 100%;
+    flex-basis: 330px;
+  }
+
+  .programsOngoingSection {
+    min-height: 980px;
+  }
+
+  .ongoingProgramsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ongoingProgramCard {
+    min-height: 180px;
+    grid-template-columns: 42% minmax(0, 1fr);
+    grid-template-rows: 1fr;
+  }
+
+  .ongoingProgramCard > img {
+    height: 100%;
+  }
+
+  .programsSharedWorkIntro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .programsSharedWorkVisual {
+    height: 380px;
+    min-height: 380px;
+  }
+}
+
+@media (max-width: 600px) {
+  .programsPage > .innerPageHero .innerHeroCopy .eyebrow,
+  .programsContent .eyebrow {
+    font-size: 13px;
+  }
+
+  .programsPage > .innerPageHero .innerHeroCopy h1 {
+    font-size: 36px;
+  }
+
+  .programsPage > .innerPageHero .innerHeroTitle,
+  .programsPage > .innerPageHero .innerHeroCopy > p:last-of-type,
+  .programsContent p {
+    font-size: 15px;
+  }
+
+  .programsContent h2 {
+    font-size: 32px;
+  }
+
+  .programsPage > .innerPageHero .innerHeroActions .button,
+  .programsContent .button {
+    font-size: 15px;
+  }
+
+  .ongoingProgramBody h3 {
+    font-size: 18px;
+  }
+
+  .programsContent .researchData {
+    font-size: 15px;
+  }
+
+  .programsContent table th,
+  .programsContent table td {
+    font-size: 13px;
+  }
+
+  .programsPage > .innerPageHero {
+    min-height: 740px;
+  }
+
+  .programsPage > .innerPageHero .innerHeroGrid {
+    min-height: 652px;
+  }
+
+  .programsPage > .innerPageHeroImmersive .innerHeroVisual {
+    right: 0;
+    left: 8%;
+    opacity: 0.44;
+  }
+
+  .programsPage > .innerPageHeroImmersive .innerHeroVisual::after {
+    background:
+      linear-gradient(90deg, rgb(0 18 38 / 94%), rgb(0 18 38 / 56%) 64%, rgb(0 18 38 / 22%)),
+      linear-gradient(0deg, rgb(0 12 30 / 58%), transparent 28%, transparent 78%, rgb(0 12 30 / 32%));
+  }
+
+  .programsContent > section {
+    min-height: 0;
+    padding-block: 56px;
+  }
+
+  .programSectionPoints {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .programSectionPoints span {
+    display: grid;
+    place-items: center;
+    text-align: center;
+  }
+
+  .programSectionArtwork {
+    height: 260px;
+    min-height: 260px;
+    margin-top: 24px;
+  }
+
+  .programSectionArtwork img,
+  .programFormationSection .programSectionArtwork img,
+  .programGovernanceArtwork img,
+  .programImpactSection .programSectionArtwork img,
+  .programsSharedWorkVisual img {
+    width: 100%;
+    height: calc(100% - 20px);
+    max-height: none;
+  }
+
+  .programFormationSection .programSectionArtwork {
+    flex-basis: 260px;
+  }
+
+  .programsOngoingSection {
+    min-height: 0;
+  }
+
+  .programsOngoingIntro {
+    margin-bottom: 28px;
+  }
+
+  .ongoingProgramsGrid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+    gap: 18px;
+  }
+
+  .ongoingProgramCard {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    grid-template-rows: 190px auto;
+  }
+
+  .ongoingProgramCard > img {
+    height: 190px;
+  }
+
+  .ongoingProgramBody {
+    min-height: 150px;
+    padding: 16px;
+  }
+
+  .ongoingProgramSkeleton {
+    min-height: 330px;
+  }
+
+  .programsSharedWorkActions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .programsSharedWorkActions .button {
+    width: 100%;
+  }
+
+  .programsSharedWorkVisual {
+    height: 280px;
+    min-height: 280px;
+  }
+}
+
+.ongoingProgramBody .plaCardAction::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}

@@ -1,0 +1,343 @@
+.membershipApplicationHero {
+  height: 710px;
+  overflow: hidden;
+  background: radial-gradient(circle at 78% 34%, rgb(18 104 243 / 22%), transparent 35%), linear-gradient(118deg, #001226, #001b39 68%, #022b59);
+  color: #fff;
+}
+
+.membershipApplicationHeroContent {
+  position: relative;
+  display: grid;
+  height: 622px;
+  grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+  align-items: center;
+  gap: 34px;
+}
+
+.membershipApplicationHeroCopy {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 520px;
+}
+
+.membershipApplicationHero h1 {
+  max-width: 650px;
+  margin: 14px 0 0;
+}
+
+.membershipApplicationHero p {
+  max-width: 590px;
+  margin: 16px 0 0;
+  color: #cfddf0;
+}
+
+.membershipApplicationHeroVisual {
+  display: grid;
+  width: 100%;
+  height: 622px;
+  min-width: 0;
+  place-items: center;
+  overflow: hidden;
+}
+
+.membershipApplicationHeroVisual .responsivePicture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.membershipApplicationHeroImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.membershipApplicationBack {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: #9fc7ff;
+  font-family: "Manrope Variable", Manrope, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.membershipApplicationBack::before {
+  content: "\2190";
+  margin-right: 8px;
+}
+
+.joinMembershipRedirect {
+  display: flex;
+  margin-top: 32px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 30px;
+  border: 1px solid #cfe0f7;
+  border-radius: 18px;
+  background: #f8fbff;
+}
+
+.joinMembershipRedirect p {
+  max-width: 720px;
+  margin: 0;
+}
+
+.membershipApplicationMain {
+  padding-block: 76px 84px;
+  background: radial-gradient(circle at 14% 10%, rgb(18 104 243 / 5%), transparent 28%), #f7faff;
+}
+
+.membershipApplicationForm {
+  overflow: hidden;
+  border: 1px solid #dce6f4;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgb(18 104 243 / 10%);
+}
+
+.membershipApplicationFormHeading {
+  padding: 38px 42px 32px;
+  border-bottom: 1px solid #e3ebf5;
+  background: linear-gradient(135deg, #eef5ff, #fff 64%);
+}
+
+.membershipApplicationFormHeading h2 {
+  margin: 10px 0 0;
+}
+
+.membershipApplicationFormHeading p {
+  max-width: 760px;
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+.membershipApplicationSections {
+  display: grid;
+  padding: 34px 42px;
+  gap: 24px;
+}
+
+.membershipApplicationSectionTabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  border-bottom: 1px solid #e3ebf5;
+  background: #f8fbff;
+}
+
+.membershipApplicationSectionTabs button {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: #5c6d85;
+  cursor: pointer;
+  font: 600 14px/1.3 "Manrope Variable", Manrope, sans-serif;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.membershipApplicationSectionTabs button.active { border-bottom-color: #ffb24a; color: #c76800; }
+
+.membershipApplicationSections > fieldset:not(.active) { display: none; }
+
+.membershipApplicationNavigation { display: flex; justify-content: flex-end; gap: 10px; }
+
+.membershipApplicationSections > fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 26px;
+  border: 1px solid #dce6f4;
+  border-radius: 12px;
+}
+
+.membershipApplicationSections > fieldset > legend {
+  display: grid;
+  width: calc(100% - 24px);
+  grid-template-columns: 1fr;
+  align-items: center;
+  padding: 0 12px;
+  color: var(--ink);
+}
+
+.membershipApplicationSections > fieldset > legend strong {
+  font-family: "Manrope Variable", Manrope, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.membershipApplicationSections > fieldset > legend small {
+  grid-column: 1;
+  margin-top: 3px;
+  color: var(--muted);
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.membershipApplicationFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 20px;
+  gap: 18px;
+}
+
+.membershipApplicationField {
+  display: grid;
+  color: #284366;
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 8px;
+}
+
+.membershipApplicationField sup,
+.membershipConsentField sup,
+.membershipChoiceField sup,
+.membershipRequiredLegend strong {
+  margin-left: 3px;
+  color: #d92d20;
+  font-weight: 800;
+}
+
+.membershipRequiredLegend {
+  font-size: 14px !important;
+}
+
+.membershipFieldHelp {
+  display: block;
+  color: #687992;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.membershipApplicationField :is(input, textarea, select) {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cedbea;
+  border-radius: 8px;
+  background: #fbfdff;
+  color: var(--ink);
+  outline: none;
+}
+
+.membershipApplicationField :is(input, textarea, select):focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgb(18 104 243 / 10%);
+}
+
+.membershipLongField,
+.membershipConsentField {
+  grid-column: 1 / -1;
+}
+
+.membershipChoiceField {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #284366;
+  font-family: "Inter Variable", Inter, sans-serif;
+}
+
+.membershipChoiceField > legend {
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.membershipChoiceOptions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 10px;
+  gap: 9px 12px;
+}
+
+.membershipChoiceOptions label {
+  display: grid;
+  min-height: 48px;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid #d7e2ef;
+  border-radius: 8px;
+  background: #f8fbff;
+  color: #284366;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  gap: 9px;
+}
+
+.membershipChoiceOptions label:has(input:checked) {
+  border-color: #1268f3;
+  background: #eef5ff;
+  box-shadow: inset 3px 0 #1268f3;
+}
+
+.membershipChoiceOptions input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #1268f3;
+}
+
+.membershipApplicationField textarea {
+  resize: vertical;
+}
+
+.membershipConsentField {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  padding: 14px;
+  border-radius: 8px;
+  background: #f3f7fc;
+  color: #284366;
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  gap: 10px;
+}
+
+.membershipConsentField input {
+  margin-top: 4px;
+}
+
+.membershipConsentField .membershipFieldHelp {
+  margin-top: 5px;
+}
+
+.membershipApplicationSubmit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 42px;
+  border-top: 1px solid #e3ebf5;
+  background: #f8fbff;
+  gap: 24px;
+}
+
+.membershipApplicationSubmit p {
+  max-width: 640px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.membershipApplicationSubmit .button {
+  flex: 0 0 auto;
+}

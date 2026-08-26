@@ -1,0 +1,214 @@
+.insightsManagerGrid {
+  display: grid;
+  grid-template-columns: minmax(360px, 430px) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.insightEditor {
+  position: sticky;
+  top: 24px;
+}
+
+.insightEditorHeading,
+.insightAdminList > h2,
+.insightAdminMeta,
+.insightAdminActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.insightEditorHeading h2,
+.insightAdminList h2 {
+  margin: 0;
+}
+
+.insightEditorHeading button {
+  padding: 7px 10px;
+  border: 1px solid #d8e0ea;
+  background: #fff;
+  color: #284366;
+}
+
+.insightEditorPair,
+.insightEditorToggles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.insightEditor select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d8e0ea;
+  border-radius: 6px;
+  background: #fff;
+  color: #071731;
+  font: inherit;
+}
+
+.insightSourcesWorkspace { display: grid; gap: 16px; }
+.insightSourceEditor { position: static; width: 100%; }
+.insightSourceList { display: grid; gap: 10px; }
+.insightSourceList article { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border: 1px solid #d8e0ea; border-radius: 10px; background: #fff; gap: 16px; }
+.insightSourceList article > div:first-child { display: grid; min-width: 0; gap: 4px; }
+.insightSourceList small { overflow: hidden; color: #536079; text-overflow: ellipsis; white-space: nowrap; }
+
+.insightUploadButton {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px dashed #1268f3;
+  border-radius: 6px;
+  background: #eef5ff;
+  color: #1268f3 !important;
+  cursor: pointer;
+}
+
+.insightUploadButton input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.insightAdminList {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+
+.insightAdminList > h2 span {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e7effd;
+  color: #1268f3;
+  font-size: 13px;
+}
+
+.insightAdminList article {
+  display: grid;
+  min-width: 0;
+  min-height: 164px;
+  grid-template-columns: 150px minmax(0, 1fr) 80px;
+  padding: 16px;
+  border: 1px solid #e0e6ee;
+  border-radius: 9px;
+  background: #fff;
+  gap: 18px;
+}
+
+.insightAdminList article > img,
+.insightAdminList .contentImagePlaceholder {
+  width: 150px;
+  height: 130px;
+  border-radius: 6px;
+  background: #e8edf4;
+  object-fit: cover;
+}
+
+.insightAdminEntryCopy {
+  min-width: 0;
+}
+
+.insightAdminBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.insightAdminBadges small {
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #eef5ff;
+  color: #1268f3;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.insightAdminList h3 {
+  margin: 7px 0 0;
+  color: #071731;
+  font-size: 17px;
+}
+
+.insightAdminList p {
+  display: -webkit-box;
+  margin: 7px 0;
+  overflow: hidden;
+  color: #536079;
+  font-size: 12px;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.insightAdminMeta {
+  justify-content: flex-start;
+  color: #78879a;
+  font-size: 11px;
+  gap: 12px;
+}
+
+.insightAdminActions {
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.insightAdminActions i {
+  color: #3b7b50;
+  font-size: 10px;
+  font-style: normal;
+}
+
+.insightAdminActions button,
+.insightAdminActions a {
+  padding: 7px 10px;
+  border: 1px solid #cbd8ea;
+  border-radius: 5px;
+  background: #fff;
+  color: #1268f3;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+  .insightsManagerGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .insightEditor {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .insightEditorPair,
+  .insightEditorToggles {
+    grid-template-columns: 1fr;
+  }
+
+  .insightAdminList article {
+    grid-template-columns: 84px minmax(0, 1fr);
+  }
+
+  .insightAdminList article > img,
+  .insightAdminList .contentImagePlaceholder {
+    width: 84px;
+    height: 84px;
+  }
+
+  .insightAdminActions {
+    align-items: center;
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+}

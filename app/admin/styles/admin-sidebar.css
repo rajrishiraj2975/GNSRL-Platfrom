@@ -1,0 +1,119 @@
+.adminLayout {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  min-height: 100vh;
+  background: #f5f7fa;
+  transition: grid-template-columns 180ms ease;
+}
+
+.adminLayout.sidebarCollapsed {
+  grid-template-columns: 78px 1fr;
+}
+
+.adminSidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100vh;
+  flex-direction: column;
+  padding: 18px;
+  background: #001b39;
+  color: #fff;
+}
+
+.sidebarCollapse {
+  margin: 10px 0 4px;
+}
+
+.adminBrand {
+  display: flex;
+  align-items: center;
+  min-height: 92px;
+  padding: 0 8px 14px;
+  border-bottom: 1px solid #24476b;
+  gap: 12px;
+}
+
+.adminBrand img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+}
+
+.adminBrand span {
+  font-family: Outfit, sans-serif;
+  font-size: 20px;
+}
+
+.adminBrand small {
+  color: #9fb5d0;
+  font-size: 11px;
+}
+
+.adminSidebar nav {
+  display: grid;
+  margin-top: 14px;
+  gap: 4px;
+  overflow-y: auto;
+}
+
+.adminSidebar button {
+  display: flex;
+  align-items: center;
+  padding: 11px 13px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #dce7f4;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  gap: 11px;
+}
+
+.adminSidebar button svg {
+  width: 20px;
+  min-width: 20px;
+}
+
+.adminSidebar button span {
+  white-space: nowrap;
+}
+
+.adminSidebar button.active {
+  background: #1268f3;
+  color: #fff;
+}
+
+.adminSidebar .adminLogout {
+  margin-top: auto;
+  border: 1px solid #536f8d;
+}
+
+.adminSidebar.collapsed {
+  align-items: center;
+  padding-inline: 12px;
+}
+
+.adminSidebar.collapsed .adminBrand span,
+.adminSidebar.collapsed button span {
+  display: none;
+}
+
+.adminSidebar.collapsed .adminBrand {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+.adminSidebar.collapsed .adminBrand img {
+  width: 54px;
+  height: 54px;
+}
+
+.adminSidebar.collapsed nav {
+  width: 100%;
+}
+
+.adminSidebar.collapsed button {
+  justify-content: center;
+}

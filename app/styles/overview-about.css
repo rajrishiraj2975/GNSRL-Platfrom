@@ -1,0 +1,76 @@
+.councilOverviewGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.councilOverviewGrid article {
+  position: relative;
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  min-height: 245px;
+  padding: 24px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  gap: 24px;
+}
+
+.overviewIcon {
+  display: grid;
+  place-items: center;
+  color: var(--blue);
+}
+
+.councilOverviewGrid h3 {
+  font-size: 22px;
+}
+
+.councilOverviewGrid p {
+  font-size: 12px;
+}
+
+.councilOverviewGrid a {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.councilOverviewGrid article > span {
+  position: absolute;
+  right: 15px;
+  bottom: -15px;
+  color: #eff4fb;
+  font-size: 72px;
+  font-weight: 700;
+}
+
+.overviewMatrix {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.matrixRows {
+  display: grid;
+  gap: 10px;
+}
+
+.matrixRows > div {
+  display: grid;
+  grid-template-columns: 190px repeat(6, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.matrixRows i {
+  width: 13px;
+  height: 13px;
+  border: 1px solid #2382e8;
+  border-radius: 50%;
+}
+
+.matrixRows .matrixActive {
+  background: var(--orange);
+  box-shadow: 0 0 12px var(--orange);
+}

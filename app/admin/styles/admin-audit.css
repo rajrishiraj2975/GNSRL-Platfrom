@@ -1,0 +1,198 @@
+.auditLogPanel {
+  display: grid;
+  gap: 14px;
+}
+
+.auditLogHeading {
+  align-items: end;
+}
+
+.auditLogHeading p {
+  max-width: 620px;
+}
+
+.auditLogToolbar {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) 180px auto auto;
+  align-items: end;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #dfe6ef;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.auditLogToolbar label {
+  display: grid;
+  gap: 5px;
+  color: #284366;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.auditLogToolbar input,
+.auditLogToolbar select {
+  min-height: 40px;
+  padding: 8px 11px;
+  border: 1px solid #cbd6e5;
+  border-radius: 6px;
+  background: #fff;
+  color: #071731;
+  font: inherit;
+}
+
+.auditSearch {
+  position: relative;
+}
+
+.auditSearch svg {
+  position: absolute;
+  z-index: 1;
+  bottom: 11px;
+  left: 11px;
+  width: 18px;
+  height: 18px;
+  color: #718096;
+}
+
+.auditSearch input {
+  padding-left: 38px;
+}
+
+.auditLogToolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: auto;
+  min-height: 40px;
+  padding: 8px 13px;
+}
+
+.auditLogToolbar button svg {
+  width: 17px;
+  height: 17px;
+}
+
+.auditLogToolbar .auditClear {
+  border: 1px solid #f0c5c2;
+  background: #fff5f4;
+  color: #b42318;
+}
+
+.auditLockNotice {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #f1d5a5;
+  border-radius: 7px;
+  background: #fff8e8;
+  color: #7b4a00;
+  font-size: 13px;
+}
+
+.auditLogSummary {
+  display: flex;
+  justify-content: space-between;
+  color: #69798e;
+  font-size: 12px;
+}
+
+.auditLogTable {
+  overflow-x: auto;
+  border: 1px solid #dfe6ef;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.auditLogRow {
+  display: grid;
+  grid-template-columns: 155px minmax(165px, .9fr) 130px 135px minmax(260px, 1.5fr) 54px;
+  align-items: center;
+  min-width: 1000px;
+  min-height: 54px;
+  border-bottom: 1px solid #e8edf4;
+  content-visibility: auto;
+  contain-intrinsic-size: 54px;
+}
+
+.auditLogRow:last-child {
+  border-bottom: 0;
+}
+
+.auditLogRow > * {
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px;
+  color: #243c5a;
+  font-size: 12px;
+}
+
+.auditLogHeader {
+  min-height: 40px;
+  background: #f5f7fa;
+}
+
+.auditLogHeader span {
+  color: #65758b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.auditLogRow strong {
+  display: grid;
+  gap: 2px;
+  color: #071731;
+}
+
+.auditLogRow small {
+  overflow: hidden;
+  color: #6a7a90;
+  font-size: 11px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+}
+
+.auditLogRow p {
+  line-height: 1.4;
+}
+
+.auditAction {
+  font-weight: 700;
+}
+
+.auditDeleteCell {
+  display: grid;
+  place-items: center;
+}
+
+.auditDeleteCell button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: #fff0ef;
+  color: #b42318;
+}
+
+.auditDeleteCell button svg {
+  width: 16px;
+  height: 16px;
+}
+
+.auditDeleteCell button:disabled {
+  cursor: not-allowed;
+  opacity: .35;
+}
+
+@media (max-width: 900px) {
+  .auditLogToolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+}

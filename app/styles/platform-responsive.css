@@ -1,0 +1,162 @@
+@media (max-width: 900px) {
+  .infoCardGrid,
+  .fiveColumnGrid,
+  .programGrid,
+  .researchDomainGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .libraryHeading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .libraryHeading input {
+    min-width: 0;
+  }
+
+  .joinApplication {
+    grid-template-columns: 1fr;
+  }
+
+  .researchAudienceGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .researchAudienceCardBody {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .connectedLensLabel {
+    font-size: 16px;
+  }
+
+  .crossDomainPathway {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0;
+  }
+
+}
+
+@media (max-width: 600px) {
+  .infoCardGrid,
+  .fiveColumnGrid,
+  .programGrid,
+  .researchDomainGrid,
+  .citationGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .researchDomainGrid article,
+  .featuredPublication {
+    grid-template-columns: 1fr;
+  }
+
+  .publicationTable {
+    overflow-x: auto;
+  }
+
+  .publicationRow {
+    grid-template-columns: 180px 120px 220px 100px;
+    min-width: 680px;
+  }
+
+  .comparisonTable > div {
+    grid-template-columns: 1fr;
+  }
+
+  .joinApplication {
+    padding: 18px;
+  }
+
+  .connectedLensSection.connectedLensSection {
+    padding-top: 43px;
+  }
+
+  .connectedLensCopy p {
+    margin-left: 0;
+  }
+
+  .connectedLensVisual {
+    width: 140%;
+    max-width: none;
+    margin-top: 19px;
+    padding-bottom: 34px;
+  }
+
+  .connectedLensImage {
+    width: 100%;
+  }
+
+  .connectedLensLabel {
+    font-size: 13px;
+  }
+
+  .crossDomainSection.crossDomainSection {
+    padding: 56px 0 62px;
+  }
+
+  .crossDomainPathway {
+    grid-template-columns: 1fr;
+    margin-top: 34px;
+    padding: 0;
+    gap: 18px;
+  }
+
+  .crossDomainCard {
+    min-height: 190px;
+    align-items: flex-start;
+    padding: 24px;
+    text-align: left;
+  }
+
+  .crossDomainIcon {
+    width: 64px;
+    height: 64px;
+  }
+
+  .capabilityLabel,
+  .rightsLabel {
+    left: 7.5%;
+  }
+
+  .experienceLabel,
+  .societyLabel {
+    right: 7.5%;
+  }
+
+  .researchAudienceSection.researchAudienceSection {
+    padding: 56px 0;
+  }
+
+  .researchAudienceGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .researchAudienceCard {
+    min-height: 0;
+  }
+
+  .researchAudienceCard h3 {
+    font-size: 18px;
+  }
+
+  .researchAudienceImage {
+    aspect-ratio: 16 / 9;
+  }
+
+  .researchMotionVisual {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .researchMotionLabels {
+    padding: 52px 12px 16px;
+  }
+
+  .researchMotionLabels span {
+    font-size: 12px;
+  }
+}

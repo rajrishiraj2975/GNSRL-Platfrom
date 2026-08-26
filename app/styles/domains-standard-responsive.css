@@ -1,0 +1,108 @@
+@media (max-width: 1023px) {
+  .domainsPage.domainsPage > :is(
+    .domainsMethodSection,
+    .connectedExpertiseSection,
+    .expertiseOutputsSection,
+    .researchAudienceSection
+  ) {
+    height: auto;
+    min-height: 0;
+    padding-block: 56px;
+    padding-inline: 24px;
+  }
+
+  .domainsPage.domainsPage > .researchFieldsDarkSection {
+    padding-block: 56px;
+    padding-inline: 24px;
+  }
+
+  .domainsMethodHeading,
+  .connectedExpertiseHeading {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .domainsMethodFlow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 16px;
+    margin-top: 32px;
+  }
+
+  .connectedExpertiseContent,
+  .expertiseOutputsContent {
+    width: 100%;
+  }
+
+  .connectedExpertiseVisual,
+  .expertiseOutputsVisual,
+  .domainsPage img.connectedExpertiseImage.sectionArtworkStandard,
+  .domainsPage img.expertiseOutputsImage.sectionArtworkStandard {
+    height: 320px !important;
+    max-height: 320px !important;
+  }
+
+  .domainsPage .researchAudienceGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 28px;
+  }
+
+  .domainsPage .researchAudienceLayout.shell {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .domainsPage h2 {
+    font-size: 32px;
+  }
+
+  .domainsPage > section p {
+    font-size: 15px;
+  }
+
+  .domainsPage .eyebrow {
+    font-size: 13px;
+  }
+
+  .domainsPage.domainsPage > section {
+    padding-block: 48px;
+    padding-inline: 16px;
+  }
+
+  .domainsPage.domainsPage > .researchFieldsDarkSection {
+    padding-inline: 16px;
+  }
+
+  .domainsMethodFlow {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .connectedExpertiseContent,
+  .expertiseOutputsContent {
+    width: 100%;
+  }
+
+  .connectedExpertiseVisual,
+  .expertiseOutputsVisual,
+  .domainsPage img.connectedExpertiseImage.sectionArtworkStandard,
+  .domainsPage img.expertiseOutputsImage.sectionArtworkStandard {
+    height: 240px !important;
+    max-height: 240px !important;
+  }
+
+  .domainsPage .researchAudienceGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .domainsPage .researchAudienceLayout.shell {
+    width: 100%;
+  }
+
+  .expertiseOutputsLabels span {
+    font-size: 11px;
+  }
+}

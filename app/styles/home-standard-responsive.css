@@ -1,0 +1,201 @@
+/* Responsive Home page implementation of the shared website standard. */
+@media (max-width: 1023px) {
+  .homePage :is(
+    .heroContent,
+    .signalStoryGrid,
+    .researchPathwayGrid,
+    .fieldsSection > .shell,
+    .systemSectionInner,
+    .insideWorkSection > .shell,
+    .pathwaysSection > .shell,
+    .participationSection > .shell
+  ) {
+    width: calc(100% - 48px);
+  }
+
+  .homePage .heroSection {
+    height: auto;
+    min-height: 680px;
+  }
+
+  .homePage .heroContent h1 {
+    font-size: 42px;
+  }
+
+  .homePage :is(
+    .signalStory,
+    .researchPathway,
+    .fieldsSection,
+    .systemSection,
+    .insideWorkSection,
+    .pathwaysSection,
+    .participationSection
+  ) {
+    padding-block: 56px;
+  }
+
+  .homePage :is(.signalStory, .systemSection) {
+    min-height: 0;
+  }
+
+  .homePage section h2,
+  .homePage :is(
+    .signalIntroduction h2,
+    .pathwayIntroduction h2,
+    .systemIntroduction h2,
+    .insideWorkIntroduction h2,
+    .participationIntroduction h2
+  ) {
+    font-size: 34px;
+  }
+
+  .homePage img.sectionArtworkStandard {
+    height: 320px !important;
+    max-height: 320px !important;
+  }
+
+  .homePage img:is(.signalStoryImage, .systemJourneyImage) {
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  .homePage :is(.fieldGrid, .contentCardGrid, .pathwayGrid, .participationCardGrid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .homePage .researchStages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 52px 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .homePage :is(
+    .heroContent,
+    .signalStoryGrid,
+    .researchPathwayGrid,
+    .fieldsSection > .shell,
+    .systemSectionInner,
+    .insideWorkSection > .shell,
+    .pathwaysSection > .shell,
+    .participationSection > .shell
+  ) {
+    width: calc(100% - 32px);
+  }
+
+  .homePage .heroSection {
+    min-height: 880px;
+    padding-bottom: 48px;
+  }
+
+  .homePage .heroContent {
+    padding-top: 48px;
+    padding-bottom: 320px;
+  }
+
+  .homePage .heroImage {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+    object-position: center bottom;
+    opacity: 0.92;
+  }
+
+  .homePage .heroSignals {
+    display: none;
+  }
+
+  .homePage .heroSection::after {
+    background: linear-gradient(180deg, #000d20 0%, #000d20 58%, rgb(0 13 32 / 88%) 68%, transparent 100%);
+  }
+
+  .homePage .heroContent .eyebrow,
+  .homePage section .eyebrow {
+    font-size: 13px;
+  }
+
+  .homePage .heroContent h1 {
+    font-size: 36px;
+  }
+
+  .homePage .heroContent > p,
+  .homePage section p {
+    font-size: 15px;
+  }
+
+  .homePage .heroSection .button {
+    min-height: 48px;
+    font-size: 15px;
+  }
+
+  .homePage :is(
+    .signalStory,
+    .researchPathway,
+    .fieldsSection,
+    .systemSection,
+    .insideWorkSection,
+    .pathwaysSection,
+    .participationSection
+  ) {
+    min-height: 0;
+    padding-block: 48px;
+  }
+
+  .homePage section h2,
+  .homePage :is(
+    .signalIntroduction h2,
+    .pathwayIntroduction h2,
+    .systemIntroduction h2,
+    .insideWorkIntroduction h2,
+    .participationIntroduction h2
+  ) {
+    font-size: 32px;
+  }
+
+  .homePage img.sectionArtworkStandard {
+    height: 240px !important;
+    max-height: 240px !important;
+  }
+
+  .homePage img:is(.signalStoryImage, .systemJourneyImage) {
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  .homePage .signalJourney {
+    margin-top: 24px;
+  }
+
+  .homePage .signalMilestones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+  }
+
+  .homePage .signalMilestone {
+    font-size: 15px;
+    text-align: left;
+  }
+
+  .homePage :is(.fieldGrid, .contentCardGrid, .pathwayGrid, .participationCardGrid, .researchStages) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .homePage .systemMilestones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: 15px;
+    text-align: left;
+  }
+
+  .homePage .plaCardTitle,
+  .homePage .participationCard h3 {
+    min-height: 48px;
+    max-height: 48px;
+    font-size: 18px !important;
+  }
+}

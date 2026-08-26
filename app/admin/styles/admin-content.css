@@ -1,0 +1,93 @@
+.contentManagerGrid {
+  display: grid;
+  grid-template-columns: 390px 1fr;
+  align-items: start;
+  gap: 24px;
+}
+
+.contentEditor {
+  padding: 26px;
+  border: 1px solid #e0e6ee;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.contentEditor > img {
+  width: 100%;
+  height: 150px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.contentEntryList {
+  display: grid;
+  gap: 12px;
+}
+
+.contentEntryList > h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.contentEntryList > h2 span {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e7effd;
+  color: #1268f3;
+  font-size: 13px;
+}
+
+.contentEntryList article {
+  position: relative;
+  display: grid;
+  grid-template-columns: 125px 1fr;
+  min-height: 145px;
+  padding: 16px;
+  border: 1px solid #e0e6ee;
+  border-radius: 9px;
+  background: #fff;
+  gap: 18px;
+}
+
+.contentEntryList img,
+.contentImagePlaceholder {
+  width: 125px;
+  height: 110px;
+  border-radius: 6px;
+  background: #e8edf4;
+  object-fit: cover;
+}
+
+.contentEntryList small {
+  color: #ed8700;
+  font-weight: 800;
+}
+
+.contentEntryList h3 {
+  margin-top: 5px;
+  font-size: 18px;
+}
+
+.contentEntryList p {
+  margin: 7px 0;
+  font-size: 12px;
+}
+
+.contentEntryList a {
+  color: #1268f3;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.contentEntryList article > i {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  color: #3b7b50;
+  font-size: 10px;
+  font-style: normal;
+}

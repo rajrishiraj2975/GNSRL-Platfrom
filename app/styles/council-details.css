@@ -1,0 +1,155 @@
+.councilSequence {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+
+.sequenceStep {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 100px;
+  text-align: center;
+}
+
+.sequenceStep span {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  border: 1.5px solid #4c8cf5;
+  border-radius: 50%;
+  color: var(--blue);
+}
+
+.sequenceStep strong {
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+.sequenceStep i {
+  position: absolute;
+  top: 25px;
+  right: -14px;
+  width: 26px;
+  height: 1px;
+  background: var(--blue);
+}
+
+.sequenceStep i::after {
+  position: absolute;
+  top: -3px;
+  right: 0;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid currentcolor;
+  border-right: 1px solid currentcolor;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.scopePrinciples {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 28px;
+  gap: 10px;
+}
+
+.scopePrinciples span {
+  padding: 11px;
+  border-radius: 20px;
+  background: #eaf1fc;
+  color: #14366d;
+  text-align: center;
+}
+
+.councilQuestionGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.councilQuestionGrid article {
+  display: flex;
+  align-items: center;
+  min-height: 96px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  gap: 15px;
+}
+
+.councilQuestionGrid span {
+  display: grid;
+  flex: 0 0 38px;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--blue);
+  border-radius: 50%;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.councilQuestionGrid p {
+  margin: 0;
+  color: #112f63;
+  font-weight: 600;
+}
+
+.councilPrinciple,
+.connectionBand,
+.councilCallout {
+  padding: 48px 0;
+  background: #001b39;
+  color: #fff;
+}
+
+.councilPrinciple h2,
+.connectionBand h2,
+.councilCallout h2 {
+  font-size: 30px;
+}
+
+.councilPrinciple .sequenceStep strong,
+.councilPrinciple .sequenceStep i,
+.connectionBand .sequenceStep strong {
+  color: #fff;
+}
+
+.councilPrinciple .sequenceStep i,
+.connectionBand .sequenceStep i {
+  background: #fff;
+}
+
+.connectionGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 180px 1.1fr;
+  align-items: center;
+  gap: 34px;
+}
+
+.connectionHub {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 2px solid var(--orange);
+  border-radius: 50%;
+  box-shadow: 0 0 30px rgb(255 147 0 / 24%);
+  color: var(--orange);
+  text-align: center;
+}
+
+.connectionLinks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.connectionLinks span {
+  padding: 14px;
+  border: 1px solid #2678d8;
+  border-radius: 7px;
+  text-align: center;
+}

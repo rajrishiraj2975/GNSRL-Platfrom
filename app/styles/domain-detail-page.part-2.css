@@ -1,0 +1,281 @@
+.domainDetailPage .domainQuestionCard p {
+  margin: 0;
+  color: #28415f;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.domainResearchPathway {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.domainPathwayStep {
+  position: relative;
+  z-index: 1;
+  min-height: 264px;
+  padding: 24px;
+  border: 1px solid #28527f;
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgb(7 42 82 / 88%), rgb(0 23 51 / 94%));
+}
+
+.domainPathwayMarker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.domainPathwayNumber {
+  color: #ffb24a;
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.domainPathwayIcon {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border: 1px solid #4c8cf5;
+  border-radius: 50%;
+  color: #6ea7ff;
+}
+
+.domainPathwayStep h3 {
+  min-height: 52px;
+  margin: 24px 0 8px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.domainPathwayStep p {
+  margin: 0;
+  color: #d9e5f4;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.domainPathwayConnector {
+  position: absolute;
+  z-index: 2;
+  top: 55px;
+  right: -25px;
+  width: 26px;
+  height: 2px;
+  background: #1268f3;
+}
+
+.domainPathwayConnector::after {
+  position: absolute;
+  top: -4px;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid #1268f3;
+  border-right: 2px solid #1268f3;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.domainContributionActions {
+  display: flex;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.domainContributionSection .secondaryButton {
+  border-color: #71809a;
+  color: #071731;
+}
+
+@media (max-width: 1023px) {
+  .domainDetailPage .shell.domainSectionInner {
+    width: calc(100% - 48px);
+  }
+
+  .domainDetailPageRoot > .innerPageHero {
+    height: auto;
+    min-height: 680px;
+  }
+
+  .domainDetailPageRoot > .innerPageHero .innerHeroGrid {
+    height: auto;
+    min-height: 592px;
+    grid-template-columns: minmax(0, 520px) 1fr;
+  }
+
+  .domainDetailPageRoot > .innerPageHero .innerHeroGrid::before {
+    background: linear-gradient(90deg, #000d20 0%, rgb(0 13 32 / 94%) 46%, rgb(0 13 32 / 50%) 72%, transparent 94%);
+  }
+
+  .domainDetailPageRoot > .innerPageHero .innerHeroCopy h1 {
+    font-size: 42px;
+  }
+
+  .domainDetailPageRoot > .innerPageHeroImmersive .innerHeroVisual {
+    right: -24px !important;
+    width: 80vw !important;
+    height: 592px !important;
+    opacity: 0.78;
+  }
+
+  .domainDetailPageRoot > .innerPageHeroImmersive .innerHeroVisual::after {
+    background: none;
+  }
+
+  .domainDetailPage > .domainDetailSection {
+    min-height: 0;
+    padding: 56px 0;
+  }
+
+  .domainSectionIntroSplit {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .domainWhyPrinciple,
+  .domainDetailCardGrid,
+  .domainDetailPage .councilQuestionGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .domainResearchPathway {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 32px;
+  }
+
+  .domainPathwayConnector {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .domainDetailPage .shell.domainSectionInner {
+    width: calc(100% - 32px);
+  }
+
+  .domainDetailPageRoot > .innerPageHero {
+    min-height: 640px;
+  }
+
+  .domainDetailPageRoot > .innerPageHero .innerHeroGrid {
+    min-height: 552px;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .domainDetailPageRoot > .innerPageHero .innerHeroGrid::before {
+    background: linear-gradient(90deg, #000d20 0%, rgb(0 13 32 / 94%) 62%, rgb(0 13 32 / 58%) 86%, transparent 100%);
+  }
+
+  .domainDetailPageRoot > .innerPageHero .innerHeroCopy {
+    display: flex;
+    min-height: 552px;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .domainDetailPageRoot > .innerPageHero .innerHeroCopy .eyebrow {
+    font-size: 13px;
+  }
+
+  .domainDetailPageRoot > .innerPageHero .innerHeroTitle {
+    max-width: 88%;
+    font-size: 14px;
+  }
+
+  .domainDetailPageRoot > .innerPageHero .innerHeroCopy h1 {
+    max-width: 92%;
+    font-size: 36px;
+  }
+
+  .domainDetailPageRoot > .innerPageHero .innerHeroCopy > p:last-of-type {
+    max-width: 92%;
+    font-size: 15px;
+  }
+
+  .domainDetailPageRoot > .innerPageHero .innerHeroActions {
+    width: min(100%, 300px);
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .domainDetailPageRoot > .innerPageHeroImmersive .innerHeroVisual {
+    right: -16px !important;
+    width: 100vw !important;
+    height: 552px !important;
+    opacity: 0.52;
+  }
+
+  .domainDetailPageRoot > .innerPageHeroImmersive .innerHeroVisual::after {
+    background: none;
+  }
+
+  .domainDetailPage > .domainDetailSection {
+    padding: 48px 0;
+  }
+
+  .domainDetailPage .eyebrow {
+    font-size: 13px;
+  }
+
+  .domainDetailPage h2 {
+    font-size: 32px;
+  }
+
+  .domainDetailPage p {
+    font-size: 15px;
+  }
+
+  .domainSectionIntro {
+    margin-bottom: 24px;
+  }
+
+  .domainWhyPrinciple,
+  .domainDetailCardGrid,
+  .domainDetailPage .councilQuestionGrid,
+  .domainResearchPathway {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .domainWhyPrinciple {
+    margin-top: 24px;
+  }
+
+  .domainWhyPrinciple span {
+    min-height: 88px;
+    font-size: 18px;
+  }
+
+  .domainDetailPage .domainQuestionCard {
+    min-height: 112px;
+    padding: 18px;
+  }
+
+  .domainResearchPathway {
+    margin-top: 24px;
+  }
+
+  .domainPathwayStep {
+    min-height: 224px;
+  }
+
+  .domainContributionActions {
+    align-items: stretch;
+    flex-direction: column;
+    margin-top: 24px;
+  }
+}
