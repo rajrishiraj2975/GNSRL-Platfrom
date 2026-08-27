@@ -1,12 +1,12 @@
-# GNSRL Website v3.5.0 Final
+# GNSRL Website v3.5.1 Final
 
 ## Release identity
 
-- Version: `v3.5.0`
-- GitHub package: `GNSRL-Website-V3.5.0-GitHub-Deployable`
+- Version: `v3.5.1`
+- GitHub package: `GNSRL-Website-V3.5.1-Deployable`
 - Architecture: Vinext/React frontend with same-origin TypeScript API
 - Database: one external Turso database
-- Release date: 26 August 2026
+- Release date: 27 August 2026
 - Deployment targets: GitHub source control and Vercel
 
 ## Final production state
@@ -43,7 +43,7 @@ After deployment, the release health endpoint is:
 
 `https://<your-vercel-domain>/api/health`
 
-The expected response identifies version `3.5.0`, includes the public build
+The expected response identifies version `3.5.1`, includes the public build
 record and reports the database as configured, connected, and initialized.
 
 Before export, the release passed lint, strict TypeScript, unit and integration

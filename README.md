@@ -1,4 +1,4 @@
-# GNSRL Website v3.5.0
+# GNSRL Website v3.5.1
 
 The official web platform for GenNeuroSociety Research Lab (GNSRL), a brand
 under the Interdisciplinary Research Foundation (India). This release contains
@@ -58,7 +58,7 @@ and the production build. Run `npm test` while developing a focused change.
 
 ## Documentation
 
-- [Final v3.5.0 release record](FINAL-VERSION.md)
+- [Final v3.5.1 release record](FINAL-VERSION.md)
 - [GitHub and Vercel deployment guide](GITHUB-DEPLOYMENT.md)
 - [Complete application standards](docs/APPLICATION-STANDARDS.md)
 - [Interface standards](docs/UI-STANDARDS.md)

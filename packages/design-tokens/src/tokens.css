@@ -3,6 +3,10 @@
   --gnsrl-font-body: "Inter Variable", Inter, "Segoe UI", sans-serif;
   --gnsrl-font-size-body-desktop: 16px;
   --gnsrl-font-size-body-mobile: 15px;
+  --gnsrl-font-size-content-heading-desktop: 24px;
+  --gnsrl-font-size-content-heading-mobile: 20px;
+  --gnsrl-font-size-content-subheading-desktop: 20px;
+  --gnsrl-font-size-content-subheading-mobile: 18px;
   --gnsrl-font-size-hero-desktop: 48px;
   --gnsrl-font-size-hero-mobile: 36px;
   --gnsrl-font-size-section-desktop: 36px;

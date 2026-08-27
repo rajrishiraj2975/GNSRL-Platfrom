@@ -128,14 +128,14 @@
 .insightInterviewHeroCopy .eyebrow,
 .insightInterviewProfile .eyebrow,
 .insightInterviewArticle .eyebrow {
-  color: #ffb24a;
+  color: var(--gnsrl-eyebrow);
 }
 
 .insightInterviewHeroCopy h1 {
   max-width: 650px;
   margin: 18px 0 0;
   color: #fff;
-  font: 700 48px/1.08 Manrope, sans-serif;
+  font: 700 48px/1.08 var(--gnsrl-display-font);
 }
 
 .insightInterviewStandfirst {
@@ -146,7 +146,7 @@
 .insightInterviewStandfirst p {
   margin: 0;
   color: #c8d7ec;
-  font: 400 16px/1.65 Inter, sans-serif;
+  font: 400 var(--gnsrl-body-size)/1.65 var(--gnsrl-body-font);
 }
 
 .insightInterviewHeroMeta {
@@ -154,12 +154,12 @@
   gap: 4px;
   margin-top: 28px;
   color: #9fb5d3;
-  font: 400 14px/1.5 Inter, sans-serif;
+  font: 400 14px/1.5 var(--gnsrl-body-font);
 }
 
 .insightInterviewHeroMeta strong {
   color: #fff;
-  font: 600 20px/1.3 Manrope, sans-serif;
+  font: 600 20px/1.3 var(--gnsrl-display-font);
 }
 
 .insightInterviewHeroVisual {
@@ -193,7 +193,7 @@
   height: 100%;
   place-items: center;
   color: rgba(255, 178, 74, 0.8);
-  font: 700 36px/1 Manrope, sans-serif;
+  font: 700 36px/1 var(--gnsrl-display-font);
   letter-spacing: 0.18em;
 }
 
@@ -238,13 +238,34 @@
 .insightInterviewProfile h2 {
   margin: 14px 0 0;
   color: #071731;
-  font: 600 28px/1.2 Manrope, sans-serif;
+  font: 600 28px/1.2 var(--gnsrl-display-font);
 }
 
 .insightInterviewRole {
   margin: 10px 0 0;
   color: #536079;
-  font: 400 15px/1.6 Inter, sans-serif;
+  font: 400 15px/1.6 var(--gnsrl-body-font);
+}
+
+.insightInterviewBiography {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid #d8e4f4;
+}
+
+.insightInterviewBiography p {
+  margin: 0;
+  color: #536079;
+  font: 400 14px/1.65 var(--gnsrl-body-font);
+}
+
+.insightInterviewBiography strong:first-child {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--gnsrl-ink);
+  font: 700 11px/1.3 var(--gnsrl-body-font);
+  letter-spacing: .08em;
+  text-transform: uppercase;
 }
 
 .insightInterviewFacts {
@@ -262,7 +283,7 @@
 
 .insightInterviewFacts dt {
   color: #6d7e97;
-  font: 700 12px/1.2 Inter, sans-serif;
+  font: 700 12px/1.2 var(--gnsrl-body-font);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -270,7 +291,7 @@
 .insightInterviewFacts dd {
   margin: 0;
   color: #132846;
-  font: 500 15px/1.5 Inter, sans-serif;
+  font: 500 15px/1.5 var(--gnsrl-body-font);
 }
 
 .insightInterviewSource {
@@ -281,8 +302,8 @@
 .insightInterviewArticle > h2 {
   max-width: 720px;
   margin: 14px 0 0;
-  color: #071731;
-  font: 600 36px/1.15 Manrope, sans-serif;
+  color: var(--gnsrl-ink);
+  font: 600 36px/1.15 var(--gnsrl-display-font);
 }
 
 .insightInterviewContent {
@@ -292,8 +313,8 @@
 
 .insightInterviewContent :is(h2, h3) {
   margin: 48px 0 14px;
-  color: #071731;
-  font: 600 24px/1.3 Manrope, sans-serif;
+  color: var(--gnsrl-ink);
+  font: 600 var(--gnsrl-content-heading-size)/1.3 var(--gnsrl-display-font);
 }
 
 .insightInterviewContent :is(h2, h3):first-child {
@@ -306,14 +327,44 @@
   height: 3px;
   margin-bottom: 16px;
   border-radius: 999px;
-  background: #ff9300;
+  background: var(--gnsrl-eyebrow);
   content: "";
+}
+
+.insightWrittenQa h2 {
+  margin-top: 56px;
+  padding-left: 22px;
+  border-left: 4px solid var(--gnsrl-eyebrow);
+  color: var(--gnsrl-ink);
+  font: 600 var(--gnsrl-content-heading-size)/1.3 var(--gnsrl-display-font);
+}
+
+.insightWrittenQa h2::before { display: none; }
+.insightWrittenQa h2:first-child { margin-top: 0; }
+.insightWrittenQa h2 + p { margin-top: 22px; }
+.insightWrittenQa p { max-width: 72ch; }
+
+.insightWrittenQa h3 {
+  margin: 32px 0 12px;
+  color: var(--gnsrl-ink);
+  font: 600 var(--gnsrl-content-subheading-size)/1.35 var(--gnsrl-display-font);
+}
+
+.insightWrittenQa h3::before { display: none; }
+
+.insightWrittenQa blockquote {
+  margin: 32px 0;
+  padding: 20px 24px;
+  border-left: 4px solid #1268f3;
+  background: #f3f7fd;
+  color: #455a79;
+  font: 500 17px/1.65 var(--gnsrl-body-font);
 }
 
 .insightInterviewContent p,
 .insightInterviewContent li {
-  color: #536079;
-  font: 400 16px/1.65 Inter, sans-serif;
+  color: var(--gnsrl-muted);
+  font: 400 var(--gnsrl-body-size)/1.65 var(--gnsrl-body-font);
 }
 
 .insightInterviewContent p {
@@ -327,8 +378,8 @@
 
 .insightInterviewEmpty {
   margin-top: 32px;
-  color: #536079;
-  font: 400 16px/1.65 Inter, sans-serif;
+  color: var(--gnsrl-muted);
+  font: 400 var(--gnsrl-body-size)/1.65 var(--gnsrl-body-font);
 }
 
 @media (max-width: 1023px) {

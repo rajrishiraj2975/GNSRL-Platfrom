@@ -4,6 +4,7 @@ import { FileText, UploadCloud } from "lucide-react";
 import type { ContentDraft } from "../types";
 import { AdminRichTextEditor } from "./AdminRichTextEditor";
 import { AdminRequiredLabel } from "./AdminRequiredMark";
+import { ManagedContentImportPanel } from "./ManagedContentImportPanel";
 
 type Props = {
   draft: ContentDraft;
@@ -21,7 +22,7 @@ export const ScholarlyPublicationFields = ({ draft, documentName, uploading, upl
       <button className={(draft.publication_mode || "hosted") === "hosted" ? "active" : ""} onClick={() => set("publication_mode", "hosted")} type="button"><UploadCloud />GNSRL Hosted Record<small>Retain a Word manuscript and publish the full scholarly record.</small></button>
       <button className={draft.publication_mode === "external" ? "active" : ""} onClick={() => set("publication_mode", "external")} type="button"><FileText />External Scholarly Record<small>Publish metadata and direct readers to the trusted source.</small></button>
     </div>
-    {(draft.publication_mode || "hosted") === "hosted" ? <label className="scholarlyDocumentUpload"><AdminRequiredLabel>Original Word manuscript</AdminRequiredLabel><input accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={(event) => onDocument(event.target.files?.[0])} type="file" /><small>DOCX only, maximum 20 MB. The original file is retained with the permanent record.</small>{uploading ? <strong>Uploading and importing manuscript…</strong> : draft.document_url ? <a href={draft.document_url} rel="noreferrer" target="_blank">{documentName || "Open retained manuscript"}</a> : null}{uploadStatus ? <span className="scholarlyUploadStatus" role="status">{uploadStatus}</span> : null}</label> : null}
+    {(draft.publication_mode || "hosted") === "hosted" ? <ManagedContentImportPanel documentName={documentName} documentUrl={draft.document_url} label="Original Word manuscript" onDocument={onDocument} required uploading={uploading} uploadStatus={uploadStatus} /> : null}
     <div className="contentEditorColumns scholarlyMetadataGrid">
       <label><AdminRequiredLabel>Authors</AdminRequiredLabel><input required value={draft.author_name || ""} onChange={(event) => set("author_name", event.target.value)} placeholder="Full author list in publication order" /></label>
       <label>Published date<input type="date" value={draft.published_at || ""} onChange={(event) => set("published_at", event.target.value)} /></label>

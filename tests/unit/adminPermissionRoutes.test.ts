@@ -125,6 +125,20 @@ describe("legacy Admin API stable permission contracts", () => {
       method: "POST", body: form,
     }), "admin/document-uploads")).rejects.toMatchObject({ status: 422 });
     expect(mocks.authorizePermission).toHaveBeenLastCalledWith(expect.any(Request), "content.library.create_edit");
+
+    const programForm = new FormData();
+    programForm.append("kind", "program");
+    await expect(handleAdminContentUploadRoutes(new Request("http://localhost/api/admin/document-uploads", {
+      method: "POST", body: programForm,
+    }), "admin/document-uploads")).rejects.toMatchObject({ status: 422 });
+    expect(mocks.authorizePermission).toHaveBeenLastCalledWith(expect.any(Request), "content.program.create_edit");
+
+    const insightForm = new FormData();
+    insightForm.append("kind", "insight");
+    await expect(handleAdminContentUploadRoutes(new Request("http://localhost/api/admin/document-uploads", {
+      method: "POST", body: insightForm,
+    }), "admin/document-uploads")).rejects.toMatchObject({ status: 422 });
+    expect(mocks.authorizePermission).toHaveBeenLastCalledWith(expect.any(Request), "content.insight.create_edit");
   });
 
   test("Library category and all-content reads cannot bypass view permissions", async () => {

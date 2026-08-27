@@ -15,6 +15,7 @@ export const fontSize = {
   16: "16px",
   18: "18px",
   20: "20px",
+  24: "24px",
   32: "32px",
   36: "36px",
   48: "48px",
@@ -48,6 +49,20 @@ export const typography = {
     mobileSize: fontSize[15],
     fontWeight: 400,
     lineHeight: 1.65,
+  },
+  contentHeading: {
+    fontFamily: fontFamily.display,
+    desktopSize: fontSize[24],
+    mobileSize: fontSize[20],
+    fontWeight: 600,
+    lineHeight: 1.3,
+  },
+  contentSubheading: {
+    fontFamily: fontFamily.display,
+    desktopSize: fontSize[20],
+    mobileSize: fontSize[18],
+    fontWeight: 600,
+    lineHeight: 1.35,
   },
   cardTitle: {
     fontFamily: fontFamily.display,

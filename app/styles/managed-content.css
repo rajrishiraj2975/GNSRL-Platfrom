@@ -112,38 +112,40 @@
  */
 .managedRichText {
   color: #455a79;
-  font: 400 16px/1.8 "Inter Variable", Inter, sans-serif;
+  font: 400 var(--gnsrl-body-size)/1.65 "Inter Variable", Inter, sans-serif;
 }
 
 .managedRichText h1 {
-  margin: 50px 0 18px;
-  color: #1c3557;
-  font: 650 36px/1.15 "Manrope Variable", Manrope, sans-serif;
+  margin: 42px 0 16px;
+  color: #071731;
+  font: 600 30px/1.2 "Manrope Variable", Manrope, sans-serif;
 }
 
 .managedRichText h2 {
-  margin: 42px 0 16px;
-  color: #263f61;
-  font: 650 30px/1.18 "Manrope Variable", Manrope, sans-serif;
+  margin: 36px 0 14px;
+  color: #071731;
+  font: 600 var(--gnsrl-content-heading-size)/1.3 "Manrope Variable", Manrope, sans-serif;
 }
 
 .managedRichText h3 {
-  margin: 34px 0 14px;
-  color: #315174;
-  font: 625 24px/1.22 "Manrope Variable", Manrope, sans-serif;
+  margin: 30px 0 12px;
+  color: #071731;
+  font: 600 var(--gnsrl-content-subheading-size)/1.35 "Manrope Variable", Manrope, sans-serif;
 }
 
 .managedRichText h4 {
-  margin: 28px 0 12px;
-  color: #385a7f;
-  font: 600 20px/1.28 "Manrope Variable", Manrope, sans-serif;
+  margin: 26px 0 10px;
+  color: #071731;
+  font: 600 18px/1.4 "Manrope Variable", Manrope, sans-serif;
 }
 
 .managedRichText :is(h5, h6) {
   margin: 24px 0 10px;
-  color: #405f80;
-  font: 600 17px/1.35 "Manrope Variable", Manrope, sans-serif;
+  color: #071731;
+  font: 600 16px/1.45 "Manrope Variable", Manrope, sans-serif;
 }
+
+.managedRichText p { margin: 0 0 18px; }
 
 .managedRichText :is(ul, ol) {
   margin: 12px 0 24px;
@@ -163,12 +165,20 @@
   margin: 0 0 9px;
   padding-left: 5px;
   color: #455a79;
-  font: 400 16px/1.8 "Inter Variable", Inter, sans-serif;
+  font: 400 var(--gnsrl-body-size)/1.65 "Inter Variable", Inter, sans-serif;
 }
 
 .managedRichText li::marker { color: #315b91; font-weight: 600; }
 .managedRichText li > p { display: inline; margin: 0; }
 .managedRichText .managedListParagraph { margin: 0 0 9px; padding-left: 30px; text-indent: -20px; }
+.managedRichText a { color: #1268f3; font-weight: 600; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px; }
+.managedRichText blockquote { margin: 28px 0; padding: 4px 0 4px 22px; border-left: 4px solid #ffb24a; color: #263f61; }
+.managedRichText figure { max-width: 100%; margin: 30px 0; }
+.managedRichText img { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; object-fit: contain; }
+.managedRichText figcaption { margin-top: 9px; color: #687b95; font-size: 13px; line-height: 1.55; text-align: center; }
+.managedRichText table { display: block; width: 100%; max-width: 100%; margin: 28px 0; overflow-x: auto; border-collapse: collapse; background: #fff; }
+.managedRichText :is(th, td) { min-width: 120px; padding: 11px 13px; border: 1px solid #d7e2f1; color: #455a79; font: 400 14px/1.5 "Inter Variable", Inter, sans-serif; text-align: left; vertical-align: top; }
+.managedRichText th { background: #edf4fc; color: #071731; font-weight: 600; }
 
 .contactCard {
   max-width: 680px;
@@ -193,8 +203,10 @@
     grid-template-columns: 1fr;
   }
 
-  .managedRichText h1 { font-size: 32px; }
-  .managedRichText h2 { font-size: 26px; }
-  .managedRichText h3 { font-size: 22px; }
-  .managedRichText h4 { font-size: 19px; }
+  .managedRichText { font-size: var(--gnsrl-body-size-mobile); }
+  .managedRichText h1 { font-size: 26px; }
+  .managedRichText h2 { font-size: var(--gnsrl-content-heading-size-mobile); }
+  .managedRichText h3 { font-size: var(--gnsrl-content-subheading-size-mobile); }
+  .managedRichText h4 { font-size: 16px; }
+  .managedRichText li { font-size: var(--gnsrl-body-size-mobile); }
 }

@@ -103,7 +103,7 @@ export const PublicationDetailPage = ({ slug }: { slug: string }) => {
 
           <section className="scholarlyRecordPanel" id="record">
             <div><div className="eyebrow">PUBLICATION RECORD</div><h2>Read, cite or download this publication.</h2><p>{record?.citation_text || `${authors}. ${entry?.header || "GNSRL scholarly record"}. ${record?.journal_title || "GenNeuroSociety Research Lab"}.`}</p></div>
-            <div className="scholarlyActions"><Link className="button secondaryButton" href="/publications">Back to Library</Link>{record?.document_url ? <a className="button secondaryButton" href={record.document_url}>Download DOCX</a> : null}{entry?.external_url ? <a className="button primaryButton" href={entry.external_url} target="_blank" rel="noreferrer">Open trusted source</a> : null}</div>
+            <div className="scholarlyActions"><Link className="button secondaryButton" href="/publications">Back to Library</Link>{record?.document_url ? <a className="button secondaryButton" href={record.document_url} rel="noreferrer" target="_blank">Download DOCX</a> : null}{entry?.external_url ? <a className="button primaryButton" href={entry.external_url} target="_blank" rel="noreferrer">Open trusted source</a> : null}</div>
           </section>
         </article>
       </main>

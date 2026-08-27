@@ -15,6 +15,7 @@ import { ScholarlyPublicationFields } from "./ScholarlyPublicationFields";
 import { AdminRequiredLabel } from "./AdminRequiredMark";
 import { ContentApprovalActions } from "./ContentApprovalActions";
 import { ContentPlacementActions } from "./ContentPlacementActions";
+import { ManagedContentImportPanel } from "./ManagedContentImportPanel";
 import { ShowcasePlacementActions } from "./ShowcasePlacementActions";
 import { entriesInShowcaseSection, isShowcasePlaced, showcaseSections } from "../contentShowcaseSections";
 
@@ -111,7 +112,7 @@ export const ContentManagerPanel = ({ kind, token, canApprove, canManagePlacemen
     const status = entryStatus(entry);
     setDraft({ ...entry, workflow_status: status, is_searchable: status === "live" || status === "record", scheduled_at: entry.scheduled_at || "" });
     setDocumentName(entry.document_url?.split("/").pop() || "");
-    setDocumentStatus(entry.document_url ? "Manuscript retained with this Library record." : "");
+    setDocumentStatus(entry.document_url ? `Original Word document retained with this ${kind === "program" ? "program" : "Library record"}.` : "");
     setEditingId(entry.id);
     setActiveTab("add");
     setMessage("");
@@ -161,23 +162,31 @@ export const ContentManagerPanel = ({ kind, token, canApprove, canManagePlacemen
     if (!document.name.toLowerCase().endsWith(".docx")) { setDocumentStatus("Upload a DOCX Word document."); setMessage("Upload a DOCX Word document."); return; }
     if (document.size > 20 * 1024 * 1024) { setDocumentStatus("Document exceeds the 20 MB upload limit."); setMessage("Document exceeds the 20 MB upload limit."); return; }
     try {
-      setUploadingDocument(true); setDocumentStatus("Uploading and importing the manuscript…"); setMessage("");
-      const uploaded = await uploadAdminDocument(document, token);
+      setUploadingDocument(true); setDocumentStatus("Uploading and standardising the document…"); setMessage("");
+      const uploaded = await uploadAdminDocument(document, kind, token);
       setDocumentName(uploaded.file_name);
-      setDraft((current) => ({
+      setDraft((current) => kind === "publication" ? ({
         ...current,
         document_url: uploaded.url,
         header: uploaded.title || current.header,
         author_name: uploaded.authors || current.author_name,
         description: uploaded.abstract_html || current.description,
-        keywords: uploaded.keywords.length ? uploaded.keywords : current.keywords,
+        keywords: uploaded.keywords?.length ? uploaded.keywords : current.keywords,
         content: uploaded.content_html || current.content,
         references_html: uploaded.references_html || current.references_html,
         preparation_status: "published",
         peer_review_status: "Approved",
+      }) : ({
+        ...current,
+        document_url: uploaded.url,
+        header: uploaded.title || current.header,
+        description: uploaded.summary_html || current.description,
+        content: uploaded.content_html || current.content,
       }));
-      const extracted = [uploaded.abstract_html ? "Abstract" : "", uploaded.keywords.length ? "Keywords" : "", uploaded.references_html ? "References" : ""].filter(Boolean).join(", ");
-      const status = `Imported ${uploaded.image_count} figure${uploaded.image_count === 1 ? "" : "s"} and ${uploaded.table_count} table${uploaded.table_count === 1 ? "" : "s"}${extracted ? `; extracted ${extracted}` : ""}. Review the preview and classification, then select Add Library Record.`;
+      const extracted = kind === "publication"
+        ? [uploaded.abstract_html ? "Abstract" : "", uploaded.keywords?.length ? "Keywords" : "", uploaded.references_html ? "References" : ""].filter(Boolean).join(", ")
+        : [uploaded.link_count ? `${uploaded.link_count} link${uploaded.link_count === 1 ? "" : "s"}` : "", uploaded.title ? "title" : ""].filter(Boolean).join(", ");
+      const status = `Imported ${uploaded.image_count} figure${uploaded.image_count === 1 ? "" : "s"} and ${uploaded.table_count} table${uploaded.table_count === 1 ? "" : "s"}${extracted ? `; retained ${extracted}` : ""}. Review the standardised content before submission.`;
       setDocumentStatus(status); setMessage(status);
     } catch (error) { const status = error instanceof Error ? error.message : "Document upload failed"; setDocumentStatus(status); setMessage(status); }
     finally { setUploadingDocument(false); }
@@ -279,10 +288,16 @@ export const ContentManagerPanel = ({ kind, token, canApprove, canManagePlacemen
             </label>
           )}
           {draft.workflow_status === "upcoming" ? <label>Scheduled date and time<input type="datetime-local" value={draft.scheduled_at || ""} onChange={(event) => setDraft({ ...draft, scheduled_at: event.target.value })} /></label> : null}
-          {kind === "publication" ? <ScholarlyPublicationFields draft={draft} documentName={documentName} uploadStatus={documentStatus} onChange={setDraft} onDocument={(file) => void handleDocument(file)} uploading={uploadingDocument} /> : <><label>Card image<input accept={adminImageAccept} type="file" onChange={(event) => void handleImage(event.target.files?.[0])} /><AdminMediaGuidance /></label>{draft.image_url ? <LoadingImage src={draft.image_url} alt="Upload preview" /> : null}<AdminRichTextEditor label="Card summary" minHeight={90} value={draft.description} onChange={(description) => setDraft({ ...draft, description })} /><AdminRichTextEditor label="Full page content" value={draft.content} onChange={(content) => setDraft({ ...draft, content })} /></>}
+          {kind === "publication" ? <ScholarlyPublicationFields draft={draft} documentName={documentName} uploadStatus={documentStatus} onChange={setDraft} onDocument={(file) => void handleDocument(file)} uploading={uploadingDocument} /> : <>
+            <label>Card image<input accept={adminImageAccept} type="file" onChange={(event) => void handleImage(event.target.files?.[0])} /><AdminMediaGuidance /></label>
+            {draft.image_url ? <LoadingImage src={draft.image_url} alt="Upload preview" /> : null}
+            <ManagedContentImportPanel documentName={documentName} documentUrl={draft.document_url} onDocument={(file) => void handleDocument(file)} uploading={uploadingDocument} uploadStatus={documentStatus} />
+            <AdminRichTextEditor label="Card summary" minHeight={90} value={draft.description} onChange={(description) => setDraft({ ...draft, description })} />
+            <AdminRichTextEditor label="Full page content" value={draft.content} onChange={(content) => setDraft({ ...draft, content })} />
+          </>}
           <label>{kind === "publication" && draft.publication_mode === "external" ? <AdminRequiredLabel>External DOI or source link</AdminRequiredLabel> : kind === "publication" ? "External source link (optional)" : "External program link (optional)"}<input placeholder="https://" required={kind === "publication" && draft.publication_mode === "external"} type="url" value={draft.external_url} onChange={(event) => setDraft({ ...draft, external_url: event.target.value })} /></label>
           <label className="adminToggle"><input checked={draft.workflow_status === "live" || draft.workflow_status === "record"} disabled type="checkbox" />{draft.workflow_status === "non_searchable" ? "Admin only and excluded from website search" : draft.workflow_status === "record" ? "Available in website search only" : draft.workflow_status === "live" ? "Displayed OnScreen and available in website search" : "Public visibility begins after workflow placement"}</label>
-          <button disabled={uploading || uploadingDocument} type="submit">{uploadingDocument ? "Uploading manuscript…" : uploading ? "Uploading image…" : editingId ? `Resubmit ${label} for Approval` : `Submit ${label} for Approval`}</button>
+          <button disabled={uploading || uploadingDocument} type="submit">{uploadingDocument ? "Importing document…" : uploading ? "Uploading image…" : editingId ? `Resubmit ${label} for Approval` : `Submit ${label} for Approval`}</button>
           {message ? <small className="adminNotice">{message}</small> : null}
         </form>
       ) : activeTab === "categories" && kind === "publication" ? (

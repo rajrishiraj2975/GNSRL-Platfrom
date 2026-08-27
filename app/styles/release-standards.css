@@ -7,6 +7,12 @@
   --gnsrl-dark: #00152d;
   --gnsrl-dark-text: #ffffff;
   --gnsrl-dark-muted: #d9e5f4;
+  --gnsrl-content-heading-size: 24px;
+  --gnsrl-content-heading-size-mobile: 20px;
+  --gnsrl-content-subheading-size: 20px;
+  --gnsrl-content-subheading-size-mobile: 18px;
+  --gnsrl-body-size: 16px;
+  --gnsrl-body-size-mobile: 15px;
   --gnsrl-inner-hero-art-start: 44%;
 }
 

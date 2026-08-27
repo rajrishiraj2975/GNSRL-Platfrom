@@ -51,6 +51,24 @@ describe("public showcase layout contracts", () => {
     expect(heroRules).toContain("background: linear-gradient(90deg, #001226 0%");
   });
 
+  test("written Q&A pages use the standard light-theme reading hierarchy", () => {
+    const styles = source("../../app/styles/insights-responsive.part-2.css");
+    const mobileStyles = source("../../app/styles/insights-responsive.part-3.css");
+    const standards = source("../../app/styles/release-standards.css");
+
+    expect(standards).toContain("--gnsrl-content-heading-size: 24px");
+    expect(standards).toContain("--gnsrl-content-subheading-size: 20px");
+    expect(standards).toContain("--gnsrl-body-size: 16px");
+    expect(styles).toMatch(/\.insightWrittenQa h2\s*\{[^}]*border-left: 4px solid var\(--gnsrl-eyebrow\)/);
+    expect(styles).toMatch(/\.insightWrittenQa h2\s*\{[^}]*font: 600 var\(--gnsrl-content-heading-size\)\/1\.3 var\(--gnsrl-display-font\)/);
+    expect(styles).toMatch(/\.insightWrittenQa h3\s*\{[^}]*font: 600 var\(--gnsrl-content-subheading-size\)\/1\.35 var\(--gnsrl-display-font\)/);
+    expect(styles).toMatch(/\.insightInterviewContent p,[\s\S]*font: 400 var\(--gnsrl-body-size\)\/1\.65 var\(--gnsrl-body-font\)/);
+    expect(mobileStyles).toContain("font-size: var(--gnsrl-content-heading-size-mobile)");
+    expect(styles).not.toContain("#c76800");
+    expect(styles).not.toContain("#ff9300");
+    expect(styles).not.toContain("#b75e00");
+  });
+
   test("Library cards keep standard foreground colours on alternating sections", () => {
     const globalStyles = source("../../app/globals.css");
     const styles = source("../../app/styles/publications-standard.css");
@@ -64,6 +82,10 @@ describe("public showcase layout contracts", () => {
     expect(styles).toContain("color: var(--ink)");
     expect(styles).toContain("color: var(--muted)");
     expect(styles).toContain("color: var(--blue)");
-    expect(styles).not.toMatch(/\bfont(?:-family|-size|-weight)?\s*:/);
+    expect(styles).toContain("var(--gnsrl-content-heading-size)");
+    expect(styles).toContain("var(--gnsrl-content-subheading-size)");
+    expect(styles).toContain("var(--gnsrl-body-size)");
+    expect(styles).toContain(".scholarlyManagedContent p");
+    expect(styles).toContain("font: 400 var(--gnsrl-body-size)/1.65 var(--gnsrl-body-font)");
   });
 });

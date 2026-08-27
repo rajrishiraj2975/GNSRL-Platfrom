@@ -14,7 +14,6 @@ changing V3.4.0.
 | Dark section band | `#001b39` |
 | Primary electric blue | `#1268f3` |
 | Golden-orange eyebrow and highlight | `#ffb24a` |
-| Accessible orange text on light surfaces | `#b75e00` |
 | Primary ink | `#071731` |
 | White surface | `#ffffff` |
 | Soft light surface | `#f3f7fd` |
@@ -26,8 +25,9 @@ changing V3.4.0.
 - Every eyebrow uses `#ffb24a`. Do not introduce another gold or brown.
 - Dark sections use the shared navy system. Light sections use white or the
   shared soft surface; do not bake section backgrounds into artwork.
-- Blue is used for primary links, buttons and structural accents. Orange is
-  the active, hover, progress and editorial highlight.
+- Blue is used for primary links, buttons and structural accents. Golden
+  orange is an eyebrow, progress and editorial accent, not reading text on
+  light surfaces. Light-theme headings and body copy remain ink or muted grey.
 - Text and controls must retain WCAG-readable contrast on their surface.
 
 ## 2. Typography
@@ -39,6 +39,8 @@ changing V3.4.0.
 | Navigation | Manrope 600 | 16px | 15px | 1.2 |
 | Buttons | Manrope 600 | 16px | 15px | 1.2 |
 | Body content | Inter 400 | 16px | 15px | 1.65 |
+| Managed-content heading / Q&A question | Manrope 600 | 24px | 20px | 1.3 |
+| Managed-content subheading | Manrope 600 | 20px | 18px | 1.35 |
 | Card title | Manrope 600 | 20px | 18px | 1.3 |
 | Card description | Inter 400–500 | 15px | 15px | 1.6 |
 | Eyebrow | Inter 700 | 14px | 13px | 1.2 |
@@ -53,6 +55,12 @@ changing V3.4.0.
   `3` is visibly larger than `3.1`, `3.2` or `3.3`.
 - Imported DOCX nested bullets, numbered lists, tables, figures, captions and
   references retain their hierarchy and position.
+- Written Q&A content accepts paragraph body copy, `h2` questions and `h3`
+  subheadings. Imported font family, size and colour styling is removed so the
+  public renderer always applies the standard hierarchy above.
+- All managed Program, Library and Insight content follows the same rule.
+  Semantic structure is retained, but imported font, size, text colour and
+  highlight instructions never enter the stored public presentation.
 
 ## 3. Page frame and responsive layout
 
@@ -122,6 +130,13 @@ changing V3.4.0.
 - Library DOCX upload is the authoritative scholarly import path. It extracts
   title, authors, abstract, keywords, manuscript sections and references while
   preserving embedded figures, captions, tables and nested lists.
+- Programs, Library and Insights use two content-intake routes: paste text-only
+  material into the managed editor; upload DOCX whenever figures or tables must
+  be retained. Both routes apply the same locked public typography.
+- Safe imported links retain their original destination and always receive
+  new-tab isolation (`target="_blank"` with `noopener noreferrer`). Unsafe
+  protocols, scripts, event handlers and source-document presentation styles
+  are discarded.
 - Insights support text Q&A and video interviews. Video records have an
   external viewing URL. Every interview includes guest details, guest image,
   interviewer name and the GNSRL-styled detail page.
@@ -145,6 +160,9 @@ changing V3.4.0.
   remain functional without visible sidebar scrollbars.
 - Role and permission visibility is permission-bound. Super Admin-only areas
   must not be rendered for other roles.
+- The shared intake panel must be used by Program, Library and Insight editors.
+  Each DOCX upload is authorised against its own module permission, retained
+  with the record and previewed or presented in the editor before submission.
 
 ## 8. Content workflow and permissions
 

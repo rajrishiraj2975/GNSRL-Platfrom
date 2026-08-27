@@ -55,10 +55,10 @@ const dispatch = async (request: Request, context: RouteContext) => {
       }
       return json({
         status: connected && initialized ? "ok" : "degraded",
-        version: "3.5.0",
+        version: "3.5.1",
         build: {
           name: "GNSRL Website",
-          release: "v3.5.0",
+          release: "v3.5.1",
           date: "2026-08-26",
           target: "Vercel",
         },

@@ -189,10 +189,35 @@ export const uploadAdminImage = async (image: File, token: string) => {
   });
 };
 
-export const uploadAdminDocument = async (document: File, token: string) => {
+export type ManagedDocumentUpload = {
+  kind: "program" | "publication" | "insight";
+  url: string;
+  file_name: string;
+  size: number;
+  title: string;
+  summary_html?: string;
+  authors?: string;
+  abstract_html?: string;
+  keywords?: string[];
+  content_html: string;
+  references_html?: string;
+  image_count: number;
+  table_count: number;
+  link_count?: number;
+  conversion_messages: string[];
+};
+
+export const uploadAdminDocument = async (
+  document: File,
+  kind: ManagedDocumentUpload["kind"],
+  token: string,
+  mode: "standard" | "qa" = "standard",
+) => {
   const formData = new FormData();
   formData.append("document", document);
-  return request<{ url: string; file_name: string; size: number; title: string; authors: string; abstract_html: string; keywords: string[]; content_html: string; references_html: string; image_count: number; table_count: number; conversion_messages: string[] }>("/admin/document-uploads", {
+  formData.append("kind", kind);
+  formData.append("mode", mode);
+  return request<ManagedDocumentUpload>("/admin/document-uploads", {
     method: "POST",
     headers: { Authorization: `Bearer ${token}` },
     body: formData,

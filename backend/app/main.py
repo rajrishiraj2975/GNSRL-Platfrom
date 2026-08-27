@@ -69,7 +69,7 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(
     title=settings.app_name,
-    version="3.5.0",
+    version="3.5.1",
     docs_url="/api/docs",
     openapi_url="/api/openapi.json",
     lifespan=lifespan,
@@ -97,4 +97,4 @@ if not settings.blob_read_write_token:
 
 @app.get("/api/health", tags=["health"])
 def health() -> dict[str, str]:
-    return {"status": "ok", "version": "3.5.0", "release": "GNSRL Website v3.5.0"}
+    return {"status": "ok", "version": "3.5.1", "release": "GNSRL Website v3.5.1"}

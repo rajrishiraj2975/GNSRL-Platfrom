@@ -44,3 +44,5 @@ export function isApiSuccess<T>(result: ApiResult<T>): result is ApiSuccess<T> {
 export function isApiFailure<T>(result: ApiResult<T>): result is ApiFailure {
   return !result.ok;
 }
+
+export * from "./rich-text.ts";

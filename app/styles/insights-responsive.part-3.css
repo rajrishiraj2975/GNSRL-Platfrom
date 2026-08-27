@@ -38,11 +38,16 @@
 
   .insightInterviewContent :is(h2, h3) {
     margin-top: 38px;
-    font-size: 20px;
+    font-size: var(--gnsrl-content-heading-size-mobile);
+  }
+
+  .insightWrittenQa h3 {
+    margin-top: 28px;
+    font-size: var(--gnsrl-content-subheading-size-mobile);
   }
 
   .insightInterviewContent p,
   .insightInterviewContent li {
-    font-size: 15px;
+    font-size: var(--gnsrl-body-size-mobile);
   }
 }

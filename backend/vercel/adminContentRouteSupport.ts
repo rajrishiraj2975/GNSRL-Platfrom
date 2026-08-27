@@ -9,6 +9,7 @@ import {
 import { requirePermission, type AuthorizedUser } from "./security";
 import { programDomainOptions } from "../../app/data/contentTaxonomy";
 import { isPermissionCode } from "@gnsrl/access-control";
+import { managedQaHtml, managedRichHtml } from "@gnsrl/contracts";
 
 const makeSlug = (header: string) => header.toLowerCase()
   .replace(/[^a-z0-9]+/g, "-")
@@ -125,10 +126,13 @@ export const contentValues = (body: Record<string, unknown>) => {
   const kind = optionalString(body.kind, 24);
   if (!validKinds.has(kind)) throw new ApiError(422, "Content kind is invalid");
   const header = requiredString(body.header, "Header", 2, 240);
-  const content = optionalString(body.content, 1_000_000);
+  const rawContent = optionalString(body.content, 1_000_000);
+  const content = kind === "insight" && body.content_type === "interview" && body.interview_format === "q-and-a"
+    ? managedQaHtml(rawContent)
+    : managedRichHtml(rawContent);
   const externalUrl = optionalString(body.external_url, 500);
   const publicationMode = kind === "publication" && body.publication_mode === "external" ? "external" : "hosted";
-  const documentUrl = kind === "publication" ? optionalString(body.document_url, 1000) : "";
+  const documentUrl = optionalString(body.document_url, 1000);
   if (kind === "publication" && publicationMode === "hosted" && !content && !documentUrl) {
     throw new ApiError(422, "Upload the approved DOCX manuscript or add the full scholarly content");
   }
@@ -183,7 +187,7 @@ export const contentValues = (body: Record<string, unknown>) => {
     kind, header, content, externalUrl, publicationMode, documentUrl, contentType, interviewFormat,
     publishedAt, workflowStatus, domains, categoryId, keywords, preparationStatus, newsOrigin, sourceName, newsSourceId,
     imageUrl: optionalString(body.image_url, 500),
-    description: optionalString(body.description, 20_000),
+    description: managedRichHtml(optionalString(body.description, 20_000)),
     isPublished: workflowStatus === "live" || workflowStatus === "record" ? true : workflowStatus === "non_searchable" ? false : booleanValue(body.is_published, false),
     authorName: kind === "insight" || kind === "publication" ? optionalString(body.author_name, 180) : "",
     authorRole: kind === "insight" ? optionalString(body.author_role, 180) : "",
@@ -209,7 +213,7 @@ export const contentValues = (body: Record<string, unknown>) => {
     fundingStatement: kind === "publication" ? optionalString(body.funding_statement, 10000) : "",
     conflictStatement: kind === "publication" ? optionalString(body.conflict_statement, 10000) : "",
     acknowledgements: kind === "publication" ? optionalString(body.acknowledgements, 10000) : "",
-    referencesHtml: kind === "publication" ? optionalString(body.references_html, 100000) : "",
+    referencesHtml: kind === "publication" ? managedRichHtml(optionalString(body.references_html, 100000)) : "",
   };
 };
 

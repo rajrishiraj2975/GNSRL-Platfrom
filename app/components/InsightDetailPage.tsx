@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { apiRoot } from "../config/api";
 import { defaultInsights, insightTypeLabel, interviewFormatLabel, type InsightEntry } from "../data/insightContent";
-import { managedRichHtml } from "../data/richText";
+import { managedPlainText, managedQaHtml, managedRichHtml } from "../data/richText";
 import { CallToActionSection } from "./CallToActionSection";
 import { LoadingImage } from "./LoadingImage";
 import { SiteFooter } from "./SiteFooter";
@@ -16,9 +16,9 @@ const dateLabel = (value: string) => {
   return new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "long", year: "numeric" }).format(date);
 };
 
-const interviewContentHtml = (value: string) => {
+const interviewContentHtml = (value: string, isWrittenQa: boolean) => {
   if (!value) return "";
-  if (/<[a-z][\s\S]*>/i.test(value)) return managedRichHtml(value);
+  if (/<[a-z][\s\S]*>/i.test(value)) return isWrittenQa ? managedQaHtml(value) : managedRichHtml(value);
 
   const structured = value
     .split(/\n\s*\n/)
@@ -33,7 +33,7 @@ const interviewContentHtml = (value: string) => {
     })
     .join("");
 
-  return managedRichHtml(structured);
+  return isWrittenQa ? managedQaHtml(structured) : managedRichHtml(structured);
 };
 
 export const InsightDetailPage = ({ slug }: { slug: string }) => {
@@ -59,6 +59,7 @@ export const InsightDetailPage = ({ slug }: { slug: string }) => {
 
   if (isInterview && entry) {
     const formatLabel = entry.interview_format === "video" ? "VIDEO INTERVIEW" : "WRITTEN Q&A";
+    const descriptionIsBiography = /^about\s+(?:the\s+)?(?:author|guest)\b/i.test(managedPlainText(entry.description || ""));
     return (
       <div className="insightDetailPage insightInterviewPage">
         <section className="insightDetailHero insightInterviewHero">
@@ -67,7 +68,7 @@ export const InsightDetailPage = ({ slug }: { slug: string }) => {
             <div className="insightInterviewHeroCopy">
               <div className="eyebrow">GNSRL INTERVIEW · {formatLabel}</div>
               <h1>{entry.header}</h1>
-              {entry.description ? <div className="insightInterviewStandfirst managedRichText" dangerouslySetInnerHTML={{ __html: managedRichHtml(entry.description) }} /> : null}
+              {entry.description && !descriptionIsBiography ? <div className="insightInterviewStandfirst managedRichText" dangerouslySetInnerHTML={{ __html: managedRichHtml(entry.description) }} /> : null}
               <div className="insightInterviewHeroMeta">
                 <strong>{entry.author_name || "GNSRL guest"}</strong>
                 {entry.author_role ? <span>{entry.author_role}</span> : null}
@@ -87,6 +88,7 @@ export const InsightDetailPage = ({ slug }: { slug: string }) => {
                 </div>
                 <h2>{entry.author_name || "GNSRL guest"}</h2>
                 {entry.author_role ? <p className="insightInterviewRole">{entry.author_role}</p> : null}
+                {descriptionIsBiography ? <div className="insightInterviewBiography managedRichText" dangerouslySetInnerHTML={{ __html: managedRichHtml(entry.description) }} /> : null}
                 <dl className="insightInterviewFacts">
                   <div><dt>Conversation</dt><dd>{interviewFormatLabel(entry.interview_format)}</dd></div>
                   {entry.interviewer_name ? <div><dt>Interviewed by</dt><dd>{entry.interviewer_name}</dd></div> : null}
@@ -100,7 +102,7 @@ export const InsightDetailPage = ({ slug }: { slug: string }) => {
               <article className="insightInterviewArticle">
                 <div className="eyebrow">THE CONVERSATION</div>
                 <h2>{entry.interview_format === "video" ? "Watch and explore the conversation." : "Ideas, experience and questions in conversation."}</h2>
-                {entry.content ? <div className="insightDetailText insightInterviewContent insightWrittenQa managedRichText" dangerouslySetInnerHTML={{ __html: interviewContentHtml(entry.content) }} /> : <p className="insightInterviewEmpty">The interview transcript will appear here when it is published.</p>}
+                {entry.content ? <div className="insightDetailText insightInterviewContent insightWrittenQa managedRichText" dangerouslySetInnerHTML={{ __html: interviewContentHtml(entry.content, entry.interview_format === "q-and-a") }} /> : <p className="insightInterviewEmpty">The interview transcript will appear here when it is published.</p>}
               </article>
             </div>
           </section>

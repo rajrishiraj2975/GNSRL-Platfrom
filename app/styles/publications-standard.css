@@ -57,3 +57,63 @@
 .researchLibraryPage .researchLibraryContent .libraryBrowseCard .plaCardAction {
   color: var(--blue);
 }
+
+/* Imported manuscripts use the same locked reading hierarchy as every other
+   managed Program and Insight page. Source-document fonts and colours never
+   become part of the public record. */
+.scholarlyDetailPage .scholarlyArticleBody :is(
+  .scholarlyManagedContent,
+  .scholarlyManagedContent p,
+  .scholarlyAbstractText,
+  .scholarlyAbstractText p
+) {
+  color: var(--gnsrl-muted);
+  font: 400 var(--gnsrl-body-size)/1.65 var(--gnsrl-body-font);
+}
+
+.scholarlyDetailPage .scholarlyArticleBody .scholarlyManagedContent h1 {
+  color: var(--gnsrl-ink);
+  font: 600 30px/1.2 var(--gnsrl-display-font);
+}
+
+.scholarlyDetailPage .scholarlyArticleBody .scholarlyManagedContent h2 {
+  color: var(--gnsrl-ink);
+  font: 600 var(--gnsrl-content-heading-size)/1.3 var(--gnsrl-display-font);
+}
+
+.scholarlyDetailPage .scholarlyArticleBody .scholarlyManagedContent h3 {
+  color: var(--gnsrl-ink);
+  font: 600 var(--gnsrl-content-subheading-size)/1.35 var(--gnsrl-display-font);
+}
+
+.scholarlyDetailPage .scholarlyArticleBody .scholarlyManagedContent h4 {
+  color: var(--gnsrl-ink);
+  font: 600 18px/1.4 var(--gnsrl-display-font);
+}
+
+.scholarlyDetailPage .scholarlyArticleBody .scholarlyManagedContent :is(h5, h6) {
+  color: var(--gnsrl-ink);
+  font: 600 16px/1.45 var(--gnsrl-display-font);
+}
+
+.scholarlyDetailPage .scholarlyAbstract { border-left-color: var(--gnsrl-eyebrow); }
+.scholarlyDetailPage .scholarlyArticleBody .scholarlyManagedContent li {
+  font: 400 var(--gnsrl-body-size)/1.65 var(--gnsrl-body-font);
+}
+
+@media (max-width: 600px) {
+  .scholarlyDetailPage .scholarlyArticleBody :is(
+    .scholarlyManagedContent,
+    .scholarlyManagedContent p,
+    .scholarlyAbstractText,
+    .scholarlyAbstractText p
+  ) {
+    font-size: var(--gnsrl-body-size-mobile);
+  }
+
+  .scholarlyDetailPage .scholarlyArticleBody .scholarlyManagedContent h1 { font-size: 26px; }
+  .scholarlyDetailPage .scholarlyArticleBody .scholarlyManagedContent h2 { font-size: var(--gnsrl-content-heading-size-mobile); }
+  .scholarlyDetailPage .scholarlyArticleBody .scholarlyManagedContent h3 { font-size: var(--gnsrl-content-subheading-size-mobile); }
+  .scholarlyDetailPage .scholarlyArticleBody .scholarlyManagedContent h4 { font-size: 16px; }
+  .scholarlyDetailPage .scholarlyArticleBody .scholarlyManagedContent li { font-size: var(--gnsrl-body-size-mobile); }
+}

@@ -2,10 +2,11 @@ import { randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import mammoth from "mammoth";
-import { managedRichHtml } from "../../app/data/richText";
+import { managedRichHtml } from "@gnsrl/contracts";
 import { ApiError, json } from "./http";
 import { authorizeAnyPermission, authorizePermission } from "./security";
 import { normalizeDocxListHierarchy } from "./docxListHierarchy";
+import { extractManagedDocument } from "./docxManagedContentExtraction";
 import { extractScholarlySections, groupImportedFigures } from "./docxScholarlyExtraction";
 
 const blobStorageAvailable = () => Boolean(
@@ -13,7 +14,7 @@ const blobStorageAvailable = () => Boolean(
   || (process.env.VERCEL_OIDC_TOKEN && process.env.BLOB_STORE_ID),
 );
 
-const retainLibraryFile = async (pathname: string, data: Buffer, contentType: string) => {
+const retainManagedFile = async (pathname: string, data: Buffer, contentType: string) => {
   if (blobStorageAvailable()) {
     const { put } = await import("@vercel/blob");
     const saved = await put(pathname, data, {
@@ -25,7 +26,7 @@ const retainLibraryFile = async (pathname: string, data: Buffer, contentType: st
     return saved.url;
   }
   if (process.env.VERCEL) {
-    throw new ApiError(503, "Connect Vercel Blob before uploading Library manuscripts");
+    throw new ApiError(503, "Connect Vercel Blob before uploading managed documents");
   }
   const safePath = pathname.split("/").map((part) => part.replace(/[^a-zA-Z0-9._-]+/g, "-") || "file").join("/");
   const extensionIndex = safePath.lastIndexOf(".");
@@ -72,8 +73,15 @@ export const handleAdminContentUploadRoutes = async (request: Request, path: str
   }
 
   if (request.method === "POST" && path === "admin/document-uploads") {
-    await authorizePermission(request, "content.library.create_edit");
     const form = await request.formData();
+    const kindValue = String(form.get("kind") || "publication");
+    const kind = (["program", "publication", "insight"] as const).find((candidate) => candidate === kindValue);
+    if (!kind) throw new ApiError(422, "Document content kind is invalid");
+    await authorizePermission(request, ({
+      program: "content.program.create_edit",
+      publication: "content.library.create_edit",
+      insight: "content.insight.create_edit",
+    } as const)[kind]);
     const document = form.get("document");
     if (!(document instanceof File)) throw new ApiError(422, "A Word document is required");
     if (document.type !== "application/vnd.openxmlformats-officedocument.wordprocessingml.document" && !document.name.toLowerCase().endsWith(".docx")) {
@@ -83,7 +91,8 @@ export const handleAdminContentUploadRoutes = async (request: Request, path: str
     if (document.size > maximumBytes) throw new ApiError(413, "Document exceeds the 20 MB upload limit");
     const documentBuffer = Buffer.from(await document.arrayBuffer());
     const safeName = document.name.replace(/[^a-zA-Z0-9._-]+/g, "-");
-    const documentUrl = await retainLibraryFile(`research-library/${safeName}`, documentBuffer, document.type);
+    const folder = kind === "publication" ? "research-library" : kind === "program" ? "programs" : "insights";
+    const documentUrl = await retainManagedFile(`${folder}/${safeName}`, documentBuffer, document.type);
     let imageCount = 0;
     const conversionBuffer = await normalizeDocxListHierarchy(documentBuffer);
     const converted = await mammoth.convertToHtml(
@@ -99,8 +108,8 @@ export const handleAdminContentUploadRoutes = async (request: Request, path: str
         convertImage: mammoth.images.imgElement(async (image: { contentType: string; readAsBuffer: () => Promise<Buffer> }) => {
           imageCount += 1;
           const extension = ({ "image/png": "png", "image/jpeg": "jpg", "image/gif": "gif", "image/svg+xml": "svg" } as Record<string, string>)[image.contentType] ?? "bin";
-          const imageUrl = await retainLibraryFile(
-            `research-library/assets/${safeName.replace(/\.docx$/i, "")}-figure-${imageCount}.${extension}`,
+          const imageUrl = await retainManagedFile(
+            `${folder}/assets/${safeName.replace(/\.docx$/i, "")}-figure-${imageCount}.${extension}`,
             await image.readAsBuffer(),
             image.contentType,
           );
@@ -109,13 +118,30 @@ export const handleAdminContentUploadRoutes = async (request: Request, path: str
       },
     );
     const importedHtml = groupImportedFigures(converted.value);
+    if (kind !== "publication") {
+      const requestedMode = String(form.get("mode") || "standard") === "qa" ? "qa" : "standard";
+      const extracted = extractManagedDocument(importedHtml, requestedMode);
+      return json({
+        kind,
+        url: documentUrl,
+        file_name: document.name,
+        size: document.size,
+        title: extracted.title,
+        summary_html: extracted.summaryHtml,
+        content_html: extracted.contentHtml,
+        image_count: imageCount,
+        table_count: extracted.tableCount,
+        link_count: extracted.linkCount,
+        conversion_messages: converted.messages.map((message) => message.message),
+      }, 201);
+    }
     const sections = extractScholarlySections(importedHtml);
     const contentHtml = managedRichHtml(sections.contentHtml);
     const abstractHtml = managedRichHtml(sections.abstractHtml);
     const referencesHtml = managedRichHtml(sections.referencesHtml);
     const tableCount = (contentHtml.match(/<table\b/gi) ?? []).length;
     return json({
-      url: documentUrl, file_name: document.name, size: document.size,
+      kind, url: documentUrl, file_name: document.name, size: document.size,
       title: sections.title, authors: sections.authors, abstract_html: abstractHtml,
       keywords: sections.keywords, content_html: contentHtml, references_html: referencesHtml,
       image_count: imageCount, table_count: tableCount,

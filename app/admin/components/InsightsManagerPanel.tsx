@@ -2,7 +2,7 @@
 
 import { ExternalLink, Pencil, Trash2 } from "lucide-react";
 import { FormEvent, Fragment, useCallback, useEffect, useMemo, useState } from "react";
-import { createContent, deleteAdminResource, getAdminResource, updateContent, uploadAdminImage } from "../api";
+import { createContent, deleteAdminResource, getAdminResource, updateContent, uploadAdminDocument, uploadAdminImage } from "../api";
 import { adminImageAccept, prepareAdminImage } from "../media";
 import type { ContentDraft, ContentEntry, ContentWorkflowStatus } from "../types";
 import { LoadingImage } from "../../components/LoadingImage";
@@ -14,6 +14,7 @@ import { ContentPlacementActions } from "./ContentPlacementActions";
 import { ShowcasePlacementActions } from "./ShowcasePlacementActions";
 import { entriesInShowcaseSection, isShowcasePlaced, showcaseSections } from "../contentShowcaseSections";
 import { InsightNewsSourcesPanel } from "./InsightNewsSourcesPanel";
+import { ManagedContentImportPanel } from "./ManagedContentImportPanel";
 
 type InsightsManagerPanelProps = { token: string; canApprove: boolean; canManagePlacement: boolean; canManageSources: boolean };
 type InsightTab = "add" | "draft" | "pending" | "market_review" | "published" | "sources" | "unpublished" | "deleted";
@@ -61,6 +62,9 @@ export const InsightsManagerPanel = ({ token, canApprove, canManagePlacement, ca
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [uploading, setUploading] = useState(false);
+  const [uploadingDocument, setUploadingDocument] = useState(false);
+  const [documentName, setDocumentName] = useState("");
+  const [documentStatus, setDocumentStatus] = useState("");
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const tabCounts = useMemo(() => {
     const published = entries.filter((entry) => ["live", "record"].includes(statusOf(entry)));
@@ -107,8 +111,8 @@ export const InsightsManagerPanel = ({ token, canApprove, canManagePlacement, ca
     interview_format: contentType === "interview" ? current.interview_format || "video" : "",
     news_origin: contentType === "news" ? current.news_origin || "gnsrl" : "gnsrl",
   }));
-  const resetEditor = () => { setDraft(emptyDraft()); setEditingId(null); setMessage(""); setError(""); };
-  const editEntry = (entry: ContentEntry) => { setDraft(toDraft(entry)); setEditingId(entry.id); setActiveTab("add"); setMessage(""); setError(""); };
+  const resetEditor = () => { setDraft(emptyDraft()); setEditingId(null); setDocumentName(""); setDocumentStatus(""); setMessage(""); setError(""); };
+  const editEntry = (entry: ContentEntry) => { setDraft(toDraft(entry)); setDocumentName(entry.document_url?.split("/").pop() || ""); setDocumentStatus(entry.document_url ? "Original Word document retained with this insight." : ""); setEditingId(entry.id); setActiveTab("add"); setMessage(""); setError(""); };
 
   const deleteEntry = async (entry: ContentEntry) => {
     if (!window.confirm(`Move “${entry.header}” to Deleted?\n\nThis removes the insight from the public website but retains it in Admin for recovery.`)) return;
@@ -146,6 +150,32 @@ export const InsightsManagerPanel = ({ token, canApprove, canManagePlacement, ca
     }
     catch (reason) { setError(reason instanceof Error ? reason.message : "Image upload failed"); }
     finally { setUploading(false); }
+  };
+
+  const handleDocument = async (document?: File) => {
+    if (!document) return;
+    if (!document.name.toLowerCase().endsWith(".docx")) { setDocumentStatus("Upload a DOCX Word document."); setError("Upload a DOCX Word document."); return; }
+    if (document.size > 20 * 1024 * 1024) { setDocumentStatus("Document exceeds the 20 MB upload limit."); setError("Document exceeds the 20 MB upload limit."); return; }
+    const mode = draft.content_type === "interview" && draft.interview_format === "q-and-a" ? "qa" : "standard";
+    try {
+      setUploadingDocument(true); setDocumentStatus("Uploading and standardising the document…"); setMessage(""); setError("");
+      const uploaded = await uploadAdminDocument(document, "insight", token, mode);
+      setDocumentName(uploaded.file_name);
+      setDraft((current) => ({
+        ...current,
+        document_url: uploaded.url,
+        header: uploaded.title || current.header,
+        description: uploaded.summary_html || current.description,
+        content: uploaded.content_html || current.content,
+      }));
+      const status = `Imported ${uploaded.image_count} figure${uploaded.image_count === 1 ? "" : "s"}, ${uploaded.table_count} table${uploaded.table_count === 1 ? "" : "s"} and ${uploaded.link_count || 0} link${uploaded.link_count === 1 ? "" : "s"}. Review the standardised content before submission.`;
+      setDocumentStatus(status); setMessage(status);
+    } catch (reason) {
+      const status = reason instanceof Error ? reason.message : "Document upload failed";
+      setDocumentStatus(status); setError(status);
+    } finally {
+      setUploadingDocument(false);
+    }
   };
 
   const save = async (event: FormEvent) => {
@@ -190,18 +220,25 @@ export const InsightsManagerPanel = ({ token, canApprove, canManagePlacement, ca
         {draft.content_type === "news" ? <div className="contentEditorColumns"><label>News origin<select value={draft.news_origin || "gnsrl"} onChange={(event) => setDraft({ ...draft, news_origin: event.target.value as "gnsrl" | "market", source_name: event.target.value === "gnsrl" ? "GNSRL" : "" })}><option value="gnsrl">GNSRL News</option><option value="market">Market News</option></select></label><label>{draft.news_origin === "market" ? <AdminRequiredLabel>Original source</AdminRequiredLabel> : "Publisher"}<input required={draft.news_origin === "market"} value={draft.source_name || ""} onChange={(event) => setDraft({ ...draft, source_name: event.target.value })} /></label></div> : null}
         {draft.workflow_status === "upcoming" ? <label>Scheduled date and time<input type="datetime-local" value={draft.scheduled_at || ""} onChange={(event) => setDraft({ ...draft, scheduled_at: event.target.value })} /></label> : null}
         <label><AdminRequiredLabel>Title</AdminRequiredLabel><input required maxLength={240} value={draft.header} onChange={(event) => setDraft({ ...draft, header: event.target.value })} /></label>
-        <AdminRichTextEditor label="Card summary" minHeight={90} value={draft.description} onChange={(description) => setDraft({ ...draft, description })} />
+        <AdminRichTextEditor label="Standfirst / card summary" helperText="Use one or two sentences introducing this insight. Guest details belong in the Guest fields below." minHeight={90} value={draft.description} onChange={(description) => setDraft({ ...draft, description })} />
         <div className="contentEditorColumns"><label>{draft.content_type === "interview" ? <AdminRequiredLabel>Interview guest</AdminRequiredLabel> : "Guest or author"}<input required={draft.content_type === "interview"} value={draft.author_name || ""} onChange={(event) => setDraft({ ...draft, author_name: event.target.value })} /></label><label>{draft.content_type === "interview" ? <AdminRequiredLabel>Role or organization</AdminRequiredLabel> : "Role or organization"}<input required={draft.content_type === "interview"} value={draft.author_role || ""} onChange={(event) => setDraft({ ...draft, author_role: event.target.value })} /></label></div>
         {draft.content_type === "interview" ? <label><AdminRequiredLabel>Interviewed by</AdminRequiredLabel><input required value={draft.interviewer_name || ""} onChange={(event) => setDraft({ ...draft, interviewer_name: event.target.value })} placeholder="Name of interviewer or GNSRL Editorial Team" /></label> : null}
         <div className="contentEditorColumns"><label>Publication date<input type="date" value={draft.published_at || ""} onChange={(event) => setDraft({ ...draft, published_at: event.target.value })} /></label><label>Duration or read time<input placeholder="24 min or 6 min read" value={draft.duration_label || ""} onChange={(event) => setDraft({ ...draft, duration_label: event.target.value })} /></label></div>
         <label>Topic<input placeholder="Neuro Rights" value={draft.topic || ""} onChange={(event) => setDraft({ ...draft, topic: event.target.value })} /></label>
-        <AdminRichTextEditor label="Body, transcript or Q&A" value={draft.content} onChange={(content) => setDraft({ ...draft, content })} />
+        <ManagedContentImportPanel documentName={documentName} documentUrl={draft.document_url} onDocument={(file) => void handleDocument(file)} uploading={uploadingDocument} uploadStatus={documentStatus} />
+        <AdminRichTextEditor
+          label="Body, transcript or Q&A"
+          mode={draft.content_type === "interview" && draft.interview_format === "q-and-a" ? "qa" : "standard"}
+          helperText={draft.content_type === "interview" && draft.interview_format === "q-and-a" ? "Use Question / section for every prompt and Paragraph for every answer. The + Q&A button adds a correctly structured pair." : undefined}
+          value={draft.content}
+          onChange={(content) => setDraft({ ...draft, content })}
+        />
         <label>{draft.content_type === "news" && draft.news_origin === "market" ? <AdminRequiredLabel>Original article URL</AdminRequiredLabel> : draft.content_type === "news" ? "External news URL (optional)" : draft.interview_format === "video" ? <AdminRequiredLabel>YouTube or video platform URL</AdminRequiredLabel> : "External source URL"}<input placeholder={draft.interview_format === "video" ? "https://youtube.com/watch?v=…" : "https://"} required={(draft.content_type === "interview" && draft.interview_format === "video") || (draft.content_type === "news" && draft.news_origin === "market")} type="url" value={draft.external_url} onChange={(event) => setDraft({ ...draft, external_url: event.target.value })} />{draft.content_type === "interview" && draft.interview_format === "video" ? <small>This mandatory link opens when a visitor selects Watch Interview.</small> : draft.content_type === "news" && draft.news_origin === "market" ? <small>Visitors are sent to the original publisher. Imported wording must be reviewed before approval.</small> : null}</label>
         <label>Image URL<input placeholder="Upload an image or paste its URL" value={draft.image_url} onChange={(event) => setDraft({ ...draft, image_url: event.target.value })} /></label>
         <label>Upload image<input accept={adminImageAccept} disabled={uploading} type="file" onChange={(event) => void handleImage(event.target.files?.[0])} /><AdminMediaGuidance context="insight" /></label>
         {draft.image_url ? <LoadingImage src={draft.image_url} alt="Insight preview" /> : null}
         <div className="insightEditorToggles"><div className="approvalSubmissionNote"><strong>Featured placement</strong><span>Set after approval</span><small>Published records can be moved into either of the two Featured positions.</small></div><label className="adminToggle"><input checked={draft.workflow_status === "live" || draft.workflow_status === "record"} disabled type="checkbox" />{draft.workflow_status === "non_searchable" ? "Admin only and excluded from website search" : draft.workflow_status === "record" ? "Available in website search only" : draft.workflow_status === "live" ? "Displayed OnScreen and available in website search" : "Public visibility begins after workflow placement"}</label></div>
-        <button disabled={uploading} type="submit">{editingId ? "Resubmit Insight for Approval" : "Submit Insight for Approval"}</button>{message ? <small className="adminSuccess">{message}</small> : null}{error ? <small className="adminError">{error}</small> : null}
+        <button disabled={uploading || uploadingDocument} type="submit">{uploadingDocument ? "Importing document…" : editingId ? "Resubmit Insight for Approval" : "Submit Insight for Approval"}</button>{message ? <small className="adminSuccess">{message}</small> : null}{error ? <small className="adminError">{error}</small> : null}
       </form> : activeTab !== "sources" ? <div className="adminDataTable contentAdminTable insightAdminTable">
         <div className="adminDataHeader"><span>Image</span><span>Title</span><span>Type</span><span>Date</span><span>Status</span><span>Public display</span><span>Actions</span></div>
         {activeTab === "published" ? insightShowcaseGroups.map((group) => <Fragment key={group.value}><div className="contentPlacementGroupHeader"><strong>{group.label}</strong><span>{group.entries.length}/{group.capacity}</span></div>{group.entries.map(renderEntryRow)}</Fragment>) : null}

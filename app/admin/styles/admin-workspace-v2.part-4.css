@@ -129,13 +129,27 @@
 
 .scholarlyModeChooser button small{margin-top:5px;color:#657994;font:400 12px/1.5 "Inter Variable",Inter,sans-serif}
 
-.scholarlyModeChooser button.active{border-color:#ff9300;box-shadow:0 0 0 3px rgb(255 147 0 / 10%)}
+.scholarlyModeChooser button.active{border-color:#ffb24a;box-shadow:0 0 0 3px rgb(255 178 74 / 10%)}
 
 .scholarlyDocumentUpload{padding:20px;border:1px dashed #94b9e7;border-radius:12px;background:#f6faff}
 
 .scholarlyDocumentUpload input{margin-top:10px}
 
 .scholarlyDocumentUpload a{display:block;margin-top:10px;color:#1268f3}
+
+.managedContentImportPanel{display:grid;padding:18px;border:1px solid #d9e4f1;border-radius:12px;background:#fbfdff;gap:14px}
+.managedContentImportHeading>span{color:#ffb24a;font-size:9px;font-weight:800;letter-spacing:.08em}
+.managedContentImportHeading h3{margin:4px 0 0;color:#173153;font-size:16px}
+.managedContentImportRoutes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.managedContentImportRoutes>div{display:grid;grid-template-columns:28px 1fr;align-items:center;padding:11px;border:1px solid #e0e8f3;border-radius:8px;background:#fff;column-gap:9px}
+.managedContentImportRoutes svg{grid-row:1/3;width:20px;color:#1268f3}
+.managedContentImportRoutes strong{color:#173153;font-size:11px}
+.managedContentImportRoutes small{color:#687b95;font-size:9px;line-height:1.45}
+.managedDocumentUpload{display:grid;padding:14px;border:1px dashed #94b9e7;border-radius:9px;background:#f6faff;gap:7px}
+.managedDocumentUpload>span{color:#284366;font-size:11px;font-weight:700}
+.managedDocumentUpload input{margin:0}
+.managedDocumentUpload a{color:#1268f3;font-size:10px;font-weight:700}
+.managedDocumentUpload>small{color:#718198;font-size:9px;font-weight:500}
 
 .scholarlyMetadataGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 
@@ -294,4 +308,97 @@
   .contentApprovalActions { align-items: stretch; flex-direction: column; }
   .contentApprovalActions select,
   .contentApprovalActions button { width: 100%; }
+}
+
+/* Shared controlled editor for Programs, Library, Insights and legal content */
+.adminRichTextToolbar {
+  align-items: center;
+  padding: 7px;
+  background: #f5f8fc;
+  gap: 5px;
+}
+
+.adminRichTextToolbarGroup {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  padding-right: 5px;
+  border-right: 1px solid #d7e1ee;
+  gap: 2px;
+}
+
+.adminRichTextToolbarGroup:last-child { padding-right: 0; border-right: 0; }
+
+.adminRichTextSelectGroup { flex-wrap: wrap; gap: 5px; }
+
+.adminRichTextToolbar select {
+  width: auto;
+  min-width: 76px;
+  min-height: 28px;
+  padding: 4px 23px 4px 7px;
+  border: 1px solid #cfdae8;
+  border-radius: 5px;
+  background-color: #fff;
+  color: #284366;
+  font: 600 10px/1.2 "Inter Variable", Inter, sans-serif;
+}
+
+.adminRichTextToolbar select:first-child { min-width: 126px; }
+.adminRichTextToolbar select:nth-child(2) { min-width: 114px; }
+
+.adminRichTextToolbar button { flex: 0 0 auto; border: 1px solid transparent; }
+.adminRichTextToolbar button:focus-visible,
+.adminRichTextToolbar select:focus-visible { outline: 2px solid #1268f3; outline-offset: 1px; }
+
+.adminRichTextToolbar .adminRichTextColourButton {
+  width: 24px;
+  height: 28px;
+}
+
+.adminRichTextColourButton span {
+  width: 13px;
+  height: 13px;
+  border: 1px solid rgb(7 23 49 / 16%);
+  border-radius: 50%;
+}
+
+.adminRichTextToolbar .adminRichTextQaButton {
+  width: auto;
+  padding: 0 9px;
+  border-color: #bcd0ea;
+  background: #fff;
+  color: #1268f3;
+  font: 700 10px/1 "Manrope Variable", Manrope, sans-serif;
+}
+
+.adminRichTextSurface {
+  min-height: 140px;
+  max-height: 480px;
+  padding: 16px;
+  color: #071731;
+  font: 400 14px/1.65 "Inter Variable", Inter, sans-serif;
+}
+
+.adminRichTextSurface p { margin: 0 0 12px; }
+.adminRichTextSurface blockquote { margin: 16px 0; padding: 12px 16px; border-left: 3px solid #ffb24a; background: #fff8ed; color: #455a79; }
+.adminRichTextSurface a { color: #1268f3; text-decoration: underline; text-underline-offset: 2px; }
+.adminRichTextSurface hr { margin: 20px 0; border: 0; border-top: 1px solid #cfdbea; }
+
+.adminRichTextHelper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  color: #718198;
+  font-weight: 500;
+  gap: 6px 18px;
+}
+
+.adminRichTextHelper small { font: 500 9px/1.45 "Inter Variable", Inter, sans-serif; }
+.adminRichTextHelper .adminRichTextNotice { color: #18723a; }
+
+@media (max-width: 760px) {
+  .managedContentImportRoutes { grid-template-columns: 1fr; }
+  .adminRichTextToolbarGroup { flex-wrap: wrap; }
+  .adminRichTextSelectGroup { width: 100%; }
+  .adminRichTextToolbar select { flex: 1 1 100px; }
 }
