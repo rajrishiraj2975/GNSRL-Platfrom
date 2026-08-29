@@ -4,7 +4,7 @@ import { FormEvent, Fragment, useCallback, useEffect, useMemo, useState } from "
 import { ExternalLink, Pencil, Trash2 } from "lucide-react";
 import { createContent, deleteAdminResource, getAdminResource, updateContent, uploadAdminDocument, uploadAdminImage } from "../api";
 import { adminImageAccept, validateAdminImage } from "../media";
-import type { ContentDraft, ContentEntry, ContentWorkflowStatus } from "../types";
+import type { ContentDraft, ContentEntry, ContentWorkflowStatus, PublicationAuthor } from "../types";
 import { LoadingImage } from "../../components/LoadingImage";
 import { AdminMediaGuidance } from "./AdminMediaGuidance";
 import { AdminRichTextEditor } from "./AdminRichTextEditor";
@@ -36,10 +36,21 @@ const createEmptyDraft = (kind: ContentManagerPanelProps["kind"]): ContentDraft 
   domains: [],
   category_id: null,
   publication_mode: "hosted",
-  preparation_status: "published",
-  peer_review_status: "Approved",
+  publication_authors: [],
   keywords: [],
 });
+
+const importedPublicationAuthors = (value: string): PublicationAuthor[] => value
+  .split(/\s*;\s*|\n+/)
+  .map((name) => name.trim())
+  .filter(Boolean)
+  .map((name, index) => ({
+    id: `imported-author-${index + 1}`,
+    source: "external",
+    member_id: null,
+    name,
+    affiliation: "",
+  }));
 
 const entryStatus = (entry: ContentEntry): ContentWorkflowStatus => entry.workflow_status || (entry.is_published ? "live" : "draft");
 const statusLabel = (status: ContentWorkflowStatus) => status === "live"
@@ -168,14 +179,14 @@ export const ContentManagerPanel = ({ kind, token, canApprove, canManagePlacemen
       setDraft((current) => kind === "publication" ? ({
         ...current,
         document_url: uploaded.url,
-        header: uploaded.title || current.header,
-        author_name: uploaded.authors || current.author_name,
-        description: uploaded.abstract_html || current.description,
-        keywords: uploaded.keywords?.length ? uploaded.keywords : current.keywords,
-        content: uploaded.content_html || current.content,
-        references_html: uploaded.references_html || current.references_html,
-        preparation_status: "published",
-        peer_review_status: "Approved",
+        header: uploaded.title || "",
+        publication_authors: importedPublicationAuthors(uploaded.authors || ""),
+        author_name: uploaded.authors || "",
+        affiliations: "",
+        description: uploaded.abstract_html || "",
+        keywords: uploaded.keywords || [],
+        content: uploaded.content_html || "",
+        references_html: uploaded.references_html || "",
       }) : ({
         ...current,
         document_url: uploaded.url,
@@ -208,6 +219,14 @@ export const ContentManagerPanel = ({ kind, token, canApprove, canManagePlacemen
     }
     if (kind === "publication" && !draft.category_id) {
       setMessage("Select a publication category.");
+      return;
+    }
+    if (kind === "publication" && !draft.publication_authors?.length) {
+      setMessage("Add at least one Library author.");
+      return;
+    }
+    if (kind === "publication" && draft.publication_authors?.some((author) => !author.name.trim() || !author.affiliation.trim())) {
+      setMessage("Enter the name and affiliation for every Library author.");
       return;
     }
     try {
@@ -288,7 +307,7 @@ export const ContentManagerPanel = ({ kind, token, canApprove, canManagePlacemen
             </label>
           )}
           {draft.workflow_status === "upcoming" ? <label>Scheduled date and time<input type="datetime-local" value={draft.scheduled_at || ""} onChange={(event) => setDraft({ ...draft, scheduled_at: event.target.value })} /></label> : null}
-          {kind === "publication" ? <ScholarlyPublicationFields draft={draft} documentName={documentName} uploadStatus={documentStatus} onChange={setDraft} onDocument={(file) => void handleDocument(file)} uploading={uploadingDocument} /> : <>
+          {kind === "publication" ? <ScholarlyPublicationFields draft={draft} documentName={documentName} uploadStatus={documentStatus} onChange={setDraft} onDocument={(file) => void handleDocument(file)} token={token} uploading={uploadingDocument} /> : <>
             <label>Card image<input accept={adminImageAccept} type="file" onChange={(event) => void handleImage(event.target.files?.[0])} /><AdminMediaGuidance /></label>
             {draft.image_url ? <LoadingImage src={draft.image_url} alt="Upload preview" /> : null}
             <ManagedContentImportPanel documentName={documentName} documentUrl={draft.document_url} onDocument={(file) => void handleDocument(file)} uploading={uploadingDocument} uploadStatus={documentStatus} />

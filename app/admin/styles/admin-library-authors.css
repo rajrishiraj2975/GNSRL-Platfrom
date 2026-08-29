@@ -1,0 +1,32 @@
+.publicationAuthorsEditor{display:grid;padding:20px;border:1px solid #cfdded;border-radius:14px;background:#f8fbff;gap:18px}
+.publicationAuthorsHeading{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.85fr);align-items:end;gap:24px}
+.publicationAuthorsHeading span{color:#ff9300;font:700 12px/1.2 "Inter Variable",Inter,sans-serif;letter-spacing:.08em}
+.publicationAuthorsHeading h3{margin:5px 0 0;color:#122b4c;font:600 20px/1.3 "Manrope Variable",Manrope,sans-serif}
+.publicationAuthorsHeading p{margin:0;color:#60738e;font:400 13px/1.6 "Inter Variable",Inter,sans-serif}
+.publicationAuthorAddControls{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:14px}
+.publicationMemberSearch{position:relative;display:grid;min-width:0;gap:7px}
+.publicationMemberSearch>label{color:#284366;font-size:12px;font-weight:700}
+.publicationMemberSearch>div:not(.publicationMemberResults){position:relative}
+.publicationMemberSearch>div>svg{position:absolute;top:50%;left:14px;width:18px;transform:translateY(-50%);color:#5f7694}
+.publicationMemberSearch input{width:100%;padding-left:44px}
+.publicationMemberResults{position:absolute;z-index:24;top:calc(100% + 6px);right:0;left:0;overflow:auto;max-height:280px;padding:7px;border:1px solid #bfd1e6;border-radius:10px;background:#fff;box-shadow:0 14px 32px rgb(12 39 72 / 16%)}
+.publicationMemberResults>button{display:grid;width:100%;grid-template-columns:minmax(0,1fr) minmax(150px,.8fr);align-items:center;padding:10px;border:0;border-radius:7px;background:#fff;color:#173457;text-align:left;gap:14px}
+.publicationMemberResults>button:hover,.publicationMemberResults>button:focus-visible{background:#eef5ff}
+.publicationMemberResults span{display:grid;gap:3px}
+.publicationMemberResults small,.publicationMemberResults em{color:#667b96;font:500 12px/1.4 "Inter Variable",Inter,sans-serif}
+.publicationMemberResults em{text-align:right}
+.publicationMemberResults>p{margin:0;padding:10px;color:#667b96;font-size:12px}
+.publicationExternalAuthorButton{display:inline-flex;height:48px;align-items:center;gap:7px;white-space:nowrap}
+.publicationExternalAuthorButton svg{width:18px}
+.publicationAuthorList{display:grid;gap:10px}
+.publicationAuthorList>article{display:grid;grid-template-columns:120px minmax(180px,.8fr) minmax(240px,1.2fr) auto;align-items:end;padding:14px;border:1px solid #d5e1ef;border-radius:10px;background:#fff;gap:12px}
+.publicationAuthorList label{display:grid;gap:7px;color:#284366;font-size:12px;font-weight:700}
+.publicationAuthorOrder{display:grid;align-self:center;gap:4px}
+.publicationAuthorOrder strong{color:#123a6c;font:700 20px/1 "Manrope Variable",Manrope,sans-serif}
+.publicationAuthorOrder span{color:#667b96;font:600 11px/1.3 "Inter Variable",Inter,sans-serif;text-transform:uppercase}
+.publicationAuthorActions{display:flex;align-items:center;gap:5px}
+.publicationAuthorActions button{display:grid;width:38px;min-width:38px;height:38px;min-height:38px;place-items:center;padding:0}
+.publicationAuthorActions svg{width:16px}
+.scholarlyImportedPreview:empty{min-height:54px}
+@media(max-width:980px){.publicationAuthorList>article{grid-template-columns:90px 1fr 1fr}.publicationAuthorActions{grid-column:2/4}}
+@media(max-width:700px){.publicationAuthorsHeading,.publicationAuthorAddControls,.publicationAuthorList>article{grid-template-columns:1fr}.publicationExternalAuthorButton{width:100%;justify-content:center}.publicationAuthorActions{grid-column:auto}.publicationMemberResults>button{grid-template-columns:1fr}.publicationMemberResults em{text-align:left}}

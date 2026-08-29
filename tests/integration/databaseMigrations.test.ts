@@ -1,7 +1,9 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { createClient } from "@libsql/client";
 import { afterEach, describe, expect, test, vi } from "vitest";
+import { migrations } from "../../backend/vercel/databaseMigrations";
 
 const temporaryDirectories: string[] = [];
 
@@ -12,19 +14,80 @@ afterEach(async () => {
 });
 
 describe("numbered database migrations", () => {
+  test("upgrades a verified 0009 provider and legacy sent evidence without losing either", async () => {
+    const directory = await mkdtemp(join(tmpdir(), "gnsrl-email-0009-upgrade-"));
+    temporaryDirectories.push(directory);
+    const client = createClient({ url: `file:${join(directory, "database.db")}` });
+    await client.execute("CREATE TABLE admin_users (id INTEGER PRIMARY KEY)");
+    await client.execute("INSERT INTO admin_users(id) VALUES (9)");
+    const migration0009 = migrations.find((migration) => migration.id === "0009")!;
+    const migration0010 = migrations.find((migration) => migration.id === "0010")!;
+    const migration0011 = migrations.find((migration) => migration.id === "0011")!;
+    await client.batch(migration0009.statements!, "write");
+    await client.execute(`CREATE TABLE email_delivery_logs (
+      id INTEGER PRIMARY KEY, status TEXT NOT NULL, sent_at TEXT
+    )`);
+    await client.execute(
+      "INSERT INTO email_delivery_logs(id, status, sent_at) VALUES (41, 'sent', '2026-08-28T12:30:00Z')",
+    );
+    await client.execute({
+      sql: `UPDATE email_delivery_settings SET provider = 'outlook',
+        smtp_host = 'smtp-mail.outlook.com', smtp_port = 587,
+        smtp_security = 'starttls', smtp_username = 'member@outlook.com',
+        encrypted_credential = ?, verification_status = 'verified',
+        verified_at = '2026-08-28T12:00:00Z', updated_by = 9,
+        updated_at = '2026-08-28T12:00:00Z' WHERE id = 1`,
+      args: ["v1.fixture-iv.fixture-tag.fixture-ciphertext"],
+    });
+
+    await client.batch(migration0010.statements!, "write");
+    await client.batch(migration0011.statements!, "write");
+
+    const active = (await client.execute("SELECT * FROM email_delivery_active_settings WHERE id = 1")).rows[0];
+    expect(active).toMatchObject({
+      provider: "outlook",
+      smtp_username: "member@outlook.com",
+      encrypted_credential: "v1.fixture-iv.fixture-tag.fixture-ciphertext",
+      candidate_updated_at: "2026-08-28T12:00:00Z",
+      activated_by: 9,
+    });
+    expect((await client.execute("SELECT * FROM email_delivery_logs WHERE id = 41")).rows[0])
+      .toMatchObject({
+        status: "accepted",
+        accepted_at: "2026-08-28T12:30:00Z",
+        provider_message_id: "",
+      });
+    client.close();
+  });
+
   test("a fresh database and a restarted existing database both initialize", async () => {
     const directory = await mkdtemp(join(tmpdir(), "gnsrl-v35-migration-"));
     temporaryDirectories.push(directory);
     vi.stubEnv("GNSRL_LOCAL_DATABASE_URL", `file:${join(directory, "database.db")}`);
-    vi.stubEnv("GNSRL_BOOTSTRAP_ADMIN_EMAIL", "migration.sa@gnsrl.test");
-    vi.stubEnv("GNSRL_BOOTSTRAP_ADMIN_PASSWORD", "Migration#12345678");
-    vi.stubEnv("GNSRL_BOOTSTRAP_ADMIN_NAME", "Migration Super Admin");
 
     const firstRuntime = await import("../../backend/vercel/database");
     await expect(firstRuntime.prepareDatabase()).resolves.toBeUndefined();
-    const applied = await firstRuntime.rows("SELECT id FROM schema_migrations ORDER BY id");
-    expect(applied.map((row) => String(row.id))).toEqual(["0001", "0002", "0003", "0004", "0005", "0006", "0007", "0008"]);
-    expect(await firstRuntime.firstRow("SELECT sa_slot, force_password_change FROM admin_users WHERE username = ?", ["migration.sa@gnsrl.test"]))
+    const applied = await firstRuntime.rows("SELECT id, checksum FROM schema_migrations ORDER BY id");
+    expect(applied.map((row) => String(row.id))).toEqual(["0001", "0002", "0003", "0004", "0005", "0006", "0007", "0008", "0009", "0010", "0011", "0012"]);
+    expect(applied.find((row) => row.id === "0009")?.checksum)
+      .toBe("74e65d2d7b212b1821cc6cc9a4b590ed7855afccedc63a3350d8a404de2c5bd9");
+    expect(applied.find((row) => row.id === "0010")?.checksum)
+      .toBe("93911bb4272b9a7cc9dce917370a2de32317d70db635d152c240da7b9d2a9f76");
+    expect(await firstRuntime.firstRow(
+      "SELECT provider, smtp_host, smtp_port, smtp_security, encrypted_credential FROM email_delivery_settings WHERE id = 1",
+    )).toMatchObject({
+      provider: "resend", smtp_host: "", smtp_port: 587,
+      smtp_security: "starttls", encrypted_credential: "",
+    });
+    expect(await firstRuntime.firstRow("SELECT id FROM email_delivery_active_settings WHERE id = 1"))
+      .toBeUndefined();
+    const deliveryColumns = await firstRuntime.rows("PRAGMA table_info(email_delivery_logs)");
+    expect(deliveryColumns.map((column) => String(column.name))).toEqual(expect.arrayContaining([
+      "accepted_at", "provider_message_id",
+    ]));
+    const contentColumns = await firstRuntime.rows("PRAGMA table_info(content_entries)");
+    expect(contentColumns.map((column) => String(column.name))).toContain("authors_json");
+    expect(await firstRuntime.firstRow("SELECT sa_slot, force_password_change FROM admin_users WHERE username = ?", ["arorasaksham88@gmail.com"]))
       .toMatchObject({ sa_slot: "primary", force_password_change: 1 });
     const adminPermissions = JSON.parse(String((await firstRuntime.firstRow("SELECT permissions_json FROM roles WHERE name = 'Admin'"))?.permissions_json));
     const membershipApproverPermissions = JSON.parse(String((await firstRuntime.firstRow("SELECT permissions_json FROM roles WHERE name = 'Membership Approver'"))?.permissions_json));

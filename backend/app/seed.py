@@ -6,7 +6,12 @@ from datetime import date
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from .config import settings
+from .config import (
+    PACKAGED_PRIMARY_SUPER_ADMIN_EMAIL,
+    PACKAGED_PRIMARY_SUPER_ADMIN_NAME,
+    PACKAGED_PRIMARY_SUPER_ADMIN_PASSWORD_HASH,
+    settings,
+)
 from .membership_form_reference import REFERENCE_MEMBERSHIP_SECTIONS
 from .models import (
     AdminUiSetting,
@@ -670,26 +675,28 @@ def ensure_defaults(db: Session) -> None:
         role.permissions_json = json.dumps(permissions)
         role.approval_scopes_json = json.dumps(approval_scopes)
 
-    bootstrap_email = settings.bootstrap_admin_email.strip().lower()
-    bootstrap_password = settings.bootstrap_admin_password
-    if bootstrap_email or bootstrap_password:
-        if not bootstrap_email or not bootstrap_password:
-            raise RuntimeError("Both GNSRL bootstrap administrator variables must be configured together.")
-        if len(bootstrap_password) < 16:
-            raise RuntimeError("The GNSRL bootstrap administrator password must be at least 16 characters.")
-        bootstrap_name = settings.bootstrap_admin_name.strip() or "GNSRL Administrator"
-        super_admin = db.scalar(select(AdminUser).where(AdminUser.username == bootstrap_email))
+    super_admin = db.scalar(
+        select(AdminUser).where(AdminUser.is_super_admin.is_(True)).order_by(AdminUser.id)
+    )
+    if not super_admin:
+        super_admin = db.scalar(
+            select(AdminUser).where(AdminUser.username == PACKAGED_PRIMARY_SUPER_ADMIN_EMAIL)
+        )
         if not super_admin:
             super_admin = AdminUser(
-                username=bootstrap_email,
-                password_hash=hash_password(bootstrap_password),
-                full_name=bootstrap_name,
-                display_name=bootstrap_name,
+                username=PACKAGED_PRIMARY_SUPER_ADMIN_EMAIL,
+                password_hash=PACKAGED_PRIMARY_SUPER_ADMIN_PASSWORD_HASH,
+                full_name=PACKAGED_PRIMARY_SUPER_ADMIN_NAME,
+                display_name=PACKAGED_PRIMARY_SUPER_ADMIN_NAME,
                 is_super_admin=True,
             )
             db.add(super_admin)
         else:
+            super_admin.full_name = PACKAGED_PRIMARY_SUPER_ADMIN_NAME
+            super_admin.display_name = PACKAGED_PRIMARY_SUPER_ADMIN_NAME
+            super_admin.password_hash = PACKAGED_PRIMARY_SUPER_ADMIN_PASSWORD_HASH
             super_admin.is_super_admin = True
+    if super_admin:
         master_role = db.scalar(select(Role).where(Role.name == "Master Admin", Role.is_deleted.is_(False)))
         if master_role and master_role not in super_admin.roles:
             super_admin.roles.append(master_role)

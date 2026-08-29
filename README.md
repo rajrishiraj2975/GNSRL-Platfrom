@@ -1,4 +1,4 @@
-# GNSRL Website v3.5.1
+# GNSRL Website v3.5.2
 
 The official web platform for GenNeuroSociety Research Lab (GNSRL), a brand
 under the Interdisciplinary Research Foundation (India). This release contains
@@ -42,9 +42,10 @@ backend/.venv/bin/uvicorn backend.app.main:app --host 127.0.0.1 --port 8010 --re
 
 The website is normally available at `http://localhost:3000`, the admin panel
 at `http://localhost:3000/admin`, and API documentation at
-`http://localhost:8010/api/docs`. A new database receives its initial Primary
-Super Admin only from the one-time bootstrap environment variables; no
-administrator E-mail or password is embedded in the source.
+`http://localhost:8010/api/docs`. A new database receives Saksham Arora's
+protected Primary-SA identity from the deployable package. Its owner-approved
+initial credential is stored only as a one-way PBKDF2 hash, and the account must
+change that password after first sign-in. Restarts never restore the initial password.
 
 ## Validation
 
@@ -58,7 +59,10 @@ and the production build. Run `npm test` while developing a focused change.
 
 ## Documentation
 
-- [Final v3.5.1 release record](FINAL-VERSION.md)
+- [Final v3.5.2 release record](FINAL-VERSION.md)
+- [V3.5.2 Turso data-transfer record](deployment-data/README.md)
+- [V3.5.2 release changes](docs/RELEASE-v3.5.2.md)
+- [Complete v3.5.1 project handover manual](docs/GNSRL-v3.5.1-PROJECT-HANDOVER.md)
 - [GitHub and Vercel deployment guide](GITHUB-DEPLOYMENT.md)
 - [Complete application standards](docs/APPLICATION-STANDARDS.md)
 - [Interface standards](docs/UI-STANDARDS.md)

@@ -23,6 +23,37 @@ describe("managed Program, Library and Insight workflow", () => {
     expect(api).toContain('formData.append("mode", mode)');
   });
 
+  test("Library Add supports ordered member and external authors with one affiliation per author", () => {
+    const library = source("../../app/admin/components/ScholarlyPublicationFields.tsx");
+    const authors = source("../../app/admin/components/PublicationAuthorsEditor.tsx");
+    const api = source("../../app/admin/api.ts");
+
+    expect(library).toContain("<PublicationAuthorsEditor");
+    expect(authors).toContain("Find a GNSRL member");
+    expect(authors).toContain("Add External Author");
+    expect(authors).toContain("Every author requires an affiliation");
+    expect(authors).toContain("Move ${author.name");
+    expect(api).toContain("/admin/library-author-members?");
+  });
+
+  test("Library extraction and public details never invent missing sections or optional metadata", () => {
+    const manager = source("../../app/admin/components/ContentManagerPanel.tsx");
+    const fields = source("../../app/admin/components/ScholarlyPublicationFields.tsx");
+    const publicPage = source("../../app/components/PublicationDetailPage.tsx");
+
+    expect(manager).toContain('references_html: uploaded.references_html || ""');
+    expect(manager).toContain('description: uploaded.abstract_html || ""');
+    expect(fields).toContain("Missing sections remain empty");
+    expect(fields).toContain('__html: draft.references_html || ""');
+    expect(fields).not.toContain("Upload a DOCX to extract references");
+    expect(publicPage).toContain("record?.publication_authors?.length");
+    expect(publicPage).toContain("author.affiliation ?");
+    expect(publicPage).toContain("hasReferences ?");
+    expect(publicPage).toContain("declarations.length ?");
+    expect(publicPage).not.toContain("GNSRL research and governance framework");
+    expect(publicPage).not.toContain("Funding information is reported by the authors");
+  });
+
   test("the backend authorises each document against its own module permission", () => {
     const route = source("../../backend/vercel/adminContentUploadRoutes.ts");
     expect(route).toContain('program: "content.program.create_edit"');

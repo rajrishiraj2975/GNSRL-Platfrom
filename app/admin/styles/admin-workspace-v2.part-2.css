@@ -21,11 +21,11 @@
 
 .saEmailChoice > span { display: grid; min-width: 0; gap: 2px; }
 
-.saEmailChoice strong { color: #173153; font-size: 10px; }
+.saEmailChoice strong { color: #173153; font-size: 12px; }
 
-.saEmailChoice small { overflow: hidden; color: #5e6f86; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.saEmailChoice small { overflow: hidden; color: #5e6f86; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
 
-.saEmailChoice i { color: #718198; font-size: 8px; font-style: normal; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; }
+.saEmailChoice i { color: #718198; font-size: 11px; font-style: normal; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; }
 
 .saEmailChoice.selected { border-color: #1268f3; background: #edf4ff; box-shadow: 0 0 0 1px rgb(18 104 243 / 8%); }
 
@@ -138,7 +138,7 @@
 .roleListTable > .adminDataHeader,
 .roleListTable > article,
 .emailMessageTable > .adminDataHeader,
-.emailMessageTable > article { grid-template-columns: minmax(180px, 1.25fr) 1fr .75fr 1.25fr .55fr 74px; }
+.emailMessageTable > article { grid-template-columns: minmax(180px, 1.25fr) 1fr .75fr 1.25fr .55fr 112px; }
 
 .memberDataTable > .memberTableHeader,
 .memberDataTable > article { grid-template-columns: 42px 1fr minmax(160px, 1.3fr) .72fr .72fr .72fr .85fr 120px !important; min-height: 58px; padding: 8px 13px; }
@@ -217,18 +217,98 @@
 .emailMessageForm .emailMessageSubject,
 .emailMessageForm .emailMessageBody,
 .emailMessageForm .adminTemplateVariables,
+.emailMessageForm .emailPasswordRule,
 .emailMessageForm > button { grid-column: 1 / -1; }
 
-.emailMessageForm .adminEditorTitle p { margin: 3px 0 0; color: #718198; font-size: 9px; line-height: 1.45; }
+.emailMessageForm .adminEditorTitle p { margin: 3px 0 0; color: #718198; font-size: 12px; line-height: 1.45; }
 
-.emailMessageForm label small { color: #718198; font-size: 8px; font-weight: 500; }
+.emailMessageForm label small { color: #718198; font-size: 11px; font-weight: 500; }
 
 .emailMessageForm input[readonly] { background: #f4f7fb; color: #55677f; cursor: not-allowed; }
 
-.adminTemplateVariables { margin: -5px 0 0; color: #718198; font-size: 10px; }
+.adminTemplateVariables { margin: -5px 0 0; color: #718198; font-size: 11px; }
+
+.adminTemplateVariables code { font-size: 11px; }
+
+.emailTestToolbar {
+  display: grid;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 860px;
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  border: 1px solid #dbe5f1;
+  border-radius: 9px;
+  background: #f8fbff;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 12px 18px;
+}
+
+.emailMessagesListPanel { display: grid; min-width: 0; gap: 16px; }
+
+.emailTestGuidance { display: grid; align-content: center; margin: 0; color: #5d7089; font-size: 12px; line-height: 1.45; gap: 3px; }
+
+.emailTestMemberSelector { display: grid; min-width: 0; align-content: start; gap: 7px; }
+
+.emailTestMemberSelector > label { color: #284366; font-size: 12px; font-weight: 750; }
+
+.emailTestMemberSelector > p { margin: 0; color: #65758b; font-size: 11px; line-height: 1.4; }
+
+.emailTestMemberSearch { position: relative; }
+
+.emailTestMemberSearch > svg { position: absolute; top: 50%; left: 11px; width: 15px; height: 15px; color: #718198; pointer-events: none; transform: translateY(-50%); }
+
+.emailTestMemberSearch > input { box-sizing: border-box; width: 100%; padding: 11px 12px 11px 34px; border: 1px solid #cbd8e8; border-radius: 6px; background: #fff; color: #071731; font: inherit; }
+
+.emailTestMemberSelected { display: grid; align-items: center; padding: 10px 11px; border: 1px solid #acd8b9; border-radius: 7px; background: #f0fbf4; color: #185f34; grid-template-columns: 20px minmax(0, 1fr) 28px; gap: 9px; }
+
+.emailTestMemberSelected > svg { width: 18px; height: 18px; }
+
+.emailTestMemberSelected > span { display: grid; min-width: 0; gap: 2px; }
+
+.emailTestMemberSelected strong { color: #164d2b; font-size: 12px; }
+
+.emailTestMemberSelected small { overflow: hidden; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+
+.emailTestMemberSelected > button { display: grid; width: 28px; min-width: 28px; height: 28px; min-height: 28px; padding: 0; place-items: center; border: 1px solid #b9d7c2; border-radius: 5px; background: #fff; color: #306b43; }
+
+.emailTestMemberSelected > button svg { width: 13px; height: 13px; }
+
+.emailTestMemberResults { overflow: hidden; border: 1px solid #d7e2ef; border-radius: 7px; background: #fff; }
+
+.emailTestMemberResults > p { margin: 0; padding: 11px; color: #65758b; font-size: 12px; }
+
+.emailTestMemberResults > ul { max-height: 248px; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+
+.emailTestMemberResults li + li { border-top: 1px solid #e6edf5; }
+
+.emailTestMemberResults li > button { display: grid; width: 100%; min-height: 0; padding: 10px 11px; border: 0; border-radius: 0; background: #fff; color: #173758; cursor: pointer; text-align: left; grid-template-columns: minmax(150px, .8fr) minmax(190px, 1.2fr); gap: 12px; }
+
+.emailTestMemberResults li > button:hover,
+.emailTestMemberResults li > button:focus-visible,
+.emailTestMemberResults li > button.active { background: #eef5ff; }
+
+.emailTestMemberResults li span { display: grid; min-width: 0; gap: 2px; }
+
+.emailTestMemberResults li strong { font-size: 12px; }
+
+.emailTestMemberResults li small { color: #718198; font-size: 11px; }
+
+.emailTestMemberResults li em { overflow: hidden; color: #28537f; font-size: 11px; font-style: normal; text-overflow: ellipsis; white-space: nowrap; }
+
+.emailTestToolbar > :is(.adminSuccess, .adminError) { grid-column: 1 / -1; }
+
+.emailPasswordRule { display: grid; margin: 0; padding: 12px 14px; border: 1px solid #f1d7aa; border-radius: 7px; background: #fff9ef; color: #795019; font-size: 12px; line-height: 1.5; gap: 4px; }
+
+.emailPasswordRule strong { color: #8b4e00; }
 
 .emailMessageTable > .adminDataHeader,
-.emailMessageTable > article { grid-template-columns: minmax(150px, .9fr) minmax(190px, 1.25fr) minmax(160px, .9fr) minmax(150px, .85fr) minmax(110px, .7fr) 74px; }
+.emailMessageTable > article { grid-template-columns: minmax(150px, .9fr) minmax(190px, 1.25fr) minmax(160px, .9fr) minmax(150px, .85fr) minmax(110px, .7fr) 112px; }
+
+@media (max-width: 680px) {
+  .emailTestToolbar > :is(.adminSuccess, .adminError) { grid-column: auto; }
+  .emailTestMemberResults li > button { grid-template-columns: 1fr; }
+}
 
 .roleListTable > .adminDataHeader,
 .roleListTable > article { grid-template-columns: minmax(180px, 1.25fr) 1fr .75fr 1.25fr .55fr 120px; }
@@ -242,9 +322,9 @@
 
 .emailPurposeForm > label { align-content: start; align-self: start; }
 
-.emailPurposeForm .adminEditorTitle p { margin: 3px 0 0; color: #718198; font-size: 9px; line-height: 1.45; }
+.emailPurposeForm .adminEditorTitle p { margin: 3px 0 0; color: #718198; font-size: 12px; line-height: 1.45; }
 
-.emailPurposeForm label small { color: #718198; font-size: 8px; font-weight: 500; }
+.emailPurposeForm label small { color: #718198; font-size: 11px; font-weight: 500; }
 
 .emailPurposeForm > button { grid-column: 2; justify-self: end; min-width: 142px; }
 

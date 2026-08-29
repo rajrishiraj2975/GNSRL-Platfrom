@@ -1,5 +1,8 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
+const providerMocks = vi.hoisted(() => ({ createTransport: vi.fn() }));
+vi.mock("nodemailer", () => ({ default: { createTransport: providerMocks.createTransport } }));
+
 vi.mock("../../backend/vercel/database", () => ({
   execute: vi.fn(),
   executeBatch: vi.fn(),
@@ -14,6 +17,7 @@ import {
   processEmailOutbox,
   queueEmailWorkflow,
 } from "../../backend/vercel/emailOutbox";
+import { encryptEmailCredential } from "../../backend/vercel/emailDeliverySettings";
 
 const mockedExecute = vi.mocked(execute);
 const mockedExecuteBatch = vi.mocked(executeBatch);
@@ -142,13 +146,15 @@ describe("E-mail outbox safeguards", () => {
       id: 8,
       subject: "Mandatory archive",
       content: "Archive {archive_link}",
+      delay_minutes: 600,
       system_sender: "mail@example.test",
       system_sender_name: "GNSRL",
     } as never);
 
     await expect(processEmailOutbox()).resolves.toBe(1);
     expect(mockedFirstRow).toHaveBeenCalledWith(expect.stringContaining("? = 1 OR"), ["audit_archive", 1]);
-    expect(mockedExecute).toHaveBeenCalledWith(expect.stringContaining("INSERT OR IGNORE INTO email_delivery_logs"), expect.anything());
+    const deliveryInsert = mockedExecute.mock.calls.find(([sql]) => sql.includes("INSERT OR IGNORE INTO email_delivery_logs"));
+    expect(indexedArgs(deliveryInsert?.[1])[5]).toBe("queued");
   });
 
   test("rejects unregistered workflow types instead of silently completing them", async () => {
@@ -171,7 +177,8 @@ describe("E-mail outbox safeguards", () => {
       values: {
         full_name: "Ada Member",
         membership_id: "GNSRL-100",
-        membership_start_date: "2026-09-01",
+        membership_start_date: "2026-09-01T09:30:00.000Z",
+        membership_end_date: "2026-08-29T15:19:11.115Z",
       },
     }, "membership-approved:GNSRL-100")] as never);
     mockedFirstRow.mockResolvedValueOnce({
@@ -192,7 +199,7 @@ describe("E-mail outbox safeguards", () => {
     const args = indexedArgs(deliveryInsert?.[1]);
     expect(args[2]).toBe("GNSRL <mail@example.test>");
     expect(args[3]).toBe("Welcome Ada Member ");
-    expect(args[4]).toBe("Membership GNSRL-100 starts 2026-09-01 and ends .");
+    expect(args[4]).toBe("Membership GNSRL-100 starts 2026-09-01 and ends 2026-08-29.");
     expect(String(args[3])).not.toContain("{");
     expect(String(args[4])).not.toContain("{");
     expect(args[7]).toBe("membership-approved:GNSRL-100");
@@ -219,7 +226,7 @@ describe("E-mail outbox safeguards", () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       void input;
       void init;
-      return new Response(null, { status: 202 });
+      return Response.json({ id: "provider-message-9" }, { status: 202 });
     });
     vi.stubGlobal("fetch", fetchMock);
 
@@ -237,6 +244,44 @@ describe("E-mail outbox safeguards", () => {
       to: ["ada@example.test"],
       reply_to: "reply@example.test",
     });
+    expect(mockedExecute).toHaveBeenCalledWith(
+      expect.stringContaining("status = 'accepted'"),
+      ["provider-message-9", 9],
+    );
+  });
+
+  test("stores only a fixed safe SMTP failure when Nodemailer reflects secrets", async () => {
+    vi.stubEnv("EMAIL_CREDENTIAL_ENCRYPTION_KEY", "outbox-test-email-key-material-123456789");
+    mockedRows.mockResolvedValueOnce([{
+      id: 10,
+      recipient: "ada@example.test",
+      sender_email: "GNSRL <mail@example.test>",
+      subject: "Subject",
+      content: "Body",
+      idempotency_key: "smtp-hostile-error-key",
+      attachments_json: "[]",
+      reply_to_email: "",
+      attempt_count: 0,
+    }] as never);
+    mockedFirstRow.mockResolvedValueOnce({
+      id: 1, provider: "gmail", smtp_host: "smtp.gmail.com", smtp_port: 587,
+      smtp_security: "starttls", smtp_username: "secret-user@gmail.com",
+      encrypted_credential: encryptEmailCredential("super-secret-app-password"),
+    } as never);
+    const hostile = Object.assign(
+      new Error("super-secret-app-password for secret-user@gmail.com was rejected"),
+      { code: "EAUTH", response: "super-secret-app-password" },
+    );
+    providerMocks.createTransport.mockReturnValue({
+      sendMail: vi.fn(async () => { throw hostile; }), close: vi.fn(),
+    });
+
+    await expect(processEmailDeliveries()).resolves.toBe(0);
+
+    const failure = mockedExecuteBatch.mock.calls.at(-1)?.[0]?.[0] as { args?: readonly unknown[] };
+    expect(failure.args?.[0]).toBe("SMTP provider did not accept the E-mail (EAUTH)");
+    expect(JSON.stringify(failure)).not.toContain("super-secret-app-password");
+    expect(JSON.stringify(failure)).not.toContain("secret-user@gmail.com");
   });
 
   test("reclaims an outbox event after its fifteen-minute processing lease expires", async () => {

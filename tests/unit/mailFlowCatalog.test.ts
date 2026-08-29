@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import {
   adminOnboardingMailFlowIds,
+  adminSecurityMailFlowIds,
   configurableMailFlowIds,
   mailFlowById,
   membershipMailFlows,
@@ -11,11 +12,12 @@ import {
 } from "../../backend/vercel/modules/membership/mailFlowCatalog";
 
 describe("standard e-mail workflow catalogue", () => {
-  test("defines six configurable business flows and two separate mandatory Admin flows", () => {
+  test("defines six configurable business flows and four separate mandatory Admin flows", () => {
     expect(configurableMailFlowIds).toHaveLength(6);
     expect(adminOnboardingMailFlowIds).toHaveLength(2);
-    expect(standardMailFlows).toHaveLength(8);
-    expect(new Set(standardMailFlows.map((flow) => flow.id)).size).toBe(8);
+    expect(adminSecurityMailFlowIds).toEqual(["admin_password_reset", "admin_password_changed"]);
+    expect(standardMailFlows).toHaveLength(10);
+    expect(new Set(standardMailFlows.map((flow) => flow.id)).size).toBe(10);
     expect(membershipMailFlows.map((flow) => flow.id)).toEqual([
       "membership_approved",
       "membership_rejected",
@@ -25,8 +27,8 @@ describe("standard e-mail workflow catalogue", () => {
     ]);
   });
 
-  test("keeps Admin invitation and access confirmation active and automatic", () => {
-    for (const id of adminOnboardingMailFlowIds) {
+  test("keeps Admin onboarding and password-security messages active and automatic", () => {
+    for (const id of [...adminOnboardingMailFlowIds, ...adminSecurityMailFlowIds]) {
       expect(resolveMailFlowControl(mailFlowById[id], {
         isActive: false,
         sendAutomatically: false,

@@ -1,5 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { execute, executeBatch, firstRow, rows, stringValue } from "./database";
+import { sendProviderEmail } from "./emailDeliveryProvider";
+import { normalizeEmailTemplateValues } from "./emailTemplateFormatting";
 import { mailFlowById, type StandardMailFlowId } from "./modules/membership/mailFlowCatalog";
 
 export type EmailAttachment = {
@@ -13,6 +15,15 @@ type EmailWorkflowPayload = {
   recipient: string;
   values: Record<string, string>;
   attachments?: EmailAttachment[];
+};
+
+type EmailTestPayload = {
+  recipient: string;
+  sender: string;
+  subject: string;
+  content: string;
+  templateId?: number;
+  replyTo?: string;
 };
 
 const render = (source: string, values: Record<string, string>) => Object.entries(values)
@@ -29,9 +40,20 @@ const parsePayload = (value: unknown): EmailWorkflowPayload | undefined => {
   }
 };
 
+const parseTestPayload = (value: unknown): EmailTestPayload | undefined => {
+  try {
+    const parsed = JSON.parse(String(value ?? "{}")) as EmailTestPayload;
+    if (!parsed.recipient?.trim() || !parsed.subject?.trim() || !parsed.content?.trim()) return undefined;
+    return parsed;
+  } catch {
+    return undefined;
+  }
+};
+
 const protectedWorkflowRequirements: Readonly<Record<string, readonly string[]>> = Object.freeze({
   audit_archive: ["full_name", "deleted_by", "record_count", "archive_link", "archive_format", "deleted_at"],
   admin_password_reset: ["full_name", "password_reset_url", "link_expiry"],
+  admin_password_changed: ["full_name", "password_changed_at", "session_status", "admin_login_url", "support_email"],
 });
 
 const processingLeaseMilliseconds = 15 * 60 * 1_000;
@@ -59,6 +81,27 @@ export const queueEmailWorkflow = async (
 };
 
 const materializeEmail = async (event: Record<string, unknown>) => {
+  if (String(event.event_type) === "email.test") {
+    const payload = parseTestPayload(event.payload_json);
+    if (!payload) throw new Error("Test E-mail outbox payload is invalid");
+    await execute(
+      `INSERT OR IGNORE INTO email_delivery_logs(
+        template_id, recipient, sender_email, subject, content, status,
+        scheduled_for, idempotency_key, attachments_json, reply_to_email
+      ) VALUES (?, ?, ?, ?, ?, 'queued', ?, ?, '[]', ?)`,
+      [
+        payload.templateId ?? null,
+        payload.recipient,
+        payload.sender,
+        payload.subject,
+        payload.content,
+        new Date().toISOString(),
+        String(event.event_key),
+        payload.replyTo ?? "",
+      ],
+    );
+    return;
+  }
   const payload = parsePayload(event.payload_json);
   if (!payload) throw new Error("Email outbox payload is invalid");
   const flow = mailFlowById[payload.messageType as StandardMailFlowId];
@@ -88,13 +131,14 @@ const materializeEmail = async (event: Record<string, unknown>) => {
     if (protectedWorkflow) throw new Error(`Mandatory E-mail workflow template is unavailable: ${payload.messageType}`);
     return;
   }
-  const delayMinutes = payload.messageType === "membership_renewal"
+  const delayMinutes = payload.messageType === "membership_renewal" || protectedWorkflow || flow?.control === "mandatory_automatic"
     ? 0
     : Math.max(0, Math.min(600, Number(template.delay_minutes ?? 0)));
   const scheduledFor = new Date(Date.now() + delayMinutes * 60_000).toISOString();
   const senderEmail = stringValue(template.system_sender) || stringValue(template.sender_email);
   const senderName = stringValue(template.system_sender_name).replace(/[<>\r\n]/g, "").trim();
   const sender = senderName && senderEmail ? `${senderName} <${senderEmail}>` : senderEmail;
+  const templateValues = normalizeEmailTemplateValues(payload.values);
   await execute(
     `INSERT OR IGNORE INTO email_delivery_logs(
       template_id, recipient, sender_email, subject, content, status,
@@ -104,8 +148,8 @@ const materializeEmail = async (event: Record<string, unknown>) => {
       Number(template.id),
       payload.recipient,
       sender,
-      render(stringValue(template.subject), payload.values),
-      render(stringValue(template.content), payload.values),
+      render(stringValue(template.subject), templateValues),
+      render(stringValue(template.content), templateValues),
       delayMinutes ? "scheduled" : "queued",
       scheduledFor,
       String(event.event_key),
@@ -126,7 +170,7 @@ export const processEmailOutbox = async (limit = 50) => {
   );
   const due = await rows(
     `SELECT * FROM outbox_events
-     WHERE event_type = 'email.workflow' AND attempt_count < 5 AND (
+     WHERE event_type IN ('email.workflow', 'email.test') AND attempt_count < 5 AND (
        (status IN ('pending', 'failed') AND datetime(available_at) <= CURRENT_TIMESTAMP)
        OR (status = 'processing' AND datetime(COALESCE(locked_at, created_at)) <= datetime(?))
      )
@@ -164,6 +208,42 @@ export const processEmailOutbox = async (limit = 50) => {
   return completed;
 };
 
+export const processEmailOutboxEvent = async (eventKey: string) => {
+  const event = await firstRow(
+    `SELECT * FROM outbox_events WHERE event_key = ?
+      AND event_type IN ('email.workflow', 'email.test')`,
+    [eventKey],
+  );
+  if (!event || String(event.status) === "completed") return Boolean(event);
+  const leaseCutoff = processingLeaseCutoff();
+  const claimed = await execute(
+    `UPDATE outbox_events SET status = 'processing', locked_at = CURRENT_TIMESTAMP,
+      attempt_count = attempt_count + 1
+     WHERE id = ? AND attempt_count < 5 AND (
+       (status IN ('pending', 'failed') AND datetime(available_at) <= CURRENT_TIMESTAMP)
+       OR (status = 'processing' AND datetime(COALESCE(locked_at, created_at)) <= datetime(?))
+     )`,
+    [Number(event.id), leaseCutoff],
+  );
+  if (!claimed.rowsAffected) return false;
+  try {
+    await materializeEmail(event as Record<string, unknown>);
+    await execute(
+      "UPDATE outbox_events SET status = 'completed', processed_at = CURRENT_TIMESTAMP, locked_at = NULL, last_error = '' WHERE id = ?",
+      [Number(event.id)],
+    );
+    return true;
+  } catch (error) {
+    await execute(
+      `UPDATE outbox_events SET status = 'failed', last_error = ?,
+        locked_at = NULL, available_at = datetime('now', '+' || MIN(60, attempt_count * 5) || ' minutes')
+       WHERE id = ?`,
+      [error instanceof Error ? error.message : "Email event processing failed", Number(event.id)],
+    );
+    return false;
+  }
+};
+
 const attachments = (value: unknown): EmailAttachment[] => {
   try {
     const parsed = JSON.parse(String(value ?? "[]"));
@@ -174,29 +254,15 @@ const attachments = (value: unknown): EmailAttachment[] => {
 };
 
 const sendDelivery = async (delivery: Record<string, unknown>) => {
-  const sender = String(delivery.sender_email ?? "").trim();
-  if (!process.env.RESEND_API_KEY || !sender) {
-    throw new Error("E-mail provider or sender E-mail is not configured");
-  }
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-      "Content-Type": "application/json",
-      "Idempotency-Key": String(delivery.idempotency_key || `delivery-${delivery.id}`),
-    },
-    body: JSON.stringify({
-      from: sender,
-      to: [String(delivery.recipient)],
-      subject: String(delivery.subject),
-      text: String(delivery.content),
-      attachments: attachments(delivery.attachments_json),
-      ...(String(delivery.reply_to_email || "").trim()
-        ? { reply_to: String(delivery.reply_to_email).trim() }
-        : {}),
-    }),
+  return sendProviderEmail({
+    sender: String(delivery.sender_email ?? "").trim(),
+    recipient: String(delivery.recipient),
+    subject: String(delivery.subject),
+    content: String(delivery.content),
+    idempotencyKey: String(delivery.idempotency_key || `delivery-${delivery.id}`),
+    attachments: attachments(delivery.attachments_json),
+    replyTo: String(delivery.reply_to_email || "").trim(),
   });
-  if (!response.ok) throw new Error(`E-mail provider returned ${response.status}`);
 };
 
 export const processEmailDeliveries = async (limit = 50) => {
@@ -218,7 +284,7 @@ export const processEmailDeliveries = async (limit = 50) => {
      ORDER BY COALESCE(scheduled_for, created_at), id LIMIT ?`,
     [leaseCutoff, limit],
   );
-  let sent = 0;
+  let accepted = 0;
   for (const delivery of due) {
     const claimed = await execute(
       `UPDATE email_delivery_logs SET status = 'processing',
@@ -232,13 +298,14 @@ export const processEmailDeliveries = async (limit = 50) => {
     );
     if (!claimed.rowsAffected) continue;
     try {
-      await sendDelivery(delivery as Record<string, unknown>);
+      const providerAcceptance = await sendDelivery(delivery as Record<string, unknown>);
       await execute(
-        `UPDATE email_delivery_logs SET status = 'sent', error_message = '', sent_at = CURRENT_TIMESTAMP,
-          last_attempt_at = CURRENT_TIMESTAMP WHERE id = ?`,
-        [Number(delivery.id)],
+        `UPDATE email_delivery_logs SET status = 'accepted', error_message = '',
+          accepted_at = CURRENT_TIMESTAMP,
+          provider_message_id = ?, last_attempt_at = CURRENT_TIMESTAMP WHERE id = ?`,
+        [providerAcceptance.messageId, Number(delivery.id)],
       );
-      sent += 1;
+      accepted += 1;
     } catch (error) {
       const attempts = Number(delivery.attempt_count ?? 0) + 1;
       await executeBatch([
@@ -251,5 +318,40 @@ export const processEmailDeliveries = async (limit = 50) => {
       ]);
     }
   }
-  return sent;
+  return accepted;
+};
+
+export const processEmailDeliveryByKey = async (idempotencyKey: string) => {
+  const delivery = await firstRow(
+    "SELECT * FROM email_delivery_logs WHERE idempotency_key = ?",
+    [idempotencyKey],
+  );
+  if (!delivery || ["accepted", "sent"].includes(String(delivery.status))) return Boolean(delivery);
+  const claimed = await execute(
+    `UPDATE email_delivery_logs SET status = 'processing',
+      attempt_count = attempt_count + 1, last_attempt_at = CURRENT_TIMESTAMP
+     WHERE id = ? AND attempt_count < 5
+       AND status IN ('queued', 'scheduled', 'failed')`,
+    [Number(delivery.id)],
+  );
+  if (!claimed.rowsAffected) return false;
+  try {
+    const providerAcceptance = await sendDelivery(delivery as Record<string, unknown>);
+    await execute(
+      `UPDATE email_delivery_logs SET status = 'accepted', error_message = '',
+        accepted_at = CURRENT_TIMESTAMP,
+        provider_message_id = ?, last_attempt_at = CURRENT_TIMESTAMP WHERE id = ?`,
+      [providerAcceptance.messageId, Number(delivery.id)],
+    );
+    return true;
+  } catch (error) {
+    const attempts = Number(delivery.attempt_count ?? 0) + 1;
+    await executeBatch([{
+      sql: `UPDATE email_delivery_logs SET status = 'failed', error_message = ?,
+        attempt_count = ?, last_attempt_at = CURRENT_TIMESTAMP,
+        scheduled_for = datetime('now', '+' || MIN(60, ? * 5) || ' minutes') WHERE id = ?`,
+      args: [error instanceof Error ? error.message : "E-mail delivery failed", attempts, attempts, Number(delivery.id)],
+    }]);
+    return false;
+  }
 };

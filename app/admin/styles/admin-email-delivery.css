@@ -1,0 +1,134 @@
+.emailDeliveryForm { display: grid; max-width: 980px; grid-template-columns: 1fr; gap: 16px; }
+
+.emailDeliveryHeading p { margin: 3px 0 0; color: #718198; font-size: 12px; line-height: 1.45; }
+
+.emailDeliveryProviderGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+
+.emailDeliveryProviderGrid > button {
+  display: grid;
+  min-width: 0;
+  min-height: 72px;
+  align-content: center;
+  padding: 12px;
+  border: 1px solid #d7e2ef;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: none;
+  color: #284366;
+  cursor: pointer;
+  text-align: left;
+  gap: 4px;
+}
+
+.emailDeliveryProviderGrid > button:hover { border-color: #8fb9ef; background: #f7faff; }
+
+.emailDeliveryProviderGrid > button.selected { border-color: #1268f3; background: #eef5ff; box-shadow: inset 0 0 0 1px #1268f3; color: #0a57ca; }
+
+.emailDeliveryProviderGrid strong { font-size: 13px; }
+
+.emailDeliveryProviderGrid small { color: #718198; font-size: 11px; font-weight: 500; line-height: 1.4; }
+
+.emailDeliveryGuidance { display: grid; align-items: start; padding: 12px 14px; border: 1px solid #dbe5f1; border-radius: 8px; background: #f7faff; color: #315578; grid-template-columns: 20px minmax(0, 1fr); gap: 9px; }
+
+.emailDeliveryGuidance > svg { width: 18px; height: 18px; color: #1268f3; }
+
+.emailDeliveryGuidance p { display: grid; margin: 0; font-size: 12px; line-height: 1.5; gap: 2px; }
+
+.emailDeliveryGuidance strong { color: #284366; }
+
+.emailDeliveryFieldGrid { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(110px, .4fr) minmax(160px, .6fr); gap: 12px; }
+
+.emailDeliveryFieldGrid > label { display: grid; align-content: start; min-width: 0; color: #284366; font-size: 12px; font-weight: 700; gap: 7px; }
+
+.emailDeliveryFieldGrid > label > :is(input, select) { box-sizing: border-box; width: 100%; padding: 11px 12px; border: 1px solid #d2dce9; border-radius: 6px; background: #fff; color: #071731; font: inherit; }
+
+.emailDeliveryFieldGrid > label > :is(input[readonly], select:disabled) { background: #f3f6fa; color: #617086; cursor: not-allowed; opacity: 1; }
+
+.emailDeliveryFieldGrid label small,
+.emailDeliveryCredential small { color: #718198; font-size: 11px; font-weight: 500; line-height: 1.4; }
+
+.emailDeliveryFieldGrid .emailDeliveryUsername { grid-column: 1 / -1; }
+
+.emailDeliveryCredential { max-width: 600px; }
+
+.emailDeliveryCredentialControl { position: relative; display: block; }
+
+.emailDeliveryCredentialControl > input { box-sizing: border-box; padding-right: 48px; }
+
+.emailDeliveryCredentialControl > button {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #315578;
+  place-items: center;
+  transform: translateY(-50%);
+}
+
+.emailDeliveryCredentialControl > button:hover { background: #eef5ff; color: #1268f3; }
+
+.emailDeliveryCredentialControl > button > svg { width: 17px; height: 17px; }
+
+.emailDeliveryCredentialState { display: inline-flex; width: fit-content; align-items: center; padding: 8px 10px; border: 1px solid #e2c7c7; border-radius: 999px; background: #fff6f6; color: #8d3333; font-size: 11px; font-weight: 700; gap: 6px; }
+
+.emailDeliveryCredentialState.saved { border-color: #b8dcc4; background: #f0faf4; color: #22673b; }
+
+.emailDeliveryCredentialState svg { width: 13px; height: 13px; }
+
+.emailDeliveryStatus { display: grid; padding: 14px; border: 1px solid #d7e2ef; border-radius: 9px; background: #f8fbff; gap: 12px; }
+
+.emailDeliveryStatus > div:first-child { display: flex; align-items: center; color: #7b5a21; gap: 9px; }
+
+.emailDeliveryStatus > div:first-child > svg { width: 20px; height: 20px; }
+
+.emailDeliveryStatus > div:first-child > span { display: grid; gap: 2px; }
+
+.emailDeliveryStatus > div:first-child small { color: #718198; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+
+.emailDeliveryStatus > div:first-child strong { font-size: 13px; }
+
+.emailDeliveryStatus.verified { border-color: #b7ddc3; background: #f2fbf5; }
+
+.emailDeliveryStatus.verified > div:first-child { color: #1f6a3a; }
+
+.emailDeliveryStatus.failed { border-color: #efc5c5; background: #fff6f6; }
+
+.emailDeliveryStatus.failed > div:first-child { color: #9b2c2c; }
+
+.emailDeliveryStatus dl { display: grid; margin: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+
+.emailDeliveryStatus dl > div { display: grid; padding: 9px 10px; border-radius: 6px; background: rgb(255 255 255 / 72%); gap: 2px; }
+
+.emailDeliveryStatus dt { color: #718198; font-size: 11px; font-weight: 700; }
+
+.emailDeliveryStatus dd { margin: 0; color: #284366; font-size: 12px; font-weight: 700; }
+
+.emailDeliveryStatus > p { margin: 0; padding: 10px; border-radius: 6px; background: #fff0f0; color: #9b2c2c; font-size: 12px; line-height: 1.45; }
+
+.emailDeliveryActions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+
+.emailDeliveryActions svg { width: 15px; height: 15px; }
+
+.emailDeliveryActions > small { flex-basis: 100%; color: #718198; font-size: 11px; line-height: 1.4; }
+
+.emailDeliveryForm > :is(.adminSuccess, .adminError) { margin: 0; }
+
+@media (max-width: 800px) {
+  .emailDeliveryProviderGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .emailDeliveryFieldGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .emailDeliveryFieldGrid .emailDeliveryUsername { grid-column: 1 / -1; }
+}
+
+@media (max-width: 560px) {
+  .emailDeliveryProviderGrid,
+  .emailDeliveryFieldGrid,
+  .emailDeliveryStatus dl { grid-template-columns: 1fr; }
+  .emailDeliveryFieldGrid .emailDeliveryUsername { grid-column: auto; }
+  .emailDeliveryActions { align-items: stretch; flex-direction: column; }
+  .emailDeliveryActions > button { width: 100%; }
+}

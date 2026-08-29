@@ -1,13 +1,19 @@
 import type {
+  AdminEmailTestResult,
   AdminUiSettings,
+  ContactEmailRoute,
   ContactSetting,
   ContentDraft,
   ContentEntry,
   LegalPageSetting,
   SocialLinkSetting,
+  EmailTestRecipientSearch,
+  EmailTestSender,
+  LibraryAuthorMember,
 } from "./types";
 import { apiRoot } from "../config/api";
 import { publishAdminChange } from "../lib/adminChangeSignal";
+import type { EmailDeliveryDraft, EmailDeliverySetting } from "./emailDelivery";
 
 const request = async <ResponseType>(
   path: string,
@@ -83,6 +89,36 @@ export const submitAdminSetupPassword = (
 
 export const getAdminResource = <ResponseType>(path: string, token: string) =>
   request<ResponseType>(path, { headers: authenticatedHeaders(token) });
+
+export const searchLibraryAuthorMembers = (query: string, token: string, limit = 20) => {
+  const parameters = new URLSearchParams({ q: query, limit: String(limit) });
+  return getAdminResource<{ items: LibraryAuthorMember[] }>(`/admin/library-author-members?${parameters.toString()}`, token);
+};
+
+export const searchAdminEmailTestRecipients = (query: string, token: string, limit = 20) => {
+  const parameters = new URLSearchParams({ q: query, limit: String(limit) });
+  return getAdminResource<EmailTestRecipientSearch>(`/admin/email-test-recipients?${parameters.toString()}`, token);
+};
+
+export const getAdminEmailTestSender = (token: string) =>
+  getAdminResource<EmailTestSender>("/admin/email-test-sender", token);
+
+export const getAdminEmailDeliverySettings = (token: string) =>
+  getAdminResource<EmailDeliverySetting>("/admin/email-delivery-settings", token);
+
+export const saveAdminEmailDeliverySettings = (payload: EmailDeliveryDraft, token: string) =>
+  request<EmailDeliverySetting>("/admin/email-delivery-settings", {
+    method: "PUT",
+    headers: authenticatedHeaders(token),
+    body: JSON.stringify(payload),
+  });
+
+export const verifyAdminEmailDeliverySettings = (token: string) =>
+  request<EmailDeliverySetting>("/admin/email-delivery-settings/verify", {
+    method: "POST",
+    headers: authenticatedHeaders(token),
+    body: JSON.stringify({}),
+  });
 
 export const updateAdminResource = <PayloadType, ResponseType>(
   path: string,
@@ -178,6 +214,41 @@ export const deleteAdminResource = <ResponseType>(path: string, token: string) =
     method: "DELETE",
     headers: authenticatedHeaders(token),
   });
+
+const sendAdminEmailTest = (
+  path: string,
+  token: string,
+  memberId: number,
+  requestId: string,
+) => request<AdminEmailTestResult>(path, {
+  method: "POST",
+  headers: authenticatedHeaders(token),
+  body: JSON.stringify({ member_id: memberId, request_id: requestId }),
+});
+
+export const sendAdminEmailTemplateTest = (
+  templateId: number,
+  memberId: number,
+  requestId: string,
+  token: string,
+) => sendAdminEmailTest(`/admin/email-messages/${templateId}/test`, token, memberId, requestId);
+
+export const sendAdminSystemSenderTest = (
+  memberId: number,
+  requestId: string,
+  token: string,
+) => sendAdminEmailTest("/admin/email-settings/test", token, memberId, requestId);
+
+export const sendAdminContactRouteTest = (
+  route: ContactEmailRoute,
+  memberId: number,
+  requestId: string,
+  token: string,
+) => request<AdminEmailTestResult>("/admin/contact/test-email", {
+  method: "POST",
+  headers: authenticatedHeaders(token),
+  body: JSON.stringify({ route, member_id: memberId, request_id: requestId }),
+});
 
 export const uploadAdminImage = async (image: File, token: string) => {
   const formData = new FormData();

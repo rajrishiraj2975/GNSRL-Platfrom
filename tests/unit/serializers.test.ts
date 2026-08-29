@@ -13,6 +13,7 @@ import {
   memberView,
   membershipFormView,
   partnershipSettingsView,
+  publicContentView,
 } from "../../backend/vercel/serializers";
 
 const row = (value: Record<string, unknown>) => value as Row;
@@ -52,6 +53,28 @@ describe("API serializers", () => {
       publication_mode: "hosted",
       preparation_status: "uploaded",
     });
+  });
+
+  test("keeps ordered Library authors paired with their affiliations", () => {
+    const authors = [
+      { id: "member-4", source: "member", member_id: 4, name: "Dr Member", affiliation: "GNSRL" },
+      { id: "external-1", source: "external", member_id: null, name: "Prof External", affiliation: "Example University" },
+    ];
+    expect(contentView(row({ id: 8, kind: "publication", authors_json: JSON.stringify(authors) })))
+      .toMatchObject({ publication_authors: authors });
+  });
+
+  test("exposes only the PDF download route to public content callers", () => {
+    const view = publicContentView(row({
+      id: 9, kind: "publication", slug: "safe-library-record",
+      document_url: "/uploads/original-manuscript.docx",
+    }));
+
+    expect(view).toMatchObject({
+      download_url: "/api/public/download/publication/safe-library-record.pdf",
+    });
+    expect(view).not.toHaveProperty("document_url");
+    expect(JSON.stringify(view)).not.toMatch(/\.docx?\b/i);
   });
 
   test("standardizes labels loaded from the saved membership form", () => {

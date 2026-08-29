@@ -16,9 +16,6 @@ describe("membership lifecycle transaction boundary", () => {
     const directory = await mkdtemp(join(tmpdir(), "gnsrl-membership-atomic-"));
     temporaryDirectories.push(directory);
     vi.stubEnv("GNSRL_LOCAL_DATABASE_URL", `file:${join(directory, "database.db")}`);
-    vi.stubEnv("GNSRL_BOOTSTRAP_ADMIN_EMAIL", "atomic.sa@gnsrl.test");
-    vi.stubEnv("GNSRL_BOOTSTRAP_ADMIN_PASSWORD", "Atomic#123456789");
-    vi.stubEnv("GNSRL_BOOTSTRAP_ADMIN_NAME", "Atomic Super Admin");
 
     const database = await import("../../backend/vercel/database");
     const lifecycle = await import("../../backend/vercel/modules/membership/membershipLifecycleService");

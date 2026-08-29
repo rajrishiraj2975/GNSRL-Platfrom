@@ -3,24 +3,42 @@
 from __future__ import annotations
 
 import smtplib
+import re
 from datetime import UTC, date, datetime, timedelta
 from email.message import EmailMessage
+from hashlib import sha256
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..config import settings
 from ..models import EmailDeliveryLog, EmailMessagePurpose, EmailMessageTemplate, Member
+from ..smtp_security import verified_smtp_tls_context
 
 RENEWAL_NOTICE_OPTIONS = {30, 45, 60}
 RENEWAL_FREQUENCY_OPTIONS = {1, 3, 5}
+SAFE_SMTP_CODES = {
+    421, 450, 451, 452, 454, 500, 501, 502, 503, 504,
+    530, 534, 535, 538, 550, 551, 552, 553, 554, 556,
+}
+DATE_VALUE_PATTERN = re.compile(r"^(\d{4}-\d{2}-\d{2})")
+DATE_VARIABLE_PATTERN = re.compile(r"(?:^date$|_date$|_at$|_on$|_expiry$|_expires$)")
+
+
+def _email_value(key: str, value: str) -> str:
+    """Keep operational timestamps internal and expose date fields as YYYY-MM-DD."""
+    if not DATE_VARIABLE_PATTERN.search(key):
+        return value
+    match = DATE_VALUE_PATTERN.match(value.strip())
+    return match.group(1) if match else value
 
 
 def render_message(template: EmailMessageTemplate, values: dict[str, str]) -> tuple[str, str]:
     subject, content = template.subject, template.content
     for key, value in values.items():
-        subject = subject.replace("{" + key + "}", value)
-        content = content.replace("{" + key + "}", value)
+        replacement = _email_value(key, value)
+        subject = subject.replace("{" + key + "}", replacement)
+        content = content.replace("{" + key + "}", replacement)
     return subject, content
 
 
@@ -79,19 +97,25 @@ def _send_delivery(delivery: EmailDeliveryLog) -> None:
     message["Subject"] = delivery.subject
     message["From"] = delivery.sender_email
     message["To"] = delivery.recipient
+    digest = sha256(f"email-delivery:{delivery.id}".encode()).hexdigest()
+    message_id = f"<gnsrl-{digest}@idempotency.gnsrl.org>"
+    message["Message-ID"] = message_id
     message.set_content(delivery.content)
     try:
         with smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=20) as server:
-            server.starttls()
+            server.starttls(context=verified_smtp_tls_context())
             if settings.smtp_username:
                 server.login(settings.smtp_username, settings.smtp_password)
             server.send_message(message)
-        delivery.status = "sent"
+        delivery.status = "accepted"
         delivery.error_message = ""
-        delivery.sent_at = datetime.now(UTC)
+        delivery.accepted_at = datetime.now(UTC)
+        delivery.provider_message_id = message_id
     except (OSError, smtplib.SMTPException) as exc:
         delivery.status = "failed"
-        delivery.error_message = str(exc)[:1000]
+        code = getattr(exc, "smtp_code", None)
+        suffix = f" ({code})" if isinstance(code, int) and code in SAFE_SMTP_CODES else ""
+        delivery.error_message = f"SMTP provider did not accept the E-mail{suffix}"
 
 
 def process_due_email_deliveries(db: Session) -> int:

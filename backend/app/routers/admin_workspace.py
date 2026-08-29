@@ -35,6 +35,7 @@ from ..schemas import (
     UserProfileUpdate,
 )
 from ..security import hash_password, password_policy_error, verify_password
+from ..smtp_security import verified_smtp_tls_context
 
 router = APIRouter(tags=["admin workspace"])
 
@@ -97,7 +98,7 @@ def _send_reset_email(recipient: str, reset_url: str) -> bool:
         "change, you can safely ignore this email."
     )
     with smtplib.SMTP(settings.smtp_host, settings.smtp_port, timeout=20) as server:
-        server.starttls()
+        server.starttls(context=verified_smtp_tls_context())
         if settings.smtp_username:
             server.login(settings.smtp_username, settings.smtp_password)
         server.send_message(message)

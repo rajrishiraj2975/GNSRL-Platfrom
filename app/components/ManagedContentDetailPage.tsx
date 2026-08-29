@@ -54,6 +54,7 @@ export const ManagedContentDetailPage = ({ kind, slug }: ManagedContentDetailPag
       <main className="publicPage contentSection shell managedDetailBody">
         {entry?.image_url && <LoadingImage src={entry.image_url} alt={entry.header} />}
         {entry?.content && <div className="managedLongText managedRichText" dangerouslySetInnerHTML={{ __html: managedRichHtml(entry.content) }} />}
+        {entry?.download_url && <a className="button secondaryButton" download href={entry.download_url}>Download PDF</a>}
         {entry?.external_url && <a className="button primaryButton" href={entry.external_url} target="_blank" rel="noreferrer">Open original content</a>}
       </main>
       <CallToActionSection />

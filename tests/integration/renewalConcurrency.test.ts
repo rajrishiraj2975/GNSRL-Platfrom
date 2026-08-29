@@ -23,9 +23,6 @@ describe("renewal transition concurrency", () => {
     const directory = await mkdtemp(join(tmpdir(), "gnsrl-renewal-race-"));
     temporaryDirectories.push(directory);
     vi.stubEnv("GNSRL_LOCAL_DATABASE_URL", `file:${join(directory, "database.db")}`);
-    vi.stubEnv("GNSRL_BOOTSTRAP_ADMIN_EMAIL", "renewal.sa@gnsrl.test");
-    vi.stubEnv("GNSRL_BOOTSTRAP_ADMIN_PASSWORD", "Renewal#123456789");
-    vi.stubEnv("GNSRL_BOOTSTRAP_ADMIN_NAME", "Renewal Super Admin");
     vi.stubEnv("TOKEN_SECRET", "renewal-concurrency-test-secret-123456789");
 
     const database = await import("../../backend/vercel/database");

@@ -66,7 +66,7 @@ export type PublicContentEntry = {
   category_id?: number | null;
   category_name?: string;
   publication_mode?: "hosted" | "external";
-  document_url?: string;
+  download_url?: string;
   doi?: string;
   journal_title?: string;
   volume?: string;
@@ -75,6 +75,13 @@ export type PublicContentEntry = {
   license_label?: string;
   peer_review_status?: string;
   affiliations?: string;
+  publication_authors?: Array<{
+    id: string;
+    source: "member" | "external";
+    member_id: number | null;
+    name: string;
+    affiliation: string;
+  }>;
   keywords?: string[];
   citation_text?: string;
   data_availability?: string;

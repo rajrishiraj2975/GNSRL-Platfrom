@@ -369,8 +369,8 @@ removed.
 
 Failure of the confirmation message does not reverse a successfully completed
 password setup or valid access change. The message remains queued for retry,
-both Super Admins receive an operational alert, and the unresolved delivery is
-visible until delivered or formally investigated.
+and the unresolved submission stays visible until provider acceptance or formal
+investigation. Final delivery evidence is outside the current application.
 
 ## 8. Primary and Second Super Admin governance
 
@@ -647,43 +647,49 @@ In Conversation and News filters return all matching published records.
 
 ### 16.1 Sender configuration
 
-Add `E-mail > Sender` with:
+`E-mail > Sender` owns only the message identity:
 
 - Sender display name
 - Sender e-mail address
 - Reply-to address
-- Provider connection status
-- Domain verification status
-- `Send Test E-mail`
-- Last successful test and delivery status
 
-The verified Sender E-mail is the authoritative From address for membership,
+`E-mail > Delivery` separately owns provider selection, encrypted credentials,
+candidate verification and active-provider status. `E-mail > Messages` owns the
+single persistent searchable Member selector and each Message-row test action.
+
+The configured Sender E-mail is the authoritative From address for membership,
 Admin invitation, role/access, password and Audit-security messages. Individual
-templates show `Uses System Sender` and cannot silently substitute an
-unverified sender.
+templates show `Uses System Sender` and cannot silently substitute another sender.
+The application does not verify the Sender domain itself; the operator must authorise
+that address/domain with the selected provider before production use.
 
-Changing the System Sender requires Primary SA confirmation. The proposed
-sender remains pending until its domain and test delivery pass; the existing
-sender stays active in the meantime. Both Super Admins are security-notified
-and the before/after configuration is audited.
+An authorised Super Admin may change the System Sender, and the before/after
+configuration is audited. There is no separate pending-Sender or domain-verification
+state in this release.
 
-Automatic flows cannot be activated until the provider, sender domain and test
-delivery are verified.
+Automatic workflow controls are independent of provider configuration. Actual
+submission requires a verified active provider, a configured Sender, and provider-side
+authorisation of that Sender address/domain.
 
 ### 16.2 Delivery architecture
 
 - Business transactions write a durable e-mail outbox event.
 - A protected scheduled worker processes due messages and retries transient
   failures with backoff.
-- Deterministic idempotency keys prevent duplicate sends.
-- Provider webhooks record delivered, bounced, complained and suppressed states.
-- Delivery logs show template, recipient, trigger, status, provider ID, attempts
-  and error without exposing reset/setup tokens.
-- Manual retry reuses the same business event and cannot duplicate a delivered
-  message.
+- Resend API submissions carry deterministic keys, with provider-side deduplication
+  limited to 24 hours; later retries are at-least-once. Generic SMTP uses a stable
+  Message-ID but is also at-least-once after an ambiguous timeout or worker interruption,
+  so a later retry can rarely duplicate a message.
+- Delivery logs show template, recipient, trigger, Provider Accepted status, provider
+  message ID when available, attempts and safe error text without exposing credentials.
+- Provider delivery/bounce/complaint webhook ingestion is deferred in this release.
+  `Delivered` must not be inferred from SMTP/API acceptance.
+- Manual retry reuses the same business event; operators must consider the generic
+  SMTP ambiguity above before retrying an unknown outcome.
 
-Standard delivery states are `Queued`, `Provider Accepted` and `Delivered`.
-Failure states are `Failed`, `Bounced`, `Complained`, `Suppressed` and `Expired`.
+Persisted current-release delivery states include `Queued`, `Processing`, `Failed` and
+`Provider Accepted`. `Delivered`, `Bounced`, `Complained` and `Suppressed` are reserved
+future provider-event states and are not inferred or populated in this release.
 
 ## 17. Eight standard e-mail workflows
 
@@ -843,16 +849,18 @@ deletion process, but neither can bypass preservation and notification.
    the current Primary E-mail of every Super Admin.
 7. The message contains actor, scope, record count, checksum and a time-limited
    secure download link rather than a potentially oversized attachment.
-8. Provider `Delivered` confirmation for every Super Admin recipient is
-   required; provider acceptance alone is insufficient.
-9. Only then are the source Audit records deleted.
+8. The archive and one idempotent notification outbox event per Super Admin are
+   committed before source deletion; failure to persist either rolls back deletion.
+9. The current release does not wait for provider delivery confirmation. A future
+   webhook-backed policy gate must require `Delivered` before source deletion when
+   that stronger operational policy is enabled.
 10. The deletion result is recorded in both the live Audit Log and immutable
     archive ledger.
 
-If archive creation or any required notification fails, bounces or is
-suppressed, deletion remains pending and cannot be overridden. The system
-retries eligible failures and raises a security alert to Saksham through the
-remaining verified channel.
+If archive creation or required outbox persistence fails, deletion is rolled back.
+A later provider rejection remains visible for bounded retry/investigation but does
+not restore already-deleted source rows. Bounce/suppression webhooks and a
+Delivered-before-deletion gate are deferred.
 
 ### 19.2 Retention and links
 
@@ -999,8 +1007,8 @@ testable and safely reversible.
   do not run as side effects of ordinary Website or Admin API requests.
 - A protected scheduled worker selects due work from the durable outbox using
   an atomic claim, idempotency key and retry policy.
-- Provider delivery webhooks update delivery evidence without replaying the
-  original business transaction.
+- Future provider webhooks should update delivery/bounce evidence without replaying
+  the original business transaction; webhook ingestion is not in this release.
 - Worker runs, claims, retries, failures, suppression and completion are
   observable and audited according to their sensitivity.
 - Preview uses a sandbox sender and cannot deliver production communications.
@@ -1106,7 +1114,10 @@ testable and safely reversible.
   baseline using representative data.
 - A forced Audit or outbox failure proves that the corresponding business
   change rolls back completely.
-- A scheduled worker retry proves idempotent delivery without duplicate mail.
+- Scheduled-worker tests prove durable claims, Resend key reuse and a stable SMTP
+  Message-ID. Resend deduplication ends after 24 hours and generic SMTP remains
+  at-least-once after an ambiguous outcome, so no test may promise indefinite/exact
+  duplicate prevention.
 - Website, Admin Panel and API Preview deployments use only isolated Preview
   data, storage and e-mail resources.
 
@@ -1128,7 +1139,8 @@ Preview testing must cover:
   Approval changes
 - Library and Insights placement, reorder, overflow filters and complete search
 - Partners, Contact Details, Admin profile/settings and notification changes
-- All eight mail flows, failure/retry and provider webhook statuses
+- All ten Admin mail flows, failure/retry, Provider Accepted evidence and the
+  disclosed generic-SMTP ambiguous-retry behavior; webhook statuses are future work
 - Website, Contact and Access mutations appearing with before/after Audit data
 - Single and Clear All Audit deletion, secure archive notification and
   three-day lock
@@ -1191,7 +1203,9 @@ Please confirm or amend the following decisions:
 - [ ] Enforce one active session for every Admin account without SA exemption.
 - [ ] Use a 60-minute idle and 12-hour absolute Admin session lifetime.
 - [ ] Require complete, fail-closed Audit coverage across Membership, Content, Contact, Access and Website.
-- [ ] Preserve and obtain Delivered notification for every SA before any Audit deletion, with permanent archive retention and a three-day lock after Clear All.
+- [ ] Future: add webhook-backed Delivered confirmation for every SA before Audit
+  deletion. The current release atomically preserves the archive and notification
+  outbox before deletion but records only later provider acceptance.
 - [ ] Include the modular monorepo architecture, stable permission codes, real Admin URLs, module-owned tables, numbered migrations, transactional Audit/outbox, scheduled workers, shared API contracts, boundary checks and shared design tokens in v3.5.0 rather than deferring them.
 - [ ] Use separate Preview database, Blob and sandbox e-mail resources; Preview must never use production data or delivery settings.
 

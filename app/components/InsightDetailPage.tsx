@@ -96,6 +96,7 @@ export const InsightDetailPage = ({ slug }: { slug: string }) => {
                   <div><dt>Published</dt><dd>{dateLabel(entry.published_at)}</dd></div>
                   {entry.duration_label ? <div><dt>Reading time</dt><dd>{entry.duration_label}</dd></div> : null}
                 </dl>
+                {entry.download_url ? <a className="button secondaryButton insightInterviewSource" download href={entry.download_url}>Download PDF</a> : null}
                 {entry.external_url ? <a className="button secondaryButton insightInterviewSource" href={entry.external_url} target="_blank" rel="noopener noreferrer">{entry.interview_format === "video" ? "Watch the conversation" : "Open original source"}</a> : null}
               </aside>
 
@@ -127,6 +128,7 @@ export const InsightDetailPage = ({ slug }: { slug: string }) => {
         {entry?.image_url ? <LoadingImage src={entry.image_url} alt={entry.header} /> : null}
         {entry ? <div className="insightDetailMeta"><strong>{entry.author_name}</strong><span>{entry.author_role}</span><span>{entry.topic}</span><span>{entry.duration_label}</span></div> : null}
         {entry?.content ? <div className="insightDetailText managedRichText" dangerouslySetInnerHTML={{ __html: managedRichHtml(entry.content) }} /> : null}
+        {entry?.download_url ? <a className="button secondaryButton" download href={entry.download_url}>Download PDF</a> : null}
         {entry?.external_url ? <a className="button primaryButton" href={entry.external_url} target="_blank" rel="noopener noreferrer">Open original source</a> : null}
       </main>
       <CallToActionSection />

@@ -151,7 +151,7 @@ export const handleAdminAuditRoutes = async (request: Request, path: string) => 
           actor_user_id, actor_name, actor_email, action, area, summary,
           http_method, request_path, target_id, status_code, actor_timezone
         ) VALUES (?, ?, ?, 'Deleted audit record', 'Audit Log', ?, 'DELETE', ?, ?, 200, ?)`,
-        args: [user.id, name, user.username, `SA - "${name}" has deleted audit record #${id}; a protected archive was sent to all Super Admins.`, path, String(id), requestTimezone(request)],
+        args: [user.id, name, user.username, `SA - "${name}" has deleted audit record #${id}; a protected archive notification was queued for all Super Admins.`, path, String(id), requestTimezone(request)],
       },
     ]);
     return json({ status: "deleted" });
@@ -175,7 +175,7 @@ export const handleAdminAuditRoutes = async (request: Request, path: string) => 
           actor_user_id, actor_name, actor_email, action, area, summary,
           http_method, request_path, status_code, actor_timezone
         ) VALUES (?, ?, ?, 'Cleared audit log', 'Audit Log', ?, 'DELETE', 'admin/audit-logs', 200, ?)`,
-        args: [user.id, name, user.username, `SA - "${name}" has deleted all audit records (${count} records); a protected archive was sent to all Super Admins.`, requestTimezone(request)],
+        args: [user.id, name, user.username, `SA - "${name}" has deleted all audit records (${count} records); a protected archive notification was queued for all Super Admins.`, requestTimezone(request)],
       },
     ]);
     return json({ status: "cleared", deleted_count: count, delete_locked_until: lockUntil, delete_locked: true });

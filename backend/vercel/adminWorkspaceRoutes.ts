@@ -5,6 +5,8 @@ import { authorize, authorizePermission, hashPassword, passwordPolicyError, veri
 import { userView } from "./serializers";
 import { auditInsertStatement, outboxInsertStatement, requestTimezone } from "./transactionalEvents";
 import type { PermissionCode } from "@gnsrl/access-control";
+import { passwordChangedMail } from "./passwordChangedMail";
+import { passwordReviewBatch } from "./passwordReviewTransaction";
 
 const resetHash = (token: string) => createHash("sha256").update(token).digest("hex");
 
@@ -59,6 +61,15 @@ export const handleAdminWorkspaceRoutes = async (request: Request, path: string)
     const userId = numberValue(row.user_id);
     const marker = `accepted:${randomBytes(16).toString("hex")}`;
     const eventKey = `password-reset-completed:${resetId}`;
+    const changedAt = new Date().toISOString();
+    const changedMail = await passwordChangedMail({
+      userId,
+      username: stringValue(row.username),
+      fullName: stringValue(row.full_name),
+      request,
+      eventKey,
+      changedAt,
+    });
     const results = await executeBatch([
       {
         sql: `UPDATE password_reset_requests SET proposed_password_hash = ?, status = 'completed', reset_at = CURRENT_TIMESTAMP
@@ -96,6 +107,22 @@ export const handleAdminWorkspaceRoutes = async (request: Request, path: string)
           resetId,
           marker,
           eventKey,
+        ],
+      },
+      {
+        sql: `INSERT OR IGNORE INTO outbox_events(
+          event_key, event_type, aggregate_type, aggregate_id, payload_json, available_at
+        ) SELECT ?, ?, ?, ?, ?, ?
+        WHERE EXISTS (SELECT 1 FROM password_reset_requests WHERE id = ? AND proposed_password_hash = ?)`,
+        args: [
+          changedMail.eventKey!,
+          changedMail.eventType,
+          changedMail.aggregateType,
+          String(changedMail.aggregateId),
+          JSON.stringify(changedMail.payload),
+          changedAt,
+          resetId,
+          marker,
         ],
       },
     ]);
@@ -167,24 +194,41 @@ export const handleAdminWorkspaceRoutes = async (request: Request, path: string)
   const accountReview = path.match(/^admin\/account-approvals\/(\d+)\/(approve|reject)$/);
   if (request.method === "POST" && accountReview) {
     const current = await authorizePermission(request, "access.account_change.review");
-    const item = await firstRow("SELECT requests.*, users.is_super_admin AS target_is_super_admin FROM user_change_requests AS requests JOIN admin_users AS users ON users.id = requests.user_id WHERE requests.id = ?", [Number(accountReview[1])]);
+    const item = await firstRow("SELECT requests.*, users.username, users.full_name, users.is_super_admin AS target_is_super_admin FROM user_change_requests AS requests JOIN admin_users AS users ON users.id = requests.user_id WHERE requests.id = ?", [Number(accountReview[1])]);
     if (!item || stringValue(item.status) !== "awaiting_approval") throw new ApiError(409, "This request is no longer awaiting approval");
     if (numberValue(item.user_id) === current.id) throw new ApiError(409, "Another approving authority must review your own change");
+    const changeType = stringValue(item.change_type);
     if (accountReview[2] === "approve") {
-      if (["email", "secondary_email"].includes(stringValue(item.change_type))) {
+      if (["email", "secondary_email"].includes(changeType)) {
         throw new ApiError(409, "Legacy E-mail requests cannot be approved; use the protected Member or Super Admin E-mail workflow");
       }
       if (numberValue(item.target_is_super_admin)) {
         throw new ApiError(409, "Super Admin account changes must use Protected Access");
       }
-      const column = { display_name: "display_name", password: "password_hash" }[stringValue(item.change_type)];
-      const value = stringValue(item.change_type) === "password" ? stringValue(item.proposed_secret_hash) : stringValue(item.proposed_value);
-      if (column) await execute(`UPDATE admin_users SET ${column} = ? WHERE id = ?`, [value, numberValue(item.user_id)]);
-      if (stringValue(item.change_type) === "password") {
-        await execute("UPDATE admin_sessions SET ended_at = CURRENT_TIMESTAMP WHERE user_id = ? AND ended_at IS NULL", [numberValue(item.user_id)]);
-      }
     }
-    await execute("UPDATE user_change_requests SET status = ?, reviewed_at = CURRENT_TIMESTAMP, reviewed_by = ? WHERE id = ?", [accountReview[2] === "approve" ? "approved" : "rejected", current.id, numberValue(item.id)]);
+    const changedMail = accountReview[2] === "approve" && changeType === "password"
+      ? await passwordChangedMail({
+        userId: numberValue(item.user_id),
+        username: stringValue(item.username),
+        fullName: stringValue(item.full_name),
+        request,
+        eventKey: `admin-password-changed:account-request:${numberValue(item.id)}`,
+      })
+      : undefined;
+    const batch = passwordReviewBatch({
+      table: "user_change_requests",
+      requestId: numberValue(item.id),
+      decision: accountReview[2] as "approve" | "reject",
+      reviewer: current,
+      targetUserId: numberValue(item.user_id),
+      targetName: stringValue(item.full_name) || stringValue(item.username),
+      request,
+      newValue: changeType === "password" ? stringValue(item.proposed_secret_hash) : stringValue(item.proposed_value),
+      changeType: changeType === "password" ? "password" : "display_name",
+      changedMail,
+    });
+    const results = await executeBatch(batch.statements);
+    if (results?.[0]?.rowsAffected === 0) throw new ApiError(409, "This request is no longer awaiting approval");
     return json({ status: accountReview[2] === "approve" ? "approved" : "rejected" });
   }
 
@@ -208,14 +252,32 @@ export const handleAdminWorkspaceRoutes = async (request: Request, path: string)
   const review = path.match(/^admin\/password-resets\/(\d+)\/(approve|reject)$/);
   if (request.method === "POST" && review) {
     const user = await authorizePermission(request, "access.password_reset.review");
-    const row = await firstRow("SELECT resets.*, users.is_super_admin AS target_is_super_admin FROM password_reset_requests AS resets JOIN admin_users AS users ON users.id = resets.user_id WHERE resets.id = ?", [Number(review[1])]);
+    const row = await firstRow("SELECT resets.*, users.username, users.full_name, users.is_super_admin AS target_is_super_admin FROM password_reset_requests AS resets JOIN admin_users AS users ON users.id = resets.user_id WHERE resets.id = ?", [Number(review[1])]);
     if (!row || stringValue(row.status) !== "awaiting_approval") throw new ApiError(409, "This request is no longer awaiting approval");
     if (review[2] === "approve") {
       if (numberValue(row.target_is_super_admin)) throw new ApiError(409, "Super Admin password changes must use Protected Access");
-      await execute("UPDATE admin_users SET password_hash = ? WHERE id = ?", [stringValue(row.proposed_password_hash), numberValue(row.user_id)]);
-      await execute("UPDATE admin_sessions SET ended_at = CURRENT_TIMESTAMP WHERE user_id = ? AND ended_at IS NULL", [numberValue(row.user_id)]);
     }
-    await execute("UPDATE password_reset_requests SET status = ?, reviewed_at = CURRENT_TIMESTAMP, reviewed_by = ? WHERE id = ?", [review[2] === "approve" ? "approved" : "rejected", user.id, numberValue(row.id)]);
+    const changedMail = review[2] === "approve" ? await passwordChangedMail({
+      userId: numberValue(row.user_id),
+      username: stringValue(row.username),
+      fullName: stringValue(row.full_name),
+      request,
+      eventKey: `admin-password-changed:legacy-reset:${numberValue(row.id)}`,
+    }) : undefined;
+    const batch = passwordReviewBatch({
+      table: "password_reset_requests",
+      requestId: numberValue(row.id),
+      decision: review[2] as "approve" | "reject",
+      reviewer: user,
+      targetUserId: numberValue(row.user_id),
+      targetName: stringValue(row.full_name) || stringValue(row.username),
+      request,
+      newValue: stringValue(row.proposed_password_hash),
+      changeType: "password",
+      changedMail,
+    });
+    const results = await executeBatch(batch.statements);
+    if (results?.[0]?.rowsAffected === 0) throw new ApiError(409, "This request is no longer awaiting approval");
     return json({ status: review[2] === "approve" ? "approved" : "rejected" });
   }
 

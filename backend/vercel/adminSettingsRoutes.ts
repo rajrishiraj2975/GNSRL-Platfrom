@@ -1,4 +1,4 @@
-import { firstRow, rows } from "./database";
+import { firstRow, rows, stringValue } from "./database";
 import { siteFirstRow, siteRows } from "./siteDatabase";
 import {
   ApiError,
@@ -12,6 +12,7 @@ import {
 import { authorizeAnyPermission, authorizePermission, requirePermission } from "./security";
 import { contactEnquiryView, contactView, legalView, partnershipSettingsView, socialView } from "./serializers";
 import { executeAuditedMutation } from "./transactionalEvents";
+import { formatSystemSender, renderTestTemplate, resolveEmailTestRecipient, sendTestEmail } from "./emailTestService";
 
 export const handleAdminSettingsRoutes = async (request: Request, path: string) => {
   if (request.method === "GET" && path === "admin/partnerships") {
@@ -62,6 +63,40 @@ export const handleAdminSettingsRoutes = async (request: Request, path: string) 
   if (request.method === "GET" && path === "admin/contact") {
     await authorizePermission(request, "contact.details.edit");
     return json(contactView((await siteFirstRow("SELECT * FROM contact_settings WHERE id = 1"))!));
+  }
+
+  if (request.method === "POST" && path === "admin/contact/test-email") {
+    const current = await authorizePermission(request, "contact.details.edit");
+    requirePermission(current, "notifications.email.test_send");
+    const body = await readJson(request);
+    const recipient = await resolveEmailTestRecipient(body.member_id);
+    const route = requiredString(body.route, "Contact E-mail route", 2, 32);
+    const definitions = {
+      general: { field: "email", label: "General Enquiries" },
+      partnership: { field: "partnership_email", label: "Partnership Enquiries" },
+      membership: { field: "membership_email", label: "Membership Enquiries" },
+    } as const;
+    const definition = definitions[route as keyof typeof definitions];
+    if (!definition) throw new ApiError(422, "Contact E-mail route must be general, partnership or membership");
+    const contact = await siteFirstRow("SELECT * FROM contact_settings WHERE id = 1");
+    const configuredAddress = stringValue(contact?.[definition.field] as never).trim();
+    if (!configuredAddress) throw new ApiError(409, `Save the ${definition.label} E-mail Address before testing this route`);
+    emailValue(configuredAddress);
+    const setting = await firstRow("SELECT * FROM system_email_settings WHERE id = 1");
+    return json(await sendTestEmail({
+      request,
+      user: current,
+      recipient,
+      requestId: body.request_id,
+      context: { kind: "contact_route", key: route, label: `${definition.label} route` },
+      sender: formatSystemSender(setting?.sender_name, setting?.sender_email),
+      subject: `Test mail: GNSRL ${definition.label} route`,
+      content: renderTestTemplate(
+        `Dear {full_name},\n\nThis message confirms the saved ${definition.label} routing setup (${configuredAddress}) through the configured GNSRL System Sender.\n\nMembership ID: {membership_id}\nRegistration E-mail: {registration_email}\nMembership start date: {membership_start_date}\nMembership end date: {membership_end_date}\n\nGNSRL Administration`,
+        recipient,
+      ),
+      replyTo: configuredAddress,
+    }));
   }
 
   if (request.method === "PUT" && path === "admin/contact") {

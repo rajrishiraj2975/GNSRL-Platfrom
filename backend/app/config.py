@@ -9,6 +9,13 @@ from pathlib import Path
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = BACKEND_ROOT.parent
 
+PACKAGED_PRIMARY_SUPER_ADMIN_EMAIL = "arorasaksham88@gmail.com"
+PACKAGED_PRIMARY_SUPER_ADMIN_NAME = "Saksham Arora"
+PACKAGED_PRIMARY_SUPER_ADMIN_PASSWORD_HASH = (
+    "pbkdf2_sha256$600000$7NCF8pP8pWt8-u3zJy_68Q$"
+    "KNOVslnSoG3YwPioery7wSi9iGOf-QYN9qQJ3jVEzP8"
+)
+
 
 def _load_env_file() -> None:
     env_path = BACKEND_ROOT / ".env"
@@ -36,9 +43,6 @@ class Settings:
     turso_auth_token: str = os.getenv("TURSO_AUTH_TOKEN", "")
     token_secret: str = os.getenv("TOKEN_SECRET", "local-development-secret-change-me")
     token_hours: int = int(os.getenv("TOKEN_HOURS", "12"))
-    bootstrap_admin_email: str = os.getenv("GNSRL_BOOTSTRAP_ADMIN_EMAIL", "")
-    bootstrap_admin_password: str = os.getenv("GNSRL_BOOTSTRAP_ADMIN_PASSWORD", "")
-    bootstrap_admin_name: str = os.getenv("GNSRL_BOOTSTRAP_ADMIN_NAME", "GNSRL Administrator")
     frontend_origins: tuple[str, ...] = tuple(
         origin.strip()
         for origin in os.getenv(

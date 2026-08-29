@@ -4,60 +4,7 @@ import { isPermissionCode, permissionDefinition } from "@gnsrl/access-control";
 import { bindConfiguredPrimarySuperAdmin, superAdminProtectionStatements } from "./modules/access/superAdminSchema";
 import { backfillPermissionPrerequisites } from "./modules/access/permissionMigration";
 import { insightNewsMigrationStatements } from "./insightNewsSchema";
-const ensureContentColumns = async (client: Client) => {
-  const existing = new Set((await client.execute("PRAGMA table_info(content_entries)")).rows.map((row) => String(row.name)));
-  const columns: Record<string, string> = {
-    content_type: "TEXT NOT NULL DEFAULT ''",
-    interview_format: "TEXT NOT NULL DEFAULT ''",
-    author_name: "TEXT NOT NULL DEFAULT ''",
-    author_role: "TEXT NOT NULL DEFAULT ''",
-    interviewer_name: "TEXT NOT NULL DEFAULT ''",
-    published_at: "TEXT NOT NULL DEFAULT ''",
-    duration_label: "TEXT NOT NULL DEFAULT ''",
-    topic: "TEXT NOT NULL DEFAULT ''",
-    is_featured: "INTEGER NOT NULL DEFAULT 0",
-    display_order: "INTEGER NOT NULL DEFAULT 0",
-    workflow_status: "TEXT NOT NULL DEFAULT 'live'",
-    is_searchable: "INTEGER NOT NULL DEFAULT 1",
-    scheduled_at: "TEXT NOT NULL DEFAULT ''",
-    domains_json: "TEXT NOT NULL DEFAULT '[]'",
-    publication_category_id: "INTEGER",
-    publication_mode: "TEXT NOT NULL DEFAULT 'hosted'",
-    document_url: "TEXT NOT NULL DEFAULT ''",
-    doi: "TEXT NOT NULL DEFAULT ''",
-    journal_title: "TEXT NOT NULL DEFAULT ''",
-    volume: "TEXT NOT NULL DEFAULT ''",
-    issue: "TEXT NOT NULL DEFAULT ''",
-    page_range: "TEXT NOT NULL DEFAULT ''",
-    license_label: "TEXT NOT NULL DEFAULT ''",
-    peer_review_status: "TEXT NOT NULL DEFAULT ''",
-    affiliations: "TEXT NOT NULL DEFAULT ''",
-    keywords_json: "TEXT NOT NULL DEFAULT '[]'",
-    citation_text: "TEXT NOT NULL DEFAULT ''",
-    data_availability: "TEXT NOT NULL DEFAULT ''",
-    ethics_statement: "TEXT NOT NULL DEFAULT ''",
-    author_contributions: "TEXT NOT NULL DEFAULT ''",
-    funding_statement: "TEXT NOT NULL DEFAULT ''",
-    conflict_statement: "TEXT NOT NULL DEFAULT ''",
-    acknowledgements: "TEXT NOT NULL DEFAULT ''",
-    references_html: "TEXT NOT NULL DEFAULT ''",
-    preparation_status: "TEXT NOT NULL DEFAULT 'uploaded'",
-    review_comment: "TEXT NOT NULL DEFAULT ''",
-    news_origin: "TEXT NOT NULL DEFAULT 'gnsrl'",
-    source_name: "TEXT NOT NULL DEFAULT ''",
-    news_source_id: "INTEGER",
-  };
-  for (const [name, definition] of Object.entries(columns)) {
-    if (!existing.has(name)) await client.execute(`ALTER TABLE content_entries ADD COLUMN ${name} ${definition}`);
-  }
-  await client.execute(
-    "CREATE INDEX IF NOT EXISTS idx_content_insight_display ON content_entries(kind, is_published, is_featured, published_at, display_order)",
-  );
-  await client.execute(
-    "CREATE INDEX IF NOT EXISTS idx_content_publication_category ON content_entries(publication_category_id)",
-  );
-};
-
+import { ensureContentColumns } from "./contentMigration";
 const ensureRoleColumns = async (client: Client) => {
   const existing = new Set((await client.execute("PRAGMA table_info(roles)")).rows.map((row) => String(row.name)));
   const columns: Record<string, string> = {
@@ -70,7 +17,6 @@ const ensureRoleColumns = async (client: Client) => {
     if (!existing.has(name)) await client.execute(`ALTER TABLE roles ADD COLUMN ${name} ${definition}`);
   }
 };
-
 const ensureAdminWorkflowColumns = async (client: Client) => {
   const definitions: Record<string, Record<string, string>> = {
     membership_requests: {
@@ -91,7 +37,6 @@ const ensureAdminWorkflowColumns = async (client: Client) => {
     }
   }
 };
-
 const ensureAdminIdentityColumns = async (client: Client) => {
   const existing = new Set((await client.execute("PRAGMA table_info(admin_users)")).rows.map((row) => String(row.name)));
   const columns: Record<string, string> = {
@@ -364,7 +309,7 @@ const migrateLegacyRolePermissions = async (client: Client) => {
   }
 };
 
-const migrations: NumberedMigration[] = [
+export const migrations: NumberedMigration[] = [
   {
     id: "0001",
     name: "legacy-operational-compatibility",
@@ -414,6 +359,61 @@ const migrations: NumberedMigration[] = [
     statements: ["DELETE FROM content_placements WHERE surface = 'insights.explore'"],
   },
   { id: "0008", name: "insight-news-origins-and-source-review", run: ensureContentColumns, statements: insightNewsMigrationStatements },
+  {
+    id: "0009",
+    name: "encrypted-email-delivery-provider-settings",
+    statements: [
+      `CREATE TABLE IF NOT EXISTS email_delivery_settings (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        provider TEXT NOT NULL DEFAULT 'resend' CHECK (provider IN (
+          'resend', 'gmail', 'google_workspace', 'microsoft365', 'outlook', 'custom_smtp'
+        )),
+        smtp_host TEXT NOT NULL DEFAULT '',
+        smtp_port INTEGER NOT NULL DEFAULT 587 CHECK (smtp_port BETWEEN 1 AND 65535),
+        smtp_security TEXT NOT NULL DEFAULT 'starttls' CHECK (smtp_security IN ('tls', 'starttls')),
+        smtp_username TEXT NOT NULL DEFAULT '',
+        encrypted_credential TEXT NOT NULL DEFAULT '',
+        verification_status TEXT NOT NULL DEFAULT 'unverified' CHECK (verification_status IN ('unverified', 'verified', 'failed')),
+        verified_at TEXT NOT NULL DEFAULT '',
+        verification_error TEXT NOT NULL DEFAULT '',
+        updated_by INTEGER REFERENCES admin_users(id),
+        updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+      )`,
+      "INSERT OR IGNORE INTO email_delivery_settings(id) VALUES (1)",
+    ],
+  },
+  {
+    id: "0010",
+    name: "verified-active-email-delivery-provider",
+    statements: [
+      "ALTER TABLE email_delivery_settings ADD COLUMN candidate_fingerprint TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE email_delivery_settings ADD COLUMN verification_token TEXT NOT NULL DEFAULT ''",
+      `CREATE TABLE IF NOT EXISTS email_delivery_active_settings (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        provider TEXT NOT NULL CHECK (provider IN (
+          'resend', 'gmail', 'google_workspace', 'microsoft365', 'outlook', 'custom_smtp'
+        )),
+        smtp_host TEXT NOT NULL,
+        smtp_port INTEGER NOT NULL CHECK (smtp_port BETWEEN 1 AND 65535),
+        smtp_security TEXT NOT NULL CHECK (smtp_security IN ('tls', 'starttls')),
+        smtp_username TEXT NOT NULL,
+        encrypted_credential TEXT NOT NULL CHECK (TRIM(encrypted_credential) != ''),
+        active_fingerprint TEXT NOT NULL,
+        candidate_updated_at TEXT NOT NULL,
+        activated_by INTEGER REFERENCES admin_users(id),
+        activated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+      )`,
+      `INSERT OR IGNORE INTO email_delivery_active_settings(
+        id, provider, smtp_host, smtp_port, smtp_security, smtp_username,
+        encrypted_credential, active_fingerprint, candidate_updated_at, activated_by
+      ) SELECT 1, provider, smtp_host, smtp_port, smtp_security, smtp_username,
+        encrypted_credential, candidate_fingerprint, updated_at, updated_by
+        FROM email_delivery_settings WHERE id = 1 AND verification_status = 'verified'
+          AND TRIM(encrypted_credential) != ''`,
+    ],
+  },
+  { id: "0011", name: "provider-accepted-email-delivery-evidence", statements: ["ALTER TABLE email_delivery_logs ADD COLUMN accepted_at TEXT", "ALTER TABLE email_delivery_logs ADD COLUMN provider_message_id TEXT NOT NULL DEFAULT ''", "UPDATE email_delivery_logs SET status = 'accepted', accepted_at = COALESCE(accepted_at, sent_at) WHERE status = 'sent'"] },
+  { id: "0012", name: "ordered-library-authors-and-affiliations", run: ensureContentColumns },
 ];
 
 /**

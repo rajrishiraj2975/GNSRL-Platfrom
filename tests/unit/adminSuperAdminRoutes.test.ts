@@ -255,6 +255,16 @@ describe("Super Admin access routes", () => {
     const mutation = mocks.executeAuditedMutation.mock.calls[0][0];
     expect(mutation.statements[0].args[0]).toBe("new-password-hash");
     expect(mutation.statements[1].sql).toContain("admin_sessions");
+    expect(mutation.outbox).toHaveLength(1);
+    expect(mutation.outbox[0].payload).toMatchObject({
+      messageType: "admin_password_changed",
+      recipient: "primary@example.org",
+      values: {
+        full_name: "Primary Owner",
+        session_status: expect.stringContaining("sessions were ended"),
+        admin_login_url: "http://localhost/admin",
+      },
+    });
   });
 
   test("Primary SA can add a globally unique Secondary login E-mail without changing communications or ending sessions", async () => {

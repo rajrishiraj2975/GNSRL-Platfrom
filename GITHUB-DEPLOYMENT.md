@@ -1,9 +1,9 @@
 # GitHub and Vercel deployment
 
-This v3.5.1 folder is prepared for a private GitHub repository and deployment
-through Vercel's Git integration. It contains source and production assets only.
-Local secrets, databases, uploads, dependencies, caches and build output are
-excluded.
+This v3.5.2 folder is prepared for a private GitHub repository and deployment
+through Vercel's Git integration. Runtime source and production assets are separated
+from the local-to-Turso transfer bundle. Local secrets, database snapshots, source
+uploads, dependencies, caches and build output are excluded by Git/Vercel rules.
 
 ## 1. Create the GitHub repository
 
@@ -48,7 +48,7 @@ sender identity and secrets; it must never send live member or Audit E-mails.
 ## 4. Verify Preview
 
 1. Confirm the GitHub **Validate** check passed.
-2. Confirm `/api/health` reports version `3.5.1` and a connected, initialized
+2. Confirm `/api/health` reports version `3.5.2` and a connected, initialized
    database.
 3. Test Website, Membership, Library and Insights public routes.
 4. Test Admin login, direct Admin URLs, permissions and a non-destructive save.

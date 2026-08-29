@@ -12,15 +12,21 @@ export const adminOnboardingMailFlowIds = [
   "admin_role_access_confirmation",
 ] as const;
 
+export const adminSecurityMailFlowIds = [
+  "admin_password_reset",
+  "admin_password_changed",
+] as const;
+
 export type ConfigurableMailFlowId = typeof configurableMailFlowIds[number];
 export type AdminOnboardingMailFlowId = typeof adminOnboardingMailFlowIds[number];
-export type StandardMailFlowId = ConfigurableMailFlowId | AdminOnboardingMailFlowId;
+export type AdminSecurityMailFlowId = typeof adminSecurityMailFlowIds[number];
+export type StandardMailFlowId = ConfigurableMailFlowId | AdminOnboardingMailFlowId | AdminSecurityMailFlowId;
 
 export interface StandardMailFlowDefinition {
   readonly id: StandardMailFlowId;
   readonly name: string;
   readonly trigger: string;
-  readonly category: "enquiry" | "membership" | "admin_access";
+  readonly category: "enquiry" | "membership" | "admin_access" | "admin_security";
   readonly control: "sa_configurable" | "mandatory_automatic";
   readonly supportsSchedule: boolean;
   readonly requiredVariables: readonly string[];
@@ -135,6 +141,26 @@ export const standardMailFlows: readonly StandardMailFlowDefinition[] = Object.f
       "admin_login_url",
       "support_email",
     ],
+    optionalVariables: [],
+  }),
+  define({
+    id: "admin_password_reset",
+    name: "Admin Password Reset",
+    trigger: "An administrator requests secure password recovery",
+    category: "admin_security",
+    control: "mandatory_automatic",
+    supportsSchedule: false,
+    requiredVariables: ["full_name", "password_reset_url", "link_expiry"],
+    optionalVariables: [],
+  }),
+  define({
+    id: "admin_password_changed",
+    name: "Admin Password Changed",
+    trigger: "An existing administrator password is successfully replaced",
+    category: "admin_security",
+    control: "mandatory_automatic",
+    supportsSchedule: false,
+    requiredVariables: ["full_name", "password_changed_at", "session_status", "admin_login_url", "support_email"],
     optionalVariables: [],
   }),
 ]);

@@ -1,6 +1,6 @@
 {
   "name": "gnsrl-web-platform",
-  "version": "3.5.1",
+  "version": "3.5.2",
   "private": true,
   "packageManager": "npm@10.9.2",
   "workspaces": [
@@ -36,25 +36,30 @@
     "check:lines": "node scripts/check-line-count.mjs",
     "check:assets": "node scripts/check-assets.mjs",
     "check:routes": "node scripts/check-routes.mjs",
-    "check:backend": "python3 -m compileall -q backend/app",
+    "check:backend": "python3 -m compileall -q backend/app && python3 -m unittest backend.tests.test_email_delivery_semantics",
     "check:quick": "npm run lint && npm run typecheck && npm run test && npm run check:workspaces && npm run check:architecture && npm run check:lines && npm run check:assets && npm run check:backend",
     "check": "npm run check:quick && npm run build"
   },
   "dependencies": {
-    "@gnsrl/access-control": "workspace:*",
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource-variable/manrope": "^5.3.0",
+    "@gnsrl/access-control": "workspace:*",
     "@libsql/client": "^0.17.4",
     "@vercel/blob": "^2.8.0",
     "jszip": "^3.10.1",
     "lucide-react": "^0.468.0",
     "mammoth": "^1.11.0",
     "next": "16.2.12",
+    "nodemailer": "^9.0.6",
+    "pdfkit": "^0.20.1",
     "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react-dom": "19.2.8",
+    "sharp": "0.35.0"
   },
   "devDependencies": {
     "@types/node": "22.19.19",
+    "@types/nodemailer": "^7.0.4",
+    "@types/pdfkit": "^0.17.6",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "6.0.2",

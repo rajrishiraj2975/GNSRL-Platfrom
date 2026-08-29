@@ -112,6 +112,10 @@ describe("managed-content save boundary", () => {
       category_id: 1,
       publication_mode: "hosted",
       document_url: "/uploads/library.docx",
+      publication_authors: [
+        { id: "member-11", source: "member", member_id: 11, name: "Dr One", affiliation: "GNSRL" },
+        { id: "external-1", source: "external", member_id: null, name: "Dr Two", affiliation: "Example University" },
+      ],
       content: '<table style="font-family:Calibri"><tbody><tr><td style="color:red">Evidence</td></tr></tbody></table>',
     });
     const interview = contentValues({
@@ -128,8 +132,37 @@ describe("managed-content save boundary", () => {
     expect(program.documentUrl).toBe("/uploads/program.docx");
     expect(publication.content).toBe("<table><tbody><tr><td>Evidence</td></tr></tbody></table>");
     expect(publication.documentUrl).toBe("/uploads/library.docx");
+    expect(publication.authors).toEqual([
+      { id: "member-11", source: "member", member_id: 11, name: "Dr One", affiliation: "GNSRL" },
+      { id: "external-1", source: "external", member_id: null, name: "Dr Two", affiliation: "Example University" },
+    ]);
+    expect(publication.authorName).toBe("Dr One; Dr Two");
+    expect(publication.affiliations).toBe("Dr One: GNSRL\nDr Two: Example University");
+    expect(publication.referencesHtml).toBe("");
     expect(interview.content).toBe("<h2>What matters?</h2><p>Trust.</p>");
     expect(interview.documentUrl).toBe("/uploads/interview.docx");
+  });
+
+  test("requires an affiliation for every Library author and rejects a duplicate member", () => {
+    const base = {
+      kind: "publication",
+      header: "Author validation",
+      category_id: 1,
+      publication_mode: "hosted",
+      document_url: "/uploads/library.docx",
+      content: "<p>Body</p>",
+    };
+    expect(() => contentValues({
+      ...base,
+      publication_authors: [{ id: "one", source: "external", name: "Dr One", affiliation: "" }],
+    })).toThrow("Author 1 affiliation");
+    expect(() => contentValues({
+      ...base,
+      publication_authors: [
+        { id: "one", source: "member", member_id: 7, name: "Dr One", affiliation: "GNSRL" },
+        { id: "two", source: "member", member_id: 7, name: "Dr One", affiliation: "GNSRL" },
+      ],
+    })).toThrow("same GNSRL member");
   });
 });
 
@@ -162,5 +195,13 @@ describe("DOCX scholarly content extraction", () => {
   test("groups a converted image and caption into one figure", () => {
     expect(groupImportedFigures('<img src="/uploads/figure-1.png"><figcaption>Figure 1</figcaption>'))
       .toBe('<figure><img src="/uploads/figure-1.png"><figcaption>Figure 1</figcaption></figure>');
+  });
+
+  test("leaves every absent scholarly section empty instead of generating content", () => {
+    const result = extractScholarlySections("<h1>A record without references</h1><p>Dr One</p><h2>Methods</h2><p>Method text.</p>");
+
+    expect(result.abstractHtml).toBe("");
+    expect(result.keywords).toEqual([]);
+    expect(result.referencesHtml).toBe("");
   });
 });

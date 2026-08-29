@@ -2,6 +2,7 @@ import { handleAdminContentRoutes } from "../../../backend/vercel/adminContentRo
 import { handleAdminContentPlacementRoutes } from "../../../backend/vercel/adminContentPlacementRoutes";
 import { handleAdminAuditRoutes } from "../../../backend/vercel/adminAuditRoutes";
 import { handleAdminEmailRoutes } from "../../../backend/vercel/adminEmailRoutes";
+import { handleAdminEmailDeliveryRoutes } from "../../../backend/vercel/adminEmailDeliveryRoutes";
 import { handleAdminMembershipRoutes } from "../../../backend/vercel/adminMembershipRoutes";
 import { handleAdminRenewalRoutes } from "../../../backend/vercel/adminRenewalRoutes";
 import { handleAdminSettingsRoutes } from "../../../backend/vercel/adminSettingsRoutes";
@@ -34,6 +35,13 @@ class RollbackResponse extends Error {
   }
 }
 
+const immediateEmailProviderPath = (path: string) => [
+  /^admin\/email-settings\/test$/,
+  /^admin\/email-messages\/\d+\/test$/,
+  /^admin\/contact\/test-email$/,
+  /^admin\/email-delivery-settings\/verify$/,
+].some((pattern) => pattern.test(path));
+
 const dispatch = async (request: Request, context: RouteContext) => {
   let path = "";
   try {
@@ -55,11 +63,11 @@ const dispatch = async (request: Request, context: RouteContext) => {
       }
       return json({
         status: connected && initialized ? "ok" : "degraded",
-        version: "3.5.1",
+        version: "3.5.2",
         build: {
           name: "GNSRL Website",
-          release: "v3.5.1",
-          date: "2026-08-26",
+          release: "v3.5.2",
+          date: "2026-08-29",
           target: "Vercel",
         },
         database: {
@@ -88,6 +96,7 @@ const dispatch = async (request: Request, context: RouteContext) => {
       handleAdminContentRoutes,
       handleAdminContentPlacementRoutes,
       handleAdminInsightNewsRoutes,
+      handleAdminEmailDeliveryRoutes,
       handleAdminEmailRoutes,
       handleAdminMembershipRoutes,
       handleAdminRenewalRoutes,
@@ -108,6 +117,9 @@ const dispatch = async (request: Request, context: RouteContext) => {
       return missing;
     };
     if (path.startsWith("admin/") && ["POST", "PUT", "PATCH", "DELETE"].includes(request.method)) {
+      // Provider calls stay outside the request-wide transaction. Test delivery
+      // commits Audit + outbox first; verification commits its result afterward.
+      if (immediateEmailProviderPath(path)) return await handleRoute();
       return await withDatabaseTransaction(async () => {
         const auditUser = requiresCentralMutationAudit(request.method, path)
           ? await authorize(request)

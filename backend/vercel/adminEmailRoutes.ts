@@ -1,9 +1,10 @@
 import { execute, firstRow, rows, stringValue } from "./database";
-import { ApiError, booleanValue, emailValue, integerValue, json, readJson, requiredString } from "./http";
+import { ApiError, booleanValue, emailValue, integerValue, json, optionalString, readJson, requiredString } from "./http";
 import { authorizePermission, requirePermission } from "./security";
 import { processEmailDeliveries, processEmailOutbox, queueEmailWorkflow } from "./emailOutbox";
 import {
   adminOnboardingMailFlowIds,
+  adminSecurityMailFlowIds,
   configurableMailFlowIds,
   mailFlowById,
   missingRequiredTemplateVariables,
@@ -11,8 +12,9 @@ import {
   type StandardMailFlowId,
 } from "./modules/membership/mailFlowCatalog";
 import { executeAuditedMutation } from "./transactionalEvents";
+import { formatSystemSender, renderTestTemplate, resolveEmailTestRecipient, sendTestEmail } from "./emailTestService";
 
-const purposeKeys = [...configurableMailFlowIds, ...adminOnboardingMailFlowIds];
+const purposeKeys = [...configurableMailFlowIds, ...adminOnboardingMailFlowIds, ...adminSecurityMailFlowIds];
 const fixedEmailPurposes = Object.fromEntries(
   purposeKeys.map((key) => [key, mailFlowById[key].name]),
 ) as Record<StandardMailFlowId, string>;
@@ -29,6 +31,7 @@ export const emailMessageView = (row: Record<string, unknown>) => ({
   id: Number(row.id ?? 0), message_type: stringValue(row.message_type as never),
   name: stringValue(row.name as never), subject: stringValue(row.subject as never),
   content: stringValue(row.content as never), sender_email: stringValue(row.sender_email as never),
+  resolved_sender_email: stringValue(row.resolved_sender_email as never) || stringValue(row.sender_email as never),
   delay_minutes: Number(row.delay_minutes ?? 0), is_active: Boolean(Number(row.is_active ?? 0)),
   renewal_notice_days: Number(row.renewal_notice_days ?? 30),
   renewal_frequency_days: Number(row.renewal_frequency_days ?? 3),
@@ -60,7 +63,9 @@ const messagePayload = async (request: Request) => {
     subject,
     content,
     senderEmail: body.sender_email ? emailValue(body.sender_email) : "",
-    delayMinutes: messageType === "membership_renewal" ? 0 : integerValue(body.delay_minutes, "Delay in minutes", 0, 600, 0),
+    delayMinutes: messageType === "membership_renewal" || flow.control === "mandatory_automatic"
+      ? 0
+      : integerValue(body.delay_minutes, "Delay in minutes", 0, 600, 0),
     renewalNoticeDays,
     renewalFrequencyDays,
     isActive: control.isActive,
@@ -71,8 +76,8 @@ const messagePayload = async (request: Request) => {
 export const processDueEmailDeliveries = async () => {
   await processMembershipRenewalReminders();
   const materialized = await processEmailOutbox();
-  const sent = await processEmailDeliveries();
-  return { materialized, sent };
+  const accepted = await processEmailDeliveries();
+  return { materialized, accepted };
 };
 
 const processMembershipRenewalReminders = async () => {
@@ -119,6 +124,52 @@ export const deliverConfiguredMessage = async (messageType: string, recipient: s
 };
 
 export const handleAdminEmailRoutes = async (request: Request, path: string) => {
+  if (request.method === "GET" && path === "admin/email-test-sender") {
+    await authorizePermission(request, "notifications.email.test_send");
+    const setting = await firstRow("SELECT sender_name, sender_email FROM system_email_settings WHERE id = 1");
+    const senderName = stringValue(setting?.sender_name) || "GNSRL";
+    const senderEmail = stringValue(setting?.sender_email);
+    return json({
+      sender_name: senderName,
+      sender_email: senderEmail,
+      formatted_sender: formatSystemSender(senderName, senderEmail),
+    });
+  }
+
+  if (request.method === "GET" && path === "admin/email-test-recipients") {
+    await authorizePermission(request, "notifications.email.test_send");
+    const url = new URL(request.url);
+    const query = optionalString(url.searchParams.get("q"), 100).trim().toLowerCase();
+    const rawLimit = url.searchParams.get("limit");
+    const rawOffset = url.searchParams.get("offset");
+    const limit = integerValue(rawLimit === null ? undefined : Number(rawLimit), "Result limit", 1, 50, 20);
+    const offset = integerValue(rawOffset === null ? undefined : Number(rawOffset), "Result offset", 0, 10_000, 0);
+    const pattern = `%${query.replaceAll("\\", "\\\\").replaceAll("%", "\\%").replaceAll("_", "\\_")}%`;
+    const values = await rows(
+      `SELECT id, full_name, membership_id, email FROM members
+       WHERE is_deleted = 0 AND is_active = 1 AND date(end_date) >= date('now')
+       AND TRIM(email) != '' AND email LIKE '%_@_%._%'
+       AND (? = '' OR LOWER(COALESCE(full_name, '')) LIKE ? ESCAPE '\\'
+         OR LOWER(COALESCE(membership_id, '')) LIKE ? ESCAPE '\\'
+         OR LOWER(email) LIKE ? ESCAPE '\\')
+       ORDER BY LOWER(COALESCE(full_name, '')), id LIMIT ? OFFSET ?`,
+      [query, pattern, pattern, pattern, limit + 1, offset],
+    );
+    const valid = values.filter((member) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(stringValue(member.email)));
+    return json({
+      items: valid.slice(0, limit).map((member) => ({
+        id: Number(member.id),
+        full_name: stringValue(member.full_name),
+        membership_id: stringValue(member.membership_id),
+        email: stringValue(member.email).trim().toLowerCase(),
+        status: "active",
+      })),
+      limit,
+      offset,
+      has_more: valid.length > limit,
+    });
+  }
+
   if (request.method === "GET" && path === "admin/email-message-purposes") {
     await authorizePermission(request, "notifications.email.view");
     const purposes = await rows(
@@ -134,11 +185,16 @@ export const handleAdminEmailRoutes = async (request: Request, path: string) => 
   if (request.method === "GET" && path === "admin/email-messages") {
     await authorizePermission(request, "notifications.email.view");
     const messages = await rows(
-      `SELECT * FROM email_message_templates WHERE message_type IN (${purposePlaceholders})
+      `SELECT templates.*,
+        COALESCE(NULLIF(TRIM(settings.sender_email), ''), templates.sender_email) AS resolved_sender_email
+        FROM email_message_templates AS templates
+        LEFT JOIN system_email_settings AS settings ON settings.id = 1
+        WHERE templates.message_type IN (${purposePlaceholders})
         ORDER BY CASE message_type WHEN 'general' THEN 1 WHEN 'membership_approved' THEN 2
         WHEN 'membership_rejected' THEN 3 WHEN 'membership_renewal' THEN 4
         WHEN 'membership_deactivated' THEN 5 WHEN 'membership_renewal_completed' THEN 6
-        WHEN 'admin_access_invitation' THEN 7 WHEN 'admin_role_access_confirmation' THEN 8 ELSE 99 END`,
+        WHEN 'admin_access_invitation' THEN 7 WHEN 'admin_role_access_confirmation' THEN 8
+        WHEN 'admin_password_reset' THEN 9 WHEN 'admin_password_changed' THEN 10 ELSE 99 END`,
       purposeKeys,
     );
     return json(messages.map(emailMessageView));
@@ -156,6 +212,38 @@ export const handleAdminEmailRoutes = async (request: Request, path: string) => 
     );
     return json(emailMessageView((await firstRow("SELECT * FROM email_message_templates WHERE id = ?", [Number(created.lastInsertRowid)]))!), 201);
   }
+  const testMatch = path.match(/^admin\/email-messages\/(\d+)\/test$/);
+  if (request.method === "POST" && testMatch) {
+    const current = await authorizePermission(request, "notifications.email.test_send");
+    const body = await readJson(request);
+    const recipient = await resolveEmailTestRecipient(body.member_id);
+    const template = await firstRow(
+      `SELECT templates.*, settings.sender_name AS system_sender_name,
+        settings.sender_email AS system_sender, settings.reply_to_email AS system_reply_to
+       FROM email_message_templates AS templates
+       LEFT JOIN system_email_settings AS settings ON settings.id = 1
+       WHERE templates.id = ?`,
+      [Number(testMatch[1])],
+    );
+    if (!template || !purposeKeys.includes(stringValue(template.message_type) as StandardMailFlowId)) {
+      throw new ApiError(404, "Fixed E-mail message not found");
+    }
+    const senderEmail = stringValue(template.system_sender) || stringValue(template.sender_email);
+    const label = fixedEmailPurposes[stringValue(template.message_type) as StandardMailFlowId];
+    return json(await sendTestEmail({
+      request,
+      user: current,
+      recipient,
+      requestId: body.request_id,
+      context: { kind: "message_template", key: String(template.id), label },
+      sender: formatSystemSender(template.system_sender_name, senderEmail),
+      subject: `Test mail: ${renderTestTemplate(stringValue(template.subject), recipient)}`,
+      content: renderTestTemplate(stringValue(template.content), recipient),
+      templateId: Number(template.id),
+      replyTo: stringValue(template.system_reply_to),
+    }));
+  }
+
   const match = path.match(/^admin\/email-messages\/(\d+)$/);
   if (request.method === "PUT" && match) {
     const current = await authorizePermission(request, "notifications.template.edit");
@@ -185,19 +273,49 @@ export const handleAdminEmailRoutes = async (request: Request, path: string) => 
   if (request.method === "GET" && path === "admin/email-settings") {
     await authorizePermission(request, "notifications.sender.configure");
     const setting = await firstRow("SELECT * FROM system_email_settings WHERE id = 1");
+    const senderEmail = stringValue(setting?.sender_email);
     return json({
       sender_name: stringValue(setting?.sender_name) || "GNSRL",
-      sender_email: stringValue(setting?.sender_email),
+      sender_email: senderEmail,
+      sender_email_locked: Boolean(senderEmail.trim()),
       reply_to_email: stringValue(setting?.reply_to_email),
       updated_at: stringValue(setting?.updated_at),
     });
+  }
+
+  if (request.method === "POST" && path === "admin/email-settings/test") {
+    const current = await authorizePermission(request, "notifications.email.test_send");
+    requirePermission(current, "notifications.sender.configure");
+    const body = await readJson(request);
+    const recipient = await resolveEmailTestRecipient(body.member_id);
+    const setting = await firstRow("SELECT * FROM system_email_settings WHERE id = 1");
+    return json(await sendTestEmail({
+      request,
+      user: current,
+      recipient,
+      requestId: body.request_id,
+      context: { kind: "system_sender", key: "system", label: "System Sender" },
+      sender: formatSystemSender(setting?.sender_name, setting?.sender_email),
+      subject: "Test mail: GNSRL System Sender",
+      content: renderTestTemplate(
+        `Dear {full_name},\n\nThis message confirms that the saved GNSRL System Sender can reach your registered mailbox through the configured delivery provider.\n\nMembership ID: {membership_id}\nRegistration E-mail: {registration_email}\nMembership start date: {membership_start_date}\nMembership end date: {membership_end_date}\n\nGNSRL Administration`,
+        recipient,
+      ),
+      replyTo: stringValue(setting?.reply_to_email),
+    }));
   }
 
   if (request.method === "PUT" && path === "admin/email-settings") {
     const current = await authorizePermission(request, "notifications.sender.configure");
     const body = await readJson(request);
     const senderName = requiredString(body.sender_name, "Sender name", 2, 120);
-    const senderEmail = emailValue(body.sender_email);
+    const requestedSenderEmail = emailValue(body.sender_email);
+    const existing = await firstRow("SELECT sender_email FROM system_email_settings WHERE id = 1");
+    const lockedSenderEmail = stringValue(existing?.sender_email).trim();
+    if (lockedSenderEmail && lockedSenderEmail.toLowerCase() !== requestedSenderEmail.toLowerCase()) {
+      throw new ApiError(409, "The verified System Sender E-mail is locked and cannot be replaced");
+    }
+    const senderEmail = lockedSenderEmail || requestedSenderEmail;
     const replyTo = body.reply_to_email ? emailValue(body.reply_to_email) : "";
     await executeAuditedMutation({
       statements: [{
@@ -215,7 +333,7 @@ export const handleAdminEmailRoutes = async (request: Request, path: string) => 
         path,
       },
     });
-    return json({ sender_name: senderName, sender_email: senderEmail, reply_to_email: replyTo });
+    return json({ sender_name: senderName, sender_email: senderEmail, sender_email_locked: true, reply_to_email: replyTo });
   }
   return undefined;
 };

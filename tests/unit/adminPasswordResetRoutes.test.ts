@@ -62,7 +62,7 @@ describe("Admin password recovery", () => {
     ]));
   });
 
-  test("claims the token before changing the password and writes session termination plus Audit in one batch", async () => {
+  test("claims the token before changing the password and writes session termination, Audit and notification in one batch", async () => {
     mockedFirstRow.mockResolvedValueOnce(reset as never);
     mockedBatch.mockResolvedValueOnce([{ rowsAffected: 1 }] as never);
 
@@ -73,12 +73,17 @@ describe("Admin password recovery", () => {
 
     expect(response?.status).toBe(200);
     const statements = statementsFromBatch();
-    expect(statements).toHaveLength(4);
+    expect(statements).toHaveLength(5);
     expect(statements[0].sql).toContain("status = 'completed'");
     expect(statements[0].sql).toContain("status = 'requested'");
     expect(statements[1].sql).toContain("UPDATE admin_users SET password_hash = ?, force_password_change = 0");
     expect(statements[2].sql).toContain("UPDATE admin_sessions SET ended_at");
     expect(statements[3].sql).toContain("INSERT INTO admin_audit_logs");
+    expect(statements[4].sql).toContain("INSERT OR IGNORE INTO outbox_events");
+    expect(JSON.parse(String(statements[4].args?.[4]))).toMatchObject({
+      messageType: "admin_password_changed",
+      recipient: user.username,
+    });
     const marker = statements[0].args?.[0];
     expect(String(marker)).toMatch(/^accepted:[a-f0-9]{32}$/);
     expect(statements.slice(1).every((statement) => statement.args?.includes(marker))).toBe(true);

@@ -2,9 +2,7 @@ import type { Client, InStatement } from "@libsql/client/web";
 
 /** One-time deployment binding; later Primary changes are protected by the triggers below. */
 export const bindConfiguredPrimarySuperAdmin = async (client: Client) => {
-  const configuredEmail = (process.env.GNSRL_PRIMARY_SUPER_ADMIN_EMAIL
-    || process.env.GNSRL_BOOTSTRAP_ADMIN_EMAIL
-    || "").trim().toLowerCase();
+  const configuredEmail = (process.env.GNSRL_PRIMARY_SUPER_ADMIN_EMAIL || "").trim().toLowerCase();
   if (!configuredEmail) return;
   const candidate = (await client.execute({
     sql: "SELECT id, sa_slot FROM admin_users WHERE LOWER(username) = LOWER(?) OR LOWER(secondary_email) = LOWER(?) LIMIT 1",

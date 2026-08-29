@@ -142,6 +142,9 @@ describe("legacy Admin API stable permission contracts", () => {
   });
 
   test("Library category and all-content reads cannot bypass view permissions", async () => {
+    await handleAdminContentRoutes(get("admin/library-author-members?q=research"), "admin/library-author-members");
+    expect(mocks.authorizePermission).toHaveBeenLastCalledWith(expect.any(Request), "content.library.create_edit");
+
     await handleAdminContentRoutes(get("admin/publication-categories"), "admin/publication-categories");
     expect(mocks.authorizePermission).toHaveBeenLastCalledWith(expect.any(Request), "content.library.view");
 

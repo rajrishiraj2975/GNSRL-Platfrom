@@ -99,6 +99,7 @@ export const operationalSchema = [
     license_label TEXT NOT NULL DEFAULT '',
     peer_review_status TEXT NOT NULL DEFAULT '',
     affiliations TEXT NOT NULL DEFAULT '',
+    authors_json TEXT NOT NULL DEFAULT '[]',
     keywords_json TEXT NOT NULL DEFAULT '[]',
     citation_text TEXT NOT NULL DEFAULT '',
     data_availability TEXT NOT NULL DEFAULT '',

@@ -24,6 +24,7 @@ export type InsightEntry = {
   is_featured: boolean;
   display_order: number;
   is_published?: boolean;
+  download_url?: string;
 };
 
 export const defaultInsights: InsightEntry[] = [

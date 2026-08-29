@@ -13,34 +13,42 @@ const seededHash = (password: string) => {
   return `pbkdf2_sha256$600000$${salt.toString("base64url")}$${digest.toString("base64url")}`;
 };
 
-const seedBootstrapAdmin = async (client: Client) => {
-  const email = process.env.GNSRL_BOOTSTRAP_ADMIN_EMAIL?.trim().toLowerCase();
-  const password = process.env.GNSRL_BOOTSTRAP_ADMIN_PASSWORD;
-  if (!email && !password) return;
-  if (!email || !password) throw new Error("Both GNSRL bootstrap administrator variables must be configured together.");
-  if (password.length < 16) throw new Error("The GNSRL bootstrap administrator password must be at least 16 characters.");
+export const PACKAGED_PRIMARY_SUPER_ADMIN_EMAIL = "arorasaksham88@gmail.com";
+export const PACKAGED_PRIMARY_SUPER_ADMIN_NAME = "Saksham Arora";
 
-  const name = process.env.GNSRL_BOOTSTRAP_ADMIN_NAME?.trim() || "GNSRL Administrator";
+// One-way hash of the owner-approved initial credential. A fresh deployment
+// permits this protected Primary SA to sign in only so the mandatory password
+// change can be completed. Existing Primary-SA credentials are never reset.
+const packagedPrimarySuperAdminPasswordHash = "pbkdf2_sha256$600000$7NCF8pP8pWt8-u3zJy_68Q$KNOVslnSoG3YwPioery7wSi9iGOf-QYN9qQJ3jVEzP8";
+
+const seedBootstrapAdmin = async (client: Client) => {
   const primary = (await client.execute("SELECT id, username, secondary_email FROM admin_users WHERE sa_slot = 'primary' LIMIT 1")).rows[0];
-  if (primary) return; // Bootstrap configuration never appoints or replaces the protected slots after initial binding.
+  if (primary) return; // Never reset an established Primary identity or password.
+  const email = PACKAGED_PRIMARY_SUPER_ADMIN_EMAIL;
+  const name = PACKAGED_PRIMARY_SUPER_ADMIN_NAME;
   const existing = (await client.execute({
-    sql: "SELECT id FROM admin_users WHERE LOWER(username) = LOWER(?) OR LOWER(secondary_email) = LOWER(?)",
+    sql: "SELECT id, username, secondary_email FROM admin_users WHERE LOWER(username) = LOWER(?) OR LOWER(secondary_email) = LOWER(?)",
     args: [email, email],
   })).rows[0];
   if (!existing) await client.execute({
     sql: `INSERT INTO admin_users(
-      username, full_name, display_name, password_hash, is_active, is_super_admin, sa_slot, force_password_change
-    ) VALUES (?, ?, ?, ?, 1, 1, 'primary', 1)`,
-    args: [email, name, name, seededHash(password)],
+      username, full_name, display_name, password_hash, is_active, is_super_admin, sa_slot,
+      force_password_change, invitation_status, primary_email_verified
+    ) VALUES (?, ?, ?, ?, 1, 1, 'primary', 1, 'active', 1)`,
+    args: [email, name, name, packagedPrimarySuperAdminPasswordHash],
   });
   const bootstrapUser = existing ?? (await client.execute({
-    sql: "SELECT id FROM admin_users WHERE LOWER(username) = LOWER(?)",
+    sql: "SELECT id, username, secondary_email FROM admin_users WHERE LOWER(username) = LOWER(?)",
     args: [email],
   })).rows[0];
   if (!bootstrapUser) throw new Error("The bootstrap Primary Super Admin could not be bound.");
+  const currentUsername = String(bootstrapUser.username ?? "").trim().toLowerCase();
+  const secondaryEmail = currentUsername && currentUsername !== email ? currentUsername : String(bootstrapUser.secondary_email ?? "");
   await client.execute({
-    sql: "UPDATE admin_users SET is_active = 1, is_super_admin = 1, sa_slot = 'primary', force_password_change = 1 WHERE id = ?",
-    args: [Number(bootstrapUser.id)],
+    sql: `UPDATE admin_users SET username = ?, secondary_email = ?, full_name = ?, display_name = ?,
+      password_hash = ?, is_active = 1, is_super_admin = 1, sa_slot = 'primary',
+      force_password_change = 1, invitation_status = 'active', primary_email_verified = 1 WHERE id = ?`,
+    args: [email, secondaryEmail, name, name, packagedPrimarySuperAdminPasswordHash, Number(bootstrapUser.id)],
   });
   await client.execute({
     sql: "INSERT OR IGNORE INTO user_roles(user_id, role_id) SELECT users.id, roles.id FROM admin_users AS users CROSS JOIN roles WHERE users.sa_slot = 'primary' AND roles.name = 'Master Admin' AND roles.is_deleted = 0",
@@ -80,8 +88,9 @@ export const seedDefaults = async (client: Client) => {
     ["membership_renewal_completed", "Renewal Completed", "Sent after a membership renewal and payment record are completed."],
     ["admin_access_invitation", "Admin Access Invitation", "Mandatory password-setup invitation sent when approved Admin access is assigned."],
     ["admin_role_access_confirmation", "Admin Role & Access Confirmation", "Mandatory summary sent after Admin password setup or an access change."],
-    ["audit_archive", "Audit Deletion Archive", "Mandatory archive sent to every Super Admin before Audit records are deleted."],
+    ["audit_archive", "Audit Deletion Archive", "Mandatory archive notification queued for every Super Admin before Audit records are deleted."],
     ["admin_password_reset", "Admin Password Reset", "Secure password-reset link sent after an administrator requests recovery."],
+    ["admin_password_changed", "Admin Password Changed", "Mandatory security notice sent after an existing administrator password is replaced."],
   ];
   await client.batch(defaultMessagePurposes.flatMap(([slug, label, description]) => [
     {
@@ -104,6 +113,7 @@ export const seedDefaults = async (client: Client) => {
     ["admin_role_access_confirmation", "Admin Role & Access Confirmation", "Your GNSRL Admin access is ready", "Dear {full_name},\n\n{access_intro}\n\nAdmin level: {admin_level}\nRoles: {role_names}\nPermissions: {permission_list}\nApproval access: {approval_scope_list}\nStatus: {access_status}\nEffective: {access_effective_at}\nChange: {access_change_summary}\n\n{login_email_guidance}\nAdmin login: {admin_login_url}\nSupport: {support_email}\n\nGNSRL Administration"],
     ["audit_archive", "Audit Deletion Archive", "Mandatory GNSRL Audit archive · {deleted_at}", "Dear {full_name},\n\n{deleted_by} deleted {record_count} Audit record(s). The protected archive was created before deletion and cannot be overridden.\n\nArchive delivery: {archive_format}\nSecure archive link: {archive_link}\n\nGNSRL Administration"],
     ["admin_password_reset", "Admin Password Reset", "Reset your GNSRL administrator password", "Dear {full_name},\n\nOpen this secure link to choose a new password: {password_reset_url}\n\nThis link expires in {link_expiry} and can be used only once. If you did not request this change, you can safely ignore this E-mail.\n\nGNSRL Administration"],
+    ["admin_password_changed", "Admin Password Changed", "Your GNSRL administrator password was changed", "Dear {full_name},\n\nYour GNSRL administrator password was changed at {password_changed_at}.\n\nSession status: {session_status}\nAdmin login: {admin_login_url}\n\nIf you did not make or approve this change, contact {support_email} immediately.\n\nGNSRL Administration"],
   ];
   await client.batch(defaultMessages.flatMap(([messageType, name, subject, content]) => [
     {

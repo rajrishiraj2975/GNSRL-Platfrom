@@ -15,9 +15,34 @@ import {
   uniqueSlug,
   validKinds,
   validateCategory,
+  validatePublicationAuthorMembers,
 } from "./adminContentRouteSupport";
 
 export const handleAdminContentRoutes = async (request: Request, path: string) => {
+  if (request.method === "GET" && path === "admin/library-author-members") {
+    await authorizePermission(request, "content.library.create_edit");
+    const parameters = new URL(request.url).searchParams;
+    const query = optionalString(parameters.get("q"), 120);
+    const requestedLimit = Number(parameters.get("limit") || 20);
+    const limit = Number.isInteger(requestedLimit) ? Math.min(50, Math.max(1, requestedLimit)) : 20;
+    const pattern = `%${query}%`;
+    const members = await rows(
+      `SELECT id, membership_id, full_name, organization FROM members
+       WHERE is_deleted = 0 AND is_active = 1 AND end_date >= date('now')
+         AND (? = '' OR full_name LIKE ? OR membership_id LIKE ? OR organization LIKE ?)
+       ORDER BY full_name COLLATE NOCASE, id LIMIT ?`,
+      [query, pattern, pattern, pattern, limit],
+    );
+    return json({
+      items: members.map((member) => ({
+        id: Number(member.id),
+        membership_id: String(member.membership_id ?? ""),
+        full_name: String(member.full_name ?? ""),
+        organization: String(member.organization ?? ""),
+      })),
+    });
+  }
+
   if (request.method === "GET" && path === "admin/publication-categories") {
     await authorizePermission(request, "content.library.view");
     const categories = await rows(
@@ -121,6 +146,9 @@ export const handleAdminContentRoutes = async (request: Request, path: string) =
     values.workflowStatus = "pending_approval";
     values.isPublished = false;
     values.isSearchable = false;
+    values.authors = await validatePublicationAuthorMembers(values.kind, values.authors);
+    values.authorName = values.authors.map((author) => author.name).join("; ");
+    values.affiliations = values.authors.map((author) => `${author.name}: ${author.affiliation}`).join("\n");
     await validateCategory(values.kind, values.categoryId);
     const result = await execute(
       `INSERT INTO content_entries(
@@ -128,10 +156,10 @@ export const handleAdminContentRoutes = async (request: Request, path: string) =
         workflow_status, is_searchable, scheduled_at, content_type, interview_format, author_name, author_role, interviewer_name, published_at,
         duration_label, topic, news_origin, source_name, news_source_id, is_featured, display_order, domains_json, publication_category_id,
         publication_mode, document_url, doi, journal_title, volume, issue, page_range, license_label,
-        peer_review_status, affiliations, keywords_json, citation_text, data_availability, ethics_statement,
+        peer_review_status, affiliations, authors_json, keywords_json, citation_text, data_availability, ethics_statement,
         author_contributions, funding_statement, conflict_statement, acknowledgements, references_html, preparation_status
         , review_comment
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         values.kind,
         await uniqueSlug(values.header),
@@ -160,7 +188,7 @@ export const handleAdminContentRoutes = async (request: Request, path: string) =
         JSON.stringify(values.domains),
         values.categoryId,
         values.publicationMode, values.documentUrl, values.doi, values.journalTitle, values.volume, values.issue,
-        values.pageRange, values.licenseLabel, values.peerReviewStatus, values.affiliations,
+        values.pageRange, values.licenseLabel, values.peerReviewStatus, values.affiliations, JSON.stringify(values.authors),
         JSON.stringify(values.keywords), values.citationText, values.dataAvailability, values.ethicsStatement,
         values.authorContributions, values.fundingStatement, values.conflictStatement, values.acknowledgements,
         values.referencesHtml, values.preparationStatus, "",
@@ -197,6 +225,9 @@ export const handleAdminContentRoutes = async (request: Request, path: string) =
     values.workflowStatus = "pending_approval";
     values.isPublished = false;
     values.isSearchable = false;
+    values.authors = await validatePublicationAuthorMembers(values.kind, values.authors);
+    values.authorName = values.authors.map((author) => author.name).join("; ");
+    values.affiliations = values.authors.map((author) => `${author.name}: ${author.affiliation}`).join("\n");
     await validateCategory(values.kind, values.categoryId);
     await execute(
       `UPDATE content_entries SET
@@ -205,7 +236,7 @@ export const handleAdminContentRoutes = async (request: Request, path: string) =
         workflow_status = ?, is_searchable = ?, scheduled_at = ?, published_at = ?, duration_label = ?, topic = ?, news_origin = ?, source_name = ?, news_source_id = ?, is_featured = ?, display_order = ?,
         domains_json = ?, publication_category_id = ?, publication_mode = ?, document_url = ?, doi = ?,
         journal_title = ?, volume = ?, issue = ?, page_range = ?, license_label = ?, peer_review_status = ?,
-        affiliations = ?, keywords_json = ?, citation_text = ?, data_availability = ?, ethics_statement = ?,
+        affiliations = ?, authors_json = ?, keywords_json = ?, citation_text = ?, data_availability = ?, ethics_statement = ?,
         author_contributions = ?, funding_statement = ?, conflict_statement = ?, acknowledgements = ?,
         references_html = ?, preparation_status = ?, review_comment = ''
       WHERE id = ?`,
@@ -236,7 +267,7 @@ export const handleAdminContentRoutes = async (request: Request, path: string) =
         JSON.stringify(values.domains),
         values.categoryId,
         values.publicationMode, values.documentUrl, values.doi, values.journalTitle, values.volume, values.issue,
-        values.pageRange, values.licenseLabel, values.peerReviewStatus, values.affiliations,
+        values.pageRange, values.licenseLabel, values.peerReviewStatus, values.affiliations, JSON.stringify(values.authors),
         JSON.stringify(values.keywords), values.citationText, values.dataAvailability, values.ethicsStatement,
         values.authorContributions, values.fundingStatement, values.conflictStatement, values.acknowledgements,
         values.referencesHtml, values.preparationStatus,

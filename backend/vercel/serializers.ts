@@ -106,6 +106,35 @@ export const legalView = (row: Row) => ({
   is_visible: booleanFromDb(row.is_visible),
 });
 
+const publicationAuthors = (row: Row) => {
+  try {
+    const parsed = JSON.parse(stringValue(row.authors_json));
+    if (Array.isArray(parsed)) {
+      const authors = parsed.slice(0, 50).map((value, index) => {
+        const author = value && typeof value === "object" ? value as Record<string, unknown> : {};
+        const memberId = Number(author.member_id);
+        return {
+          id: String(author.id || `author-${index + 1}`),
+          source: author.source === "member" && Number.isInteger(memberId) && memberId > 0 ? "member" : "external",
+          member_id: author.source === "member" && Number.isInteger(memberId) && memberId > 0 ? memberId : null,
+          name: String(author.name ?? "").trim(),
+          affiliation: String(author.affiliation ?? "").trim(),
+        };
+      }).filter((author) => author.name);
+      if (authors.length) return authors;
+    }
+  } catch { /* Older records are projected from the legacy fields below. */ }
+  const names = stringValue(row.author_name).split(/\s*;\s*|\n+/).map((value) => value.trim()).filter(Boolean);
+  const affiliations = stringValue(row.affiliations).split(/\n+/).map((value) => value.trim()).filter(Boolean);
+  return names.map((name, index) => ({
+    id: `legacy-author-${index + 1}`,
+    source: "external" as const,
+    member_id: null,
+    name,
+    affiliation: affiliations[index]?.replace(new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*:\\s*`, "i"), "") || "",
+  }));
+};
+
 export const contentView = (row: Row) => ({
   id: numberValue(row.id),
   kind: stringValue(row.kind),
@@ -147,6 +176,7 @@ export const contentView = (row: Row) => ({
   license_label: stringValue(row.license_label),
   peer_review_status: stringValue(row.peer_review_status),
   affiliations: stringValue(row.affiliations),
+  publication_authors: publicationAuthors(row),
   keywords: stringArray(row.keywords_json),
   citation_text: stringValue(row.citation_text),
   data_availability: stringValue(row.data_availability),
@@ -200,7 +230,7 @@ export const publicContentView = (row: Row) => {
     category_id: entry.category_id,
     category_name: entry.category_name,
     publication_mode: entry.publication_mode,
-    document_url: entry.document_url,
+    download_url: `/api/public/download/${entry.kind}/${entry.slug}.pdf`,
     doi: entry.doi,
     journal_title: entry.journal_title,
     volume: entry.volume,
@@ -209,6 +239,7 @@ export const publicContentView = (row: Row) => {
     license_label: entry.license_label,
     peer_review_status: entry.peer_review_status,
     affiliations: entry.affiliations,
+    publication_authors: entry.publication_authors,
     keywords: entry.keywords,
     citation_text: entry.citation_text,
     data_availability: entry.data_availability,

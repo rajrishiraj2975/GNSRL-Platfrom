@@ -95,6 +95,9 @@ export type PartnerEntry = {
   status: "existing" | "application" | "expired";
 };
 
+export type PublicationAuthor = { id: string; source: "member" | "external"; member_id: number | null; name: string; affiliation: string };
+export type LibraryAuthorMember = { id: number; membership_id: string; full_name: string; organization: string };
+
 export type PartnershipSettings = {
   isVisible: boolean;
   partners: PartnerEntry[];
@@ -140,6 +143,7 @@ export type ContentEntry = {
   license_label?: string;
   peer_review_status?: string;
   affiliations?: string;
+  publication_authors?: PublicationAuthor[];
   keywords?: string[];
   citation_text?: string;
   data_availability?: string;
@@ -383,9 +387,18 @@ export type MembershipRenewalRecord = {
 export type SystemEmailSetting = {
   sender_name: string;
   sender_email: string;
+  sender_email_locked?: boolean;
   reply_to_email: string;
   updated_at?: string;
 };
+
+export type ContactEmailRoute = "general" | "partnership" | "membership";
+
+export type EmailTestRecipient = { id: number; full_name: string; membership_id: string; email: string; status: string };
+export type EmailTestRecipientSearch = { items: EmailTestRecipient[]; limit: number };
+export type EmailTestSender = { sender_name: string; sender_email: string; formatted_sender: string };
+export type AdminEmailTestContext = { kind: "contact_route" | "message_template" | "system_sender"; key: string; label: string };
+export type AdminEmailTestResult = { status: "accepted" | "not_configured" | "failed"; sender: string; recipient: string; request_id: string; context: AdminEmailTestContext; recipient_member: EmailTestRecipient; detail?: string };
 
 export type MemberProfileDraft = Pick<MembershipRecord,
   | "profile_image_url"
@@ -420,6 +433,7 @@ export type EmailMessageTemplate = {
   subject: string;
   content: string;
   sender_email: string;
+  resolved_sender_email: string;
   delay_minutes: number;
   renewal_notice_days: 30 | 45 | 60;
   renewal_frequency_days: 1 | 3 | 5;

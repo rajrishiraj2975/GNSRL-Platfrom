@@ -33,6 +33,57 @@ const validWorkflowStatuses = new Set(["draft", "returned", "pending_approval", 
 const validProgramDomains = new Set<string>(programDomainOptions);
 const onScreenLimit = 8;
 
+const publicationAuthorValues = (body: Record<string, unknown>) => {
+  const supplied = Array.isArray(body.publication_authors) ? body.publication_authors : [];
+  const legacyName = optionalString(body.author_name, 4000);
+  const legacyAffiliation = optionalString(body.affiliations, 4000);
+  const inputs = supplied.length ? supplied : legacyName
+    ? legacyName.split(/\s*;\s*|\n+/).filter(Boolean).map((name, index) => ({
+      id: `legacy-${index + 1}`,
+      source: "external",
+      member_id: null,
+      name,
+      affiliation: legacyAffiliation.split(/\n+/)[index] || "",
+    }))
+    : [];
+  if (!inputs.length) throw new ApiError(422, "Add at least one Library author");
+  if (inputs.length > 50) throw new ApiError(422, "A Library record can contain no more than 50 authors");
+  const memberIds = new Set<number>();
+  return inputs.map((value, index) => {
+    const author = value && typeof value === "object" ? value as Record<string, unknown> : {};
+    const source = author.source === "member" ? "member" as const : "external" as const;
+    const memberId = source === "member" ? integerValue(author.member_id, `Author ${index + 1} member`, 1, Number.MAX_SAFE_INTEGER) : null;
+    if (memberId && memberIds.has(memberId)) throw new ApiError(422, "The same GNSRL member cannot be added twice as an author");
+    if (memberId) memberIds.add(memberId);
+    return {
+      id: optionalString(author.id, 100) || `${source}-${memberId || index + 1}`,
+      source,
+      member_id: memberId,
+      name: requiredString(author.name, `Author ${index + 1} name`, 2, 180),
+      affiliation: requiredString(author.affiliation, `Author ${index + 1} affiliation`, 2, 500),
+    };
+  });
+};
+
+export const validatePublicationAuthorMembers = async (
+  kind: string,
+  authors: ReturnType<typeof publicationAuthorValues>,
+) => {
+  if (kind !== "publication") return authors;
+  const memberIds = authors.flatMap((author) => author.source === "member" && author.member_id ? [author.member_id] : []);
+  if (!memberIds.length) return authors;
+  const memberRows = await rows(
+    `SELECT id, full_name FROM members WHERE id IN (${memberIds.map(() => "?").join(", ")})
+     AND is_deleted = 0 AND is_active = 1 AND end_date >= date('now')`,
+    memberIds,
+  );
+  const names = new Map(memberRows.map((member) => [Number(member.id), String(member.full_name ?? "").trim()]));
+  if (names.size !== memberIds.length) throw new ApiError(422, "One or more selected GNSRL authors are no longer active members");
+  return authors.map((author) => author.source === "member" && author.member_id
+    ? { ...author, name: names.get(author.member_id) || author.name }
+    : author);
+};
+
 export const contentSelect = `SELECT content_entries.*, publication_categories.name AS category_name
   FROM content_entries
   LEFT JOIN publication_categories ON publication_categories.id = content_entries.publication_category_id`;
@@ -182,6 +233,9 @@ export const contentValues = (body: Record<string, unknown>) => {
   const keywords = kind === "publication" && Array.isArray(body.keywords)
     ? body.keywords.map((keyword) => optionalString(keyword, 80)).filter(Boolean).slice(0, 20)
     : [];
+  const authors = kind === "publication" ? publicationAuthorValues(body) : [];
+  const authorName = authors.map((author) => author.name).join("; ");
+  const affiliations = authors.map((author) => `${author.name}: ${author.affiliation}`).join("\n");
   const preparationStatus = kind === "publication" ? "published" : "";
   return {
     kind, header, content, externalUrl, publicationMode, documentUrl, contentType, interviewFormat,
@@ -189,7 +243,7 @@ export const contentValues = (body: Record<string, unknown>) => {
     imageUrl: optionalString(body.image_url, 500),
     description: managedRichHtml(optionalString(body.description, 20_000)),
     isPublished: workflowStatus === "live" || workflowStatus === "record" ? true : workflowStatus === "non_searchable" ? false : booleanValue(body.is_published, false),
-    authorName: kind === "insight" || kind === "publication" ? optionalString(body.author_name, 180) : "",
+    authorName: kind === "insight" ? optionalString(body.author_name, 180) : authorName,
     authorRole: kind === "insight" ? optionalString(body.author_role, 180) : "",
     interviewerName: kind === "insight" && contentType === "interview" ? requiredString(body.interviewer_name, "Interviewed by", 2, 180) : "",
     durationLabel: kind === "insight" ? optionalString(body.duration_label, 80) : "",
@@ -204,8 +258,9 @@ export const contentValues = (body: Record<string, unknown>) => {
     issue: kind === "publication" ? optionalString(body.issue, 40) : "",
     pageRange: kind === "publication" ? optionalString(body.page_range, 60) : "",
     licenseLabel: kind === "publication" ? optionalString(body.license_label, 160) : "",
-    peerReviewStatus: kind === "publication" ? "Approved" : "",
-    affiliations: kind === "publication" ? optionalString(body.affiliations, 4000) : "",
+    peerReviewStatus: kind === "publication" ? optionalString(body.peer_review_status, 160) : "",
+    affiliations,
+    authors,
     citationText: kind === "publication" ? optionalString(body.citation_text, 5000) : "",
     dataAvailability: kind === "publication" ? optionalString(body.data_availability, 10000) : "",
     ethicsStatement: kind === "publication" ? optionalString(body.ethics_statement, 10000) : "",

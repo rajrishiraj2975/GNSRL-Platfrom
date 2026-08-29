@@ -19,6 +19,7 @@ import {
 } from "./security";
 import { executeAuditedMutation, type OutboxEvent } from "./transactionalEvents";
 import { invitationExpiryHours, passwordSetupRules } from "./modules/adminAccess/adminOnboardingPolicy";
+import { passwordChangedMail } from "./passwordChangedMail";
 
 type SaSlot = "primary" | "secondary";
 
@@ -397,6 +398,9 @@ export const handleAdminSuperAdminRoutes = async (request: Request, path: string
     if (password !== requiredString(body.confirm_password, "Password confirmation", 8, 200)) throw new ApiError(422, "Passwords do not match");
     const policy = passwordPolicyError(password); if (policy) throw new ApiError(422, policy);
     if (verifyPassword(password, stringValue(context.row.password_hash))) throw new ApiError(409, "Choose a new password that differs from the current password");
+    const eventFingerprint = createHash("sha256")
+      .update(`${context.user.id}:${stringValue(context.row.password_hash)}:${password}`)
+      .digest("hex");
     await executeAuditedMutation({
       statements: [
         { sql: "UPDATE admin_users SET password_hash = ?, force_password_change = 0 WHERE id = ? AND sa_slot = ?", args: [hashPassword(password), context.user.id, context.slot] },
@@ -404,7 +408,13 @@ export const handleAdminSuperAdminRoutes = async (request: Request, path: string
       ],
       user: context.user, request,
       audit: { action: "Changed SA password", area: "Access", summary: `${context.user.full_name || context.user.username} changed their Super Admin password; all sessions were ended.`, method: "PUT", path, targetId: String(context.user.id) },
-      outbox: await accessMail(context.row, context.slot, [context.user.username], "Your Super Admin password was changed.", "Password changed and all active sessions ended.", "Active — sign in again"),
+      outbox: [await passwordChangedMail({
+        userId: context.user.id,
+        username: context.user.username,
+        fullName: context.user.full_name,
+        request,
+        eventKey: `admin-password-changed:sa:${context.user.id}:${eventFingerprint}`,
+      })],
     });
     return json({ status: "updated", sa_slot: context.slot, session_terminated: true });
   }

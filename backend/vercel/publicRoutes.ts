@@ -20,6 +20,7 @@ import {
   socialView,
 } from "./serializers";
 import { surfaceBySection } from "./contentPlacementStore";
+import { createManagedContentPdf } from "./managedContentPdf";
 import { outboxInsertStatement } from "./transactionalEvents";
 
 const contactAttempts = new Map<string, number[]>();
@@ -281,6 +282,35 @@ export const handlePublicRoutes = async (request: Request, path: string) => {
     );
     if (!entry) throw new ApiError(404, "Content not found");
     return freshJson(publicContentView(entry));
+  }
+
+  const downloadMatch = path.match(/^public\/download\/(program|publication|insight)\/([^/]+)\.pdf$/);
+  if (request.method === "GET" && downloadMatch) {
+    const kind = downloadMatch[1];
+    const slug = decodeURIComponent(downloadMatch[2]);
+    const entry = await firstRow(
+      `SELECT content_entries.*, publication_categories.name AS category_name
+       FROM content_entries
+       LEFT JOIN publication_categories ON publication_categories.id = content_entries.publication_category_id
+       WHERE content_entries.kind = ? AND content_entries.slug = ?
+         AND content_entries.is_published = 1
+         AND content_entries.workflow_status IN ('live', 'record')
+         AND (content_entries.kind != 'insight' OR content_entries.interview_format != 'video' OR TRIM(content_entries.external_url) != '')`,
+      [kind, slug],
+    );
+    if (!entry) throw new ApiError(404, "Published content download not found");
+    const pdf = await createManagedContentPdf(publicContentView(entry), new URL(request.url).origin);
+    const fileName = `${slug.replace(/[^a-z0-9-]+/gi, "-").replace(/^-+|-+$/g, "") || "gnsrl-content"}.pdf`;
+    return new Response(new Uint8Array(pdf), {
+      headers: {
+        "Content-Type": "application/pdf",
+        "Content-Disposition": `attachment; filename="${fileName}"`,
+        "Content-Length": String(pdf.length),
+        "Cache-Control": "private, no-store, max-age=0",
+        "Content-Security-Policy": "sandbox",
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
   }
 
   if (request.method === "POST" && path === "public/membership-requests") {

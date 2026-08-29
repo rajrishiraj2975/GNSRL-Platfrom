@@ -112,7 +112,7 @@ export const AdminDashboard = ({ token, onLogout }: AdminDashboardProps) => {
           {activeSection === "auditLog" && currentUser?.is_super_admin && <AuditLogPanel token={token} />}
           {activeSection === "settings" && <AdminUiSettingsPanel onSettingsChange={setSettings} token={token} />}
           {activeSection === "profile" && <UserProfilePanel onUserChange={setCurrentUser} settings={settings} token={token} />}
-          {activeSection === "contact" && <ContactSettingsPanel token={token} />}
+          {activeSection === "contact" && <ContactSettingsPanel isSuperAdmin={Boolean(currentUser?.is_super_admin)} permissions={currentUser?.permissions ?? []} token={token} />}
           {activeSection === "contactEnquiries" && <ContactEnquiriesPanel token={token} />}
           {activeSection === "legal" && <LegalSettingsPanel token={token} />}
           {activeSection === "social" && <SocialSettingsPanel token={token} />}

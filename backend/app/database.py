@@ -6,6 +6,7 @@ from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from .config import settings
+from .email_delivery_migration import LEGACY_EMAIL_ACCEPTANCE_MIGRATION
 
 
 class Base(DeclarativeBase):
@@ -204,11 +205,14 @@ def ensure_email_message_columns() -> None:
         "content": "TEXT NOT NULL DEFAULT ''",
         "scheduled_for": "DATETIME",
         "sent_at": "DATETIME",
+        "accepted_at": "DATETIME",
+        "provider_message_id": "TEXT NOT NULL DEFAULT ''",
     }
     with engine.begin() as connection:
         for name, definition in delivery_columns.items():
             if name not in delivery_existing:
                 connection.execute(text(f"ALTER TABLE email_delivery_logs ADD COLUMN {name} {definition}"))
+        connection.execute(text(LEGACY_EMAIL_ACCEPTANCE_MIGRATION))
         connection.execute(
             text(
                 "CREATE INDEX IF NOT EXISTS idx_email_delivery_template_recipient_created "
