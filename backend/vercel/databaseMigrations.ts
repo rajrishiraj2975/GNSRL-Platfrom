@@ -496,6 +496,20 @@ export const migrations: NumberedMigration[] = [
        WHERE id IN (SELECT id FROM ranked)`,
     ],
   },
+  {
+    id: "0016",
+    name: "deliver-membership-deactivation-email-immediately",
+    statements: [
+      `UPDATE email_message_templates
+       SET delay_minutes = 0, updated_at = CURRENT_TIMESTAMP
+       WHERE message_type = 'membership_deactivated' AND delay_minutes != 0`,
+      `UPDATE email_delivery_logs
+       SET status = 'queued', scheduled_for = CURRENT_TIMESTAMP, error_message = ''
+       WHERE status = 'scheduled' AND template_id IN (
+         SELECT id FROM email_message_templates WHERE message_type = 'membership_deactivated'
+       )`,
+    ],
+  },
 ];
 
 /**

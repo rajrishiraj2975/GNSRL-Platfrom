@@ -63,7 +63,9 @@ const messagePayload = async (request: Request) => {
     subject,
     content,
     senderEmail: body.sender_email ? emailValue(body.sender_email) : "",
-    delayMinutes: messageType === "membership_renewal" || flow.control === "mandatory_automatic"
+    delayMinutes: messageType === "membership_renewal"
+      || messageType === "membership_deactivated"
+      || flow.control === "mandatory_automatic"
       ? 0
       : integerValue(body.delay_minutes, "Delay in minutes", 0, 600, 0),
     renewalNoticeDays,

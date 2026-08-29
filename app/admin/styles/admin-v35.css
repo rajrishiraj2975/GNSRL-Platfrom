@@ -166,11 +166,6 @@
   white-space: normal;
 }
 
-.showcaseReplacement > strong {
-  color: #173457;
-  font-size: 11px;
-}
-
 .showcaseReplacement {
   right: auto;
   left: 0;
@@ -178,8 +173,17 @@
   grid-template-columns: minmax(0, 1fr) auto;
 }
 
-.showcaseReplacement > strong {
+.showcaseReplacementHeader {
   grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.showcaseReplacementHeader > strong {
+  color: #173457;
+  font-size: 11px;
 }
 
 .showcaseReplacement select {
@@ -187,7 +191,7 @@
   min-height: 34px;
 }
 
-.adminWorkspace .showcaseReplacement button {
+.adminWorkspace .showcaseReplacement .showcaseReplacementApply {
   width: auto;
   min-width: 58px;
   height: 34px;
@@ -196,6 +200,31 @@
   border: 1px solid #1268f3;
   background: #1268f3;
   color: #fff;
+}
+
+.adminWorkspace .showcaseReplacement .showcaseReplacementClose {
+  display: inline-grid;
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid #cbd8e8;
+  border-radius: 6px;
+  background: #fff;
+  color: #173457;
+}
+
+.adminWorkspace .showcaseReplacement .showcaseReplacementClose:hover,
+.adminWorkspace .showcaseReplacement .showcaseReplacementClose:focus-visible {
+  border-color: #1268f3;
+  color: #1268f3;
+}
+
+.showcaseReplacementClose svg {
+  width: 14px;
+  height: 14px;
 }
 .permissionSwitch em { display: block; margin-top: 3px; color: #718198; font-size: 9px; font-style: normal; font-weight: 500; }
 

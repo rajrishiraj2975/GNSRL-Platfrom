@@ -157,6 +157,36 @@ describe("E-mail outbox safeguards", () => {
     expect(indexedArgs(deliveryInsert?.[1])[5]).toBe("queued");
   });
 
+  test("queues member deactivation immediately even when an old template delay is saved", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-08-30T12:00:00.000Z"));
+    mockedRows.mockResolvedValueOnce([outboxEvent({
+      messageType: "membership_deactivated",
+      recipient: "member@example.test",
+      values: {
+        full_name: "Deactivated Member",
+        membership_id: "GNSRL-200",
+        deactivation_reason: "Requested by member",
+      },
+    }, "membership-deactivated:GNSRL-200")] as never);
+    mockedFirstRow.mockResolvedValueOnce({
+      id: 9,
+      subject: "Membership status · {membership_id}",
+      content: "Dear {full_name}, your membership was deactivated.",
+      delay_minutes: 600,
+      system_sender: "mail@example.test",
+      system_sender_name: "GNSRL",
+    } as never);
+
+    await expect(processEmailOutbox()).resolves.toBe(1);
+
+    const deliveryInsert = mockedExecute.mock.calls.find(([sql]) => sql.includes("INSERT OR IGNORE INTO email_delivery_logs"));
+    const args = indexedArgs(deliveryInsert?.[1]);
+    expect(args[5]).toBe("queued");
+    expect(args[6]).toBe("2026-08-30T12:00:00.000Z");
+    expect(args[7]).toBe("membership-deactivated:GNSRL-200");
+  });
+
   test("rejects unregistered workflow types instead of silently completing them", async () => {
     mockedRows.mockResolvedValueOnce([outboxEvent({
       messageType: "unregistered_flow",
@@ -276,12 +306,19 @@ describe("E-mail outbox safeguards", () => {
       sendMail: vi.fn(async () => { throw hostile; }), close: vi.fn(),
     });
 
+    const errorLog = vi.spyOn(console, "error").mockImplementation(() => undefined);
     await expect(processEmailDeliveries()).resolves.toBe(0);
 
     const failure = mockedExecuteBatch.mock.calls.at(-1)?.[0]?.[0] as { args?: readonly unknown[] };
     expect(failure.args?.[0]).toBe("SMTP provider did not accept the E-mail (EAUTH)");
     expect(JSON.stringify(failure)).not.toContain("super-secret-app-password");
     expect(JSON.stringify(failure)).not.toContain("secret-user@gmail.com");
+    expect(errorLog).toHaveBeenCalledWith("GNSRL automatic E-mail delivery failed", expect.objectContaining({
+      deliveryId: 10,
+      recipientDomain: "example.test",
+      detail: "SMTP provider did not accept the E-mail (EAUTH)",
+    }));
+    expect(JSON.stringify(errorLog.mock.calls)).not.toContain("super-secret-app-password");
   });
 
   test("reclaims an outbox event after its fifteen-minute processing lease expires", async () => {

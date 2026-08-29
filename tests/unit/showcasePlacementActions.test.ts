@@ -78,4 +78,16 @@ describe("showcase drag ordering", () => {
     expect(styles).toContain(".showcaseDragHandle");
     expect(styles).toContain(".contentAdminTable.insightAdminTable > .adminDataHeader");
   });
+
+  test("gives the shared Library and Insights capacity popup a clear dismissal path", () => {
+    const component = source("../../app/admin/components/ShowcasePlacementActions.tsx");
+    const styles = source("../../app/admin/styles/admin-v35.css");
+
+    expect(component).toContain('aria-label="Close section replacement"');
+    expect(component).toContain('title="Close"');
+    expect(component).toContain('if (event.key === "Escape") closeReplacement()');
+    expect(component).toContain('setPendingSection("")');
+    expect(component).toContain("setReplacementId(0)");
+    expect(styles).toContain(".showcaseReplacementClose");
+  });
 });

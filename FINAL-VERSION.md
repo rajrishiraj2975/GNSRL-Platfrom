@@ -28,8 +28,11 @@
   so even formatting-only edits cannot block Turso initialization
 - Numbered migration `0015` enforces four-document Current Research and Latest Research
   sections. Any older overflow safely returns to Search List without unpublishing content
+- Numbered migration `0016` makes Membership Deactivated mail immediate and releases any
+  older deactivation delivery that was left waiting under a saved template delay
 - Library placement now supports explicit full-section replacement, two-way movement and
-  gap-free ordering; the public page shows 4 Current, 4 Latest and the first 8 Search List records
+  gap-free ordering; its shared Library/Insights capacity dialog has visible Close and
+  Escape-key dismissal; the public page shows 4 Current, 4 Latest and the first 8 Search List records
 - Managed Website, Contact and Access settings included
 - Shared contracts, access control, design tokens and architecture boundaries included
 - Responsive interface and image-display standards included
@@ -80,7 +83,7 @@ Before export, the release passed lint, strict TypeScript, unit and integration
 tests, workspace tests, architecture, line-count, asset and route validation,
 Python compilation and the production build.
 
-Final evidence: 59 test files and 309 tests passed; 438 named production images
+Final evidence: 60 test files and 312 tests passed; 438 named production images
 were present and referenced; the production dependency audit reported zero known
 vulnerabilities; local Website, Admin, Library, Insights, Membership, managed-image
 and health requests returned HTTP 200. Both the ordinary Vercel-style production build

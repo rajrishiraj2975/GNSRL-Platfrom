@@ -151,6 +151,9 @@ must use the Super Admins screen and this variable cannot replace the owner.
    Numbered migration `0015` keeps only the first four ranked documents in each of
    Current Research and Latest Research. Older overflow is not deleted or unpublished;
    it automatically returns to the unlimited Search List.
+   Numbered migration `0016` clears legacy delay values from the Membership Deactivated
+   template and immediately releases any older scheduled deactivation message. New
+   deactivation events are queued when the deactivation transaction commits.
 6. Verify `/api/health` after deployment. It should report version `3.5.2` and the
    database as configured, connected, and initialized.
 7. In **E-mail**, save a Delivery candidate, verify it to promote it as Active, and

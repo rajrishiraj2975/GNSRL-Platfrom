@@ -131,7 +131,10 @@ const materializeEmail = async (event: Record<string, unknown>) => {
     if (protectedWorkflow) throw new Error(`Mandatory E-mail workflow template is unavailable: ${payload.messageType}`);
     return;
   }
-  const delayMinutes = payload.messageType === "membership_renewal" || protectedWorkflow || flow?.control === "mandatory_automatic"
+  const delayMinutes = payload.messageType === "membership_renewal"
+    || payload.messageType === "membership_deactivated"
+    || protectedWorkflow
+    || flow?.control === "mandatory_automatic"
     ? 0
     : Math.max(0, Math.min(600, Number(template.delay_minutes ?? 0)));
   const scheduledFor = new Date(Date.now() + delayMinutes * 60_000).toISOString();
@@ -308,14 +311,22 @@ export const processEmailDeliveries = async (limit = 50) => {
       accepted += 1;
     } catch (error) {
       const attempts = Number(delivery.attempt_count ?? 0) + 1;
+      const detail = error instanceof Error ? error.message : "E-mail delivery failed";
       await executeBatch([
         {
           sql: `UPDATE email_delivery_logs SET status = 'failed', error_message = ?,
             attempt_count = ?, last_attempt_at = CURRENT_TIMESTAMP,
             scheduled_for = datetime('now', '+' || MIN(60, ? * 5) || ' minutes') WHERE id = ?`,
-          args: [error instanceof Error ? error.message : "E-mail delivery failed", attempts, attempts, Number(delivery.id)],
+          args: [detail, attempts, attempts, Number(delivery.id)],
         },
       ]);
+      console.error("GNSRL automatic E-mail delivery failed", {
+        deliveryId: Number(delivery.id),
+        templateId: Number(delivery.template_id ?? 0),
+        recipientDomain: String(delivery.recipient ?? "").split("@").at(-1) ?? "",
+        attempt: attempts,
+        detail,
+      });
     }
   }
   return accepted;

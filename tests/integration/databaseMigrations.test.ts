@@ -68,7 +68,7 @@ describe("numbered database migrations", () => {
     const firstRuntime = await import("../../backend/vercel/database");
     await expect(firstRuntime.prepareDatabase()).resolves.toBeUndefined();
     const applied = await firstRuntime.rows("SELECT id, checksum FROM schema_migrations ORDER BY id");
-    expect(applied.map((row) => String(row.id))).toEqual(["0001", "0002", "0003", "0004", "0005", "0006", "0007", "0008", "0009", "0010", "0011", "0012", "0013", "0014", "0015"]);
+    expect(applied.map((row) => String(row.id))).toEqual(["0001", "0002", "0003", "0004", "0005", "0006", "0007", "0008", "0009", "0010", "0011", "0012", "0013", "0014", "0015", "0016"]);
     expect(applied.find((row) => row.id === "0009")?.checksum)
       .toBe("74e65d2d7b212b1821cc6cc9a4b590ed7855afccedc63a3350d8a404de2c5bd9");
     expect(applied.find((row) => row.id === "0010")?.checksum)
@@ -171,6 +171,14 @@ describe("numbered database migrations", () => {
        VALUES ('accepted@example.test', 'namrata@gnsrl.com', 'Accepted', 'Accepted body', 'accepted')`,
     );
     await firstRuntime.execute(
+      "UPDATE email_message_templates SET delay_minutes = 600 WHERE message_type = 'membership_deactivated'",
+    );
+    await firstRuntime.execute(
+      `INSERT INTO email_delivery_logs(template_id, recipient, sender_email, subject, content, status, scheduled_for)
+       SELECT id, 'deactivation@example.test', 'namrata@gnsrl.com', 'Deactivated', 'Deactivated body', 'scheduled', '2099-01-01T00:00:00.000Z'
+       FROM email_message_templates WHERE message_type = 'membership_deactivated' LIMIT 1`,
+    );
+    await firstRuntime.execute(
       `INSERT OR REPLACE INTO email_delivery_active_settings(
         id, provider, smtp_host, smtp_port, smtp_security, smtp_username,
         encrypted_credential, active_fingerprint, candidate_updated_at, activated_by, activated_at
@@ -183,6 +191,7 @@ describe("numbered database migrations", () => {
     await firstRuntime.execute("DELETE FROM schema_migrations WHERE id = '0013'");
     await firstRuntime.execute("DELETE FROM schema_migrations WHERE id = '0014'");
     await firstRuntime.execute("DELETE FROM schema_migrations WHERE id = '0015'");
+    await firstRuntime.execute("DELETE FROM schema_migrations WHERE id = '0016'");
     firstRuntime.getDatabase().close();
 
     vi.resetModules();
@@ -221,6 +230,12 @@ describe("numbered database migrations", () => {
     expect(await restartedRuntime.firstRow(
       "SELECT sender_email FROM email_delivery_logs WHERE recipient = 'accepted@example.test'",
     )).toMatchObject({ sender_email: "namrata@gnsrl.com" });
+    expect(await restartedRuntime.firstRow(
+      "SELECT delay_minutes FROM email_message_templates WHERE message_type = 'membership_deactivated'",
+    )).toMatchObject({ delay_minutes: 0 });
+    expect(await restartedRuntime.firstRow(
+      "SELECT status, error_message FROM email_delivery_logs WHERE recipient = 'deactivation@example.test'",
+    )).toMatchObject({ status: "queued", error_message: "" });
     restartedRuntime.getDatabase().close();
   }, 15_000);
 });

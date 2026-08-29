@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, X } from "lucide-react";
 import { type DragEvent, type KeyboardEvent, useMemo, useState } from "react";
 import {
   moveContentInShowcase,
@@ -53,6 +53,11 @@ export const ShowcasePlacementActions = ({ entry, entries, token, onChanged, onE
   const pending = options.find((option) => option.value === pendingSection);
   const occupants = pending ? entries.filter((item) => item.showcase_surface === pending.surface && item.id !== entry.id) : [];
   const replacementRequired = Boolean(pending?.capacity && occupants.length >= pending.capacity);
+
+  const closeReplacement = () => {
+    setPendingSection("");
+    setReplacementId(0);
+  };
 
   const run = async (operation: () => Promise<unknown>) => {
     setBusy(true);
@@ -133,7 +138,21 @@ export const ShowcasePlacementActions = ({ entry, entries, token, onChanged, onE
     style={dropTarget ? { borderRadius: 6, outline: "2px solid #ff9a12", outlineOffset: 2 } : undefined}
   >
     <select aria-label={`Public section for ${entry.header}`} disabled={busy} onChange={(event) => choose(event.target.value)} value={pendingSection || current?.value || ""}><option value="">Search List</option>{options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select>
-    {replacementRequired ? <span className="showcaseReplacement"><strong>Section is full</strong><select aria-label="Record to replace" onChange={(event) => setReplacementId(Number(event.target.value))} value={replacementId}><option value={0}>Choose record to replace…</option>{occupants.map((item) => <option value={item.id} key={item.id}>{item.header}</option>)}</select><button disabled={!replacementId || busy} onClick={() => void run(() => placeContentInShowcase(entry.id, pendingSection, token, replacementId))} type="button">Apply</button></span> : null}
+    {replacementRequired ? <span
+      aria-label="Section is full"
+      className="showcaseReplacement"
+      onKeyDown={(event) => {
+        if (event.key === "Escape") closeReplacement();
+      }}
+      role="dialog"
+    >
+      <span className="showcaseReplacementHeader">
+        <strong>Section is full</strong>
+        <button aria-label="Close section replacement" className="showcaseReplacementClose" onClick={closeReplacement} title="Close" type="button"><X aria-hidden="true" /></button>
+      </span>
+      <select aria-label="Record to replace" onChange={(event) => setReplacementId(Number(event.target.value))} value={replacementId}><option value={0}>Choose record to replace…</option>{occupants.map((item) => <option value={item.id} key={item.id}>{item.header}</option>)}</select>
+      <button className="showcaseReplacementApply" disabled={!replacementId || busy} onClick={() => void run(() => placeContentInShowcase(entry.id, pendingSection, token, replacementId))} type="button">Apply</button>
+    </span> : null}
     {current ? <div className="showcaseInlineOrder"><button aria-label={`Move ${entry.header} earlier in ${current.label}`} disabled={busy || index <= 0} onClick={() => void run(() => moveContentInShowcase(entry.id, "earlier", token))} title="Move up" type="button"><ArrowUp /></button><span aria-label={`Position ${index + 1} of ${ordered.length} for ${entry.header}. Drag to reorder.`} className="showcaseDragHandle" draggable={!busy} onDragEnd={() => setDropTarget(false)} onDragStart={startDrag} onKeyDown={keyboardReorder} role="button" tabIndex={0} title="Drag to reorder"><ArrowUpDown aria-hidden="true" /><span>{index + 1}/{ordered.length}</span></span><button aria-label={`Move ${entry.header} later in ${current.label}`} disabled={busy || index < 0 || index === ordered.length - 1} onClick={() => void run(() => moveContentInShowcase(entry.id, "later", token))} title="Move down" type="button"><ArrowDown /></button></div> : null}
   </div>;
 };
