@@ -7,6 +7,7 @@ const temporaryDirectories: string[] = [];
 
 afterEach(async () => {
   vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
   vi.resetModules();
   await Promise.all(temporaryDirectories.splice(0).map((directory) => rm(directory, { recursive: true, force: true })));
 });
@@ -24,6 +25,7 @@ describe("renewal transition concurrency", () => {
     temporaryDirectories.push(directory);
     vi.stubEnv("GNSRL_LOCAL_DATABASE_URL", `file:${join(directory, "database.db")}`);
     vi.stubEnv("TOKEN_SECRET", "renewal-concurrency-test-secret-123456789");
+    vi.stubEnv("RESEND_API_KEY", "renewal-provider-test-key");
 
     const database = await import("../../backend/vercel/database");
     const { handleAdminRenewalRoutes } = await import("../../backend/vercel/adminRenewalRoutes");
@@ -81,6 +83,30 @@ describe("renewal transition concurrency", () => {
     expect(await database.firstRow("SELECT status FROM membership_renewals WHERE id = ?", [renewalId])).toMatchObject({ status: "completed" });
     expect(Number((await database.firstRow("SELECT COUNT(*) AS count FROM admin_audit_logs WHERE action = 'Completed renewal' AND target_id = ?", [String(renewalId)]))?.count)).toBe(1);
     expect(Number((await database.firstRow("SELECT COUNT(*) AS count FROM outbox_events WHERE event_key = ?", [`membership-renewal-completed:${renewalId}`]))?.count)).toBe(1);
+
+    await database.execute(
+      "UPDATE system_email_settings SET sender_name = 'GNSRL', sender_email = 'mail@example.test' WHERE id = 1",
+    );
+    await database.execute(
+      "UPDATE email_message_templates SET is_active = 1, send_automatically = 1 WHERE message_type = 'membership_renewal_completed'",
+    );
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      void input;
+      void init;
+      return Response.json({ id: "renewal-provider-message" }, { status: 202 });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const { processDueEmailDeliveries } = await import("../../backend/vercel/adminEmailRoutes");
+    await expect(processDueEmailDeliveries()).resolves.toMatchObject({ materialized: 1, accepted: 1 });
+    expect(fetchMock).toHaveBeenCalledOnce();
+    expect(JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body))).toMatchObject({
+      to: ["renewal.race@example.test"],
+      subject: expect.stringContaining("GNSRL-RACE-1"),
+    });
+    expect(await database.firstRow(
+      "SELECT status, provider_message_id FROM email_delivery_logs WHERE idempotency_key = ?",
+      [`membership-renewal-completed:${renewalId}`],
+    )).toMatchObject({ status: "accepted", provider_message_id: "renewal-provider-message" });
 
     const cancellationInsert = await database.execute(
       `INSERT INTO membership_renewals(

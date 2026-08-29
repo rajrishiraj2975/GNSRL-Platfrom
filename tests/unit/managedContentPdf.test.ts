@@ -1,10 +1,23 @@
 import { describe, expect, test } from "vitest";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { managedPdfBlocks } from "../../backend/vercel/managedContentPdfBlocks";
 import { createManagedContentPdf } from "../../backend/vercel/managedContentPdf";
 
 describe("GNSRL managed-content PDF", () => {
+  test("supplies portable font data instead of relying on host package aliases", async () => {
+    const source = await readFile(
+      new URL("../../backend/vercel/managedContentPdf.ts", import.meta.url),
+      "utf8",
+    );
+
+    expect(source).toContain('from "./managedContentPdfFont"');
+    expect(source).toContain("font: managedPdfFonts.regular");
+    expect(source).toContain('registerFont("Helvetica"');
+    expect(source).toContain('registerFont("Helvetica-Bold"');
+    expect(source).toContain('registerFont("Helvetica-Oblique"');
+  });
+
   test("preserves document order, images, captions and table structure", () => {
     const blocks = managedPdfBlocks([
       "<h2>Findings</h2>",
@@ -40,7 +53,8 @@ describe("GNSRL managed-content PDF", () => {
 
     expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
     expect(raw.match(/\/Subtype \/Image/g)?.length).toBeGreaterThanOrEqual(2);
-    expect(raw).toMatch(/<777777>[\s\S]*<2e676e7372>[\s\S]*<6c2e636f6d>/);
+    expect(raw).toContain("/ToUnicode");
+    expect(raw).toMatch(/\/BaseFont \/[A-Z]+\+Manrope/);
     expect(raw).toContain("/Count 1");
     expect(encoded).not.toContain(Buffer.from("private-source.docx").toString("hex"));
   });
@@ -67,8 +81,8 @@ describe("GNSRL managed-content PDF", () => {
     const pageCount = Number(raw.match(/\/Type \/Pages[\s\S]*?\/Count (\d+)/)?.[1] ?? 0);
 
     expect(pageCount).toBeGreaterThanOrEqual(3);
-    expect(raw.match(/<777777>/g)).toHaveLength(pageCount);
-    expect(raw.match(/<474e53524c>/g)?.length).toBeGreaterThanOrEqual(pageCount);
+    expect(raw.match(/54 796\.89 m/g)).toHaveLength(pageCount);
+    expect(raw.match(/\/I\d+ Do/g)?.length).toBeGreaterThanOrEqual(pageCount + 1);
     if (process.env.GNSRL_PDF_QA_OUTPUT) {
       await mkdir(dirname(process.env.GNSRL_PDF_QA_OUTPUT), { recursive: true });
       await writeFile(process.env.GNSRL_PDF_QA_OUTPUT, pdf);

@@ -1,14 +1,18 @@
 # GNSRL Website v3.5.2
 
-This is the clean, deployable Vercel package for the GNSRL website and administration application.
+This is the clean, deployable package for the GNSRL website and administration
+application. It supports Vercel and a standalone Docker/OCI build for AWS or another
+container host.
 
 ## Included
 
 - Current website and administration source code
 - Optimized runtime images in `public/images`
 - Vercel configuration and serverless API handlers
+- AWS/self-hosted container configuration and standalone runtime build
 - Single Turso database architecture
 - Safe environment-variable templates
+- Host-independent branded PDF generation with complete embedded Manrope fonts
 
 Local build outputs, dependencies, caches, secrets and large master-image working files
 are excluded from the Vercel bundle. At the owner's request, this handover folder also
@@ -44,8 +48,12 @@ Use a separate high-entropy value of at least 32 characters for
 AES-256-GCM. The application accepts `TOKEN_SECRET` as a compatibility fallback,
 but sharing one key couples token and E-mail-credential rotation and increases outage
 risk; production should always configure the dedicated key.
-Use a separate long, random value for `CRON_SECRET`. Vercel uses it to authenticate
-the daily E-mail and renewal-reminder worker.
+Use a separate long, random value for `CRON_SECRET`. Every transaction-triggered
+workflow E-mail is dispatched immediately in background execution after the business
+transaction commits. On the current Vercel Hobby setup, the authenticated daily worker
+is the safety retry and renewal-reminder path. AWS deployments call the same route hourly
+through EventBridge Scheduler, so configured delays and temporary failures are checked
+every hour there.
 
 ### E-mail credential key rotation
 
@@ -71,6 +79,13 @@ Resend API retries reuse the durable internal key, but Resend retains provider-s
 idempotency keys for 24 hours; a retry outside that window is at-least-once. Generic SMTP
 has no universal idempotency protocol: it uses a stable Message-ID, but an interrupted or
 ambiguous attempt followed by a retry can rarely duplicate a message.
+
+The successfully verified Delivery mailbox is the single authoritative Sender E-mail.
+Activating a different mailbox replaces any previously prefilled System Sender and all
+template Sender addresses, including queued, scheduled and failed mail awaiting delivery.
+Already accepted or delivered records retain their original Sender as immutable Audit and
+provider evidence. Numbered migration `0014` performs the same reconciliation automatically
+for an existing database on the first deployment of this release.
 
 Custom SMTP accepts ports 1–65535 for legitimate hosted-provider variants, but resolves
 and pins only public DNS addresses and requires TLS or STARTTLS. Prefer the provider's
@@ -109,11 +124,21 @@ must use the Super Admins screen and this variable cannot replace the owner.
 4. Add the environment variables above, using the URL and token of the Turso database
    created from the V3.5.2 import snapshot.
 5. Deploy. The included `vercel.json` supplies the project configuration.
+   During startup, numbered migration `0013` safely removes stale Library placements
+   and compacts Current Research and Latest Research into contiguous positions. It does
+   not remove published Library records or their Search List eligibility.
+   Numbered migration `0014` then synchronises the System Sender, message templates and
+   unsent mail to the currently active verified Delivery mailbox.
 6. Verify `/api/health` after deployment. It should report version `3.5.2` and the
    database as configured, connected, and initialized.
-7. In **E-mail**, configure the System Sender, save a Delivery candidate, verify it to
-   promote it as Active, and authorise the sender domain at the selected provider.
+7. In **E-mail**, save a Delivery candidate, verify it to promote it as Active, and
+   authorise the sender domain at the selected provider. Verification automatically
+   replaces the System Sender E-mail everywhere, even when the old field is prefilled.
 8. Confirm `/api/cron/email` rejects an ordinary request and that the first scheduled run processes the outbox.
+
+For AWS App Runner, ECS/Fargate or another OCI-compatible host, follow
+`AWS-DEPLOYMENT.md`. The Vercel build remains `npm run build`; the host-independent
+standalone build is `npm run build:self-hosted` and is used by the included Dockerfile.
 
 Deploy to Preview first and run the automated, database and browser smoke
 checks. Production promotion remains a separate, explicit approval step.

@@ -1,5 +1,6 @@
 import PDFDocument from "pdfkit";
 import { managedPdfBlocks, type PdfContentBlock, type PdfTableCell } from "./managedContentPdfBlocks";
+import { managedPdfFonts } from "./managedContentPdfFont";
 import { managedPdfImage } from "./managedContentPdfImages";
 
 type PdfAuthor = { name?: string; affiliation?: string };
@@ -199,9 +200,16 @@ const decoratePages = (doc: PDFKit.PDFDocument, logo: Buffer) => {
 export const createManagedContentPdf = async (entry: ManagedPdfEntry, requestOrigin: string) => {
   const doc = new PDFDocument({
     size: "A4", bufferPages: true, compress: false,
+    // Vercel bundles PDFKit into the serverless function. Supplying the
+    // standard-font data explicitly prevents PDFKit from performing its
+    // package-internal `#standard-fonts/*` lookup at runtime.
+    font: managedPdfFonts.regular as unknown as string,
     margins: { top: 72, right: 54, bottom: 62, left: 54 },
     info: { Title: text(entry.header), Author: "GNSRL", Subject: labelFor(text(entry.kind)), Creator: "GNSRL" },
   });
+  doc.registerFont("Helvetica", managedPdfFonts.regular as never);
+  doc.registerFont("Helvetica-Bold", managedPdfFonts.bold as never);
+  doc.registerFont("Helvetica-Oblique", managedPdfFonts.oblique as never);
   const chunks: Buffer[] = [];
   doc.on("data", (chunk: Buffer) => chunks.push(chunk));
   const completed = new Promise<Buffer>((resolve, reject) => {

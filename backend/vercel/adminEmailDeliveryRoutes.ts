@@ -170,19 +170,27 @@ const promotionStatement = (
     snapshot.settings.security, snapshot.settings.username, encrypted, snapshot.fingerprint, userId],
 });
 
-const senderSyncStatement = (
+const senderSyncStatements = (
   snapshot: EmailDeliveryCandidateSnapshot,
   userId: number,
-): InStatement | undefined => {
-  if (!snapshot.settings.username.trim()) return undefined;
+): InStatement[] => {
+  if (!snapshot.settings.username.trim()) return [];
   let senderEmail = "";
   try { senderEmail = emailValue(snapshot.settings.username); }
-  catch { return undefined; }
-  return {
+  catch { return []; }
+  return [{
     sql: `UPDATE system_email_settings SET sender_email = ?, updated_by = ?,
-      updated_at = CURRENT_TIMESTAMP WHERE id = 1 AND TRIM(sender_email) = ''`,
+      updated_at = CURRENT_TIMESTAMP WHERE id = 1`,
     args: [senderEmail, userId],
-  };
+  }, {
+    sql: `UPDATE email_message_templates SET sender_email = ?,
+      updated_at = CURRENT_TIMESTAMP`,
+    args: [senderEmail],
+  }, {
+    sql: `UPDATE email_delivery_logs SET sender_email = ?
+      WHERE status IN ('queued', 'scheduled', 'failed')`,
+    args: [senderEmail],
+  }];
 };
 
 const auditVerification = async (
@@ -234,9 +242,10 @@ const persistVerification = async (
     await auditVerification(request, path, user, provider, "stale");
     return false;
   }
-  const promotionStatements = [promotionStatement(promotedSnapshot, encrypted, user.id)];
-  const senderSync = senderSyncStatement(promotedSnapshot, user.id);
-  if (senderSync) promotionStatements.push(senderSync);
+  const promotionStatements = [
+    promotionStatement(promotedSnapshot, encrypted, user.id),
+    ...senderSyncStatements(promotedSnapshot, user.id),
+  ];
   await auditVerification(request, path, user, provider, "promoted", promotionStatements);
   return true;
 });

@@ -13,6 +13,7 @@
   "scripts": {
     "dev": "vinext dev",
     "build": "vinext build",
+    "build:self-hosted": "GNSRL_SELF_HOSTED=1 vinext build",
     "images:home": "node scripts/optimize-home-images.mjs",
     "images:heroes": "node scripts/optimize-page-hero-images.mjs",
     "images:research": "node scripts/optimize-research-images.mjs",

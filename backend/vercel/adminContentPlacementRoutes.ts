@@ -65,7 +65,7 @@ export const handleAdminContentPlacementRoutes = async (request: Request, path: 
       replaceItemId: body.replace_item_id === undefined ? undefined : integerValue(body.replace_item_id, "Replacement", 1, Number.MAX_SAFE_INTEGER),
     }));
     await executeAuditedMutation({
-      statements: placementStatements(before, after, user.id), user, request,
+      statements: placementStatements(kind, after, user.id), user, request,
       audit: { action: "Changed placement", area: kind === "publication" ? "Library" : "Insights", summary: `${user.full_name || user.username} placed content #${id} in ${section.replaceAll("_", " ")}.`, method: "POST", path, targetId: String(id) },
     });
     return json(await boardView(kind));
@@ -77,7 +77,7 @@ export const handleAdminContentPlacementRoutes = async (request: Request, path: 
     const before = await loadPlacementBoard(kind);
     const after = translate(() => removeContentPlacement(before, id));
     await executeAuditedMutation({
-      statements: placementStatements(before, after, user.id), user, request,
+      statements: placementStatements(kind, after, user.id), user, request,
       audit: { action: "Removed placement", area: kind === "publication" ? "Library" : "Insights", summary: `${user.full_name || user.username} returned content #${id} to the Search List.`, method: "DELETE", path, targetId: String(id) },
     });
     return json(await boardView(kind));
@@ -90,7 +90,7 @@ export const handleAdminContentPlacementRoutes = async (request: Request, path: 
     const before = await loadPlacementBoard(kind);
     const after = translate(() => reorderContentSection(before, section, body.content_ids));
     await executeAuditedMutation({
-      statements: placementStatements(before, after, user.id), user, request,
+      statements: placementStatements(kind, after, user.id), user, request,
       audit: { action: "Reordered placement", area: kind === "publication" ? "Library" : "Insights", summary: `${user.full_name || user.username} reordered ${section.replaceAll("_", " ")}.`, method: "PUT", path },
     });
     return json(await boardView(kind));
@@ -103,7 +103,7 @@ export const handleAdminContentPlacementRoutes = async (request: Request, path: 
     const before = await loadPlacementBoard(kind);
     const after = translate(() => moveContentWithinSection(before, id, moveMatch[2] as "earlier" | "later"));
     await executeAuditedMutation({
-      statements: placementStatements(before, after, user.id), user, request,
+      statements: placementStatements(kind, after, user.id), user, request,
       audit: { action: "Reordered placement", area: kind === "publication" ? "Library" : "Insights", summary: `${user.full_name || user.username} moved content #${id} ${moveMatch[2]}.`, method: "POST", path, targetId: String(id) },
     });
     return json(await boardView(kind));

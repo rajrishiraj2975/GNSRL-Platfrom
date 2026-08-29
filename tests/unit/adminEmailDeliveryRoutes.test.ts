@@ -223,6 +223,14 @@ describe("Admin E-mail delivery configuration routes", () => {
         sql: expect.stringContaining("UPDATE system_email_settings SET sender_email"),
         args: ["mailbox@gmail.com", actor.id],
       }),
+      expect.objectContaining({
+        sql: expect.stringContaining("UPDATE email_message_templates SET sender_email"),
+        args: ["mailbox@gmail.com"],
+      }),
+      expect.objectContaining({
+        sql: expect.stringContaining("UPDATE email_delivery_logs SET sender_email"),
+        args: ["mailbox@gmail.com"],
+      }),
     ]));
   });
 

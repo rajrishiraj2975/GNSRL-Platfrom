@@ -5,8 +5,8 @@ interface VercelConfiguration {
   crons?: Array<{ path: string; schedule: string }>;
 }
 
-describe("Vercel Hobby deployment configuration", () => {
-  test("runs every scheduled worker no more than once per day", () => {
+describe("Vercel scheduled-worker configuration", () => {
+  test("uses Hobby-compatible daily E-mail retry and Insights schedules", () => {
     const configuration = JSON.parse(
       readFileSync(new URL("../../vercel.json", import.meta.url), "utf8"),
     ) as VercelConfiguration;

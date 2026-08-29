@@ -12,6 +12,7 @@ database support, validation scripts, documentation and all production image ass
 - One Turso database for all website configuration and operational records
 - FastAPI and SQLite compatibility backend for local development and API tests
 - Local managed-image uploads with Vercel Blob production storage
+- Separate Vercel and AWS/self-hosted standalone production builds
 - npm workspaces and Turborepo for gradual modularisation
 - Vitest regression tests, package tests and architecture-boundary checks
 - ESLint, backend syntax checks and project-specific release validation
@@ -64,6 +65,7 @@ and the production build. Run `npm test` while developing a focused change.
 - [V3.5.2 release changes](docs/RELEASE-v3.5.2.md)
 - [Complete v3.5.1 project handover manual](docs/GNSRL-v3.5.1-PROJECT-HANDOVER.md)
 - [GitHub and Vercel deployment guide](GITHUB-DEPLOYMENT.md)
+- [AWS and self-hosted container deployment guide](AWS-DEPLOYMENT.md)
 - [Complete application standards](docs/APPLICATION-STANDARDS.md)
 - [Interface standards](docs/UI-STANDARDS.md)
 - [Image and asset standards](docs/ASSET-STANDARDS.md)
@@ -85,7 +87,7 @@ build packages `/api` inside the same Node.js function as the website, so no
 separate backend deployment or public API URL is needed. Never commit `.env`,
 database tokens, uploaded user files or administrator credentials.
 
-Vercel Preview deployments must use separate preview database, storage,
+Vercel Preview and AWS staging deployments must use separate preview database, storage,
 secrets and e-mail settings. They must never connect to production resources.
 
 The repository includes a GitHub Actions validation workflow. Keep the GitHub

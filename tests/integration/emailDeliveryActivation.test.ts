@@ -54,6 +54,21 @@ describe("verified E-mail delivery activation", () => {
     mocks.verifyProvider.mockResolvedValue("gmail");
     await database.prepareDatabase();
 
+    await database.execute(
+      "UPDATE system_email_settings SET sender_email = 'namrata@gnsrl.com' WHERE id = 1",
+    );
+    await database.execute(
+      "UPDATE email_message_templates SET sender_email = 'namrata@gnsrl.com'",
+    );
+    await database.execute(
+      `INSERT INTO email_delivery_logs(recipient, sender_email, subject, content, status)
+       VALUES ('queued@example.test', 'namrata@gnsrl.com', 'Queued', 'Queued body', 'queued')`,
+    );
+    await database.execute(
+      `INSERT INTO email_delivery_logs(recipient, sender_email, subject, content, status)
+       VALUES ('accepted@example.test', 'namrata@gnsrl.com', 'Accepted', 'Accepted body', 'accepted')`,
+    );
+
     await handleAdminEmailDeliveryRoutes(put({
       provider: "gmail", smtp_host: "smtp.gmail.com", smtp_port: 587,
       security: "starttls", username: "mailbox@gmail.com", credential: "gmail-app-password",
@@ -72,6 +87,15 @@ describe("verified E-mail delivery activation", () => {
     });
     expect(await database.firstRow("SELECT sender_email FROM system_email_settings WHERE id = 1"))
       .toMatchObject({ sender_email: "mailbox@gmail.com" });
+    expect(Number((await database.firstRow(
+      "SELECT COUNT(*) AS count FROM email_message_templates WHERE sender_email = 'mailbox@gmail.com'",
+    ))?.count)).toBeGreaterThan(0);
+    expect(await database.firstRow(
+      "SELECT sender_email FROM email_delivery_logs WHERE recipient = 'queued@example.test'",
+    )).toMatchObject({ sender_email: "mailbox@gmail.com" });
+    expect(await database.firstRow(
+      "SELECT sender_email FROM email_delivery_logs WHERE recipient = 'accepted@example.test'",
+    )).toMatchObject({ sender_email: "namrata@gnsrl.com" });
 
     await handleAdminEmailDeliveryRoutes(put({
       provider: "outlook", smtp_host: "smtp-mail.outlook.com", smtp_port: 587,

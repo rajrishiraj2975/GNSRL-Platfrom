@@ -1,7 +1,8 @@
+import { after } from "next/server";
 import { handleAdminContentRoutes } from "../../../backend/vercel/adminContentRoutes";
 import { handleAdminContentPlacementRoutes } from "../../../backend/vercel/adminContentPlacementRoutes";
 import { handleAdminAuditRoutes } from "../../../backend/vercel/adminAuditRoutes";
-import { handleAdminEmailRoutes } from "../../../backend/vercel/adminEmailRoutes";
+import { handleAdminEmailRoutes, processDueEmailDeliveries } from "../../../backend/vercel/adminEmailRoutes";
 import { handleAdminEmailDeliveryRoutes } from "../../../backend/vercel/adminEmailDeliveryRoutes";
 import { handleAdminMembershipRoutes } from "../../../backend/vercel/adminMembershipRoutes";
 import { handleAdminRenewalRoutes } from "../../../backend/vercel/adminRenewalRoutes";
@@ -42,6 +43,26 @@ const immediateEmailProviderPath = (path: string) => [
   /^admin\/email-delivery-settings\/verify$/,
 ].some((pattern) => pattern.test(path));
 
+const mutatingMethod = (method: string) => ["POST", "PUT", "PATCH", "DELETE"].includes(method);
+
+const scheduleAutomaticEmailDelivery = (request: Request, path: string, response: Response) => {
+  if (!response.ok || !mutatingMethod(request.method) || immediateEmailProviderPath(path)) return;
+  after(async () => {
+    try {
+      const result = await processDueEmailDeliveries();
+      console.info("GNSRL automatic E-mail worker completed", { path, ...result });
+    } catch (error) {
+      console.error("GNSRL automatic E-mail worker failed", { path, error });
+    }
+  });
+};
+
+const deploymentTarget = () => process.env.VERCEL
+  ? "Vercel"
+  : process.env.AWS_REGION || process.env.AWS_EXECUTION_ENV
+    ? "AWS"
+    : "Self-hosted";
+
 const dispatch = async (request: Request, context: RouteContext) => {
   let path = "";
   try {
@@ -68,7 +89,7 @@ const dispatch = async (request: Request, context: RouteContext) => {
           name: "GNSRL Website",
           release: "v3.5.2",
           date: "2026-08-29",
-          target: "Vercel",
+          target: deploymentTarget(),
         },
         database: {
           configured,
@@ -116,18 +137,22 @@ const dispatch = async (request: Request, context: RouteContext) => {
       }
       return missing;
     };
-    if (path.startsWith("admin/") && ["POST", "PUT", "PATCH", "DELETE"].includes(request.method)) {
+    if (path.startsWith("admin/") && mutatingMethod(request.method)) {
       // Provider calls stay outside the request-wide transaction. Test delivery
       // commits Audit + outbox first; verification commits its result afterward.
       if (immediateEmailProviderPath(path)) return await handleRoute();
-      return await withDatabaseTransaction(async () => {
+      const response = await withDatabaseTransaction(async () => {
         const auditUser = requiresCentralMutationAudit(request.method, path)
           ? await authorize(request)
           : undefined;
         return handleRoute(auditUser);
       });
+      scheduleAutomaticEmailDelivery(request, path, response);
+      return response;
     }
-    return await handleRoute();
+    const response = await handleRoute();
+    scheduleAutomaticEmailDelivery(request, path, response);
+    return response;
   } catch (error) {
     if (error instanceof RollbackResponse) {
       await recordFailedAdminMutation(request, path, error.response.status);

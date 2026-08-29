@@ -68,7 +68,7 @@ describe("numbered database migrations", () => {
     const firstRuntime = await import("../../backend/vercel/database");
     await expect(firstRuntime.prepareDatabase()).resolves.toBeUndefined();
     const applied = await firstRuntime.rows("SELECT id, checksum FROM schema_migrations ORDER BY id");
-    expect(applied.map((row) => String(row.id))).toEqual(["0001", "0002", "0003", "0004", "0005", "0006", "0007", "0008", "0009", "0010", "0011", "0012"]);
+    expect(applied.map((row) => String(row.id))).toEqual(["0001", "0002", "0003", "0004", "0005", "0006", "0007", "0008", "0009", "0010", "0011", "0012", "0013", "0014"]);
     expect(applied.find((row) => row.id === "0009")?.checksum)
       .toBe("74e65d2d7b212b1821cc6cc9a4b590ed7855afccedc63a3350d8a404de2c5bd9");
     expect(applied.find((row) => row.id === "0010")?.checksum)
@@ -114,8 +114,58 @@ describe("numbered database migrations", () => {
       "INSERT INTO content_placements(content_id, surface, position) VALUES (?, 'insights.explore', 1)",
       [Number(retiredExplore?.id)],
     );
+    const repairCandidates = await firstRuntime.rows(
+      "SELECT id FROM content_entries WHERE kind = 'publication' ORDER BY id LIMIT 3",
+    );
+    expect(repairCandidates).toHaveLength(3);
+    const [firstPublication, secondPublication, stalePublication] = repairCandidates.map((row) => Number(row.id));
+    await firstRuntime.execute(
+      `UPDATE content_entries SET workflow_status = 'live', is_published = 1, is_searchable = 1
+       WHERE id IN (?, ?)`,
+      [firstPublication, secondPublication],
+    );
+    await firstRuntime.execute(
+      "UPDATE content_entries SET workflow_status = 'deleted', is_published = 0 WHERE id = ?",
+      [stalePublication],
+    );
+    await firstRuntime.execute(
+      "INSERT INTO content_placements(content_id, surface, position) VALUES (?, 'library.current', 4)",
+      [firstPublication],
+    );
+    await firstRuntime.execute(
+      "INSERT INTO content_placements(content_id, surface, position) VALUES (?, 'library.current', 8)",
+      [secondPublication],
+    );
+    await firstRuntime.execute(
+      "INSERT INTO content_placements(content_id, surface, position) VALUES (?, 'library.current', 12)",
+      [stalePublication],
+    );
+    await firstRuntime.execute(
+      "UPDATE system_email_settings SET sender_email = 'namrata@gnsrl.com' WHERE id = 1",
+    );
+    await firstRuntime.execute(
+      "UPDATE email_message_templates SET sender_email = 'namrata@gnsrl.com'",
+    );
+    await firstRuntime.execute(
+      `INSERT INTO email_delivery_logs(recipient, sender_email, subject, content, status)
+       VALUES ('queued@example.test', 'namrata@gnsrl.com', 'Queued', 'Queued body', 'queued')`,
+    );
+    await firstRuntime.execute(
+      `INSERT INTO email_delivery_logs(recipient, sender_email, subject, content, status)
+       VALUES ('accepted@example.test', 'namrata@gnsrl.com', 'Accepted', 'Accepted body', 'accepted')`,
+    );
+    await firstRuntime.execute(
+      `INSERT OR REPLACE INTO email_delivery_active_settings(
+        id, provider, smtp_host, smtp_port, smtp_security, smtp_username,
+        encrypted_credential, active_fingerprint, candidate_updated_at, activated_by, activated_at
+      ) VALUES (1, 'gmail', 'smtp.gmail.com', 587, 'starttls', ?, 'fixture',
+        'fixture-fingerprint', CURRENT_TIMESTAMP, NULL, CURRENT_TIMESTAMP)`,
+      ["saksham@gnsrl.com"],
+    );
     await firstRuntime.execute("DELETE FROM schema_migrations WHERE id = '0006'");
     await firstRuntime.execute("DELETE FROM schema_migrations WHERE id = '0007'");
+    await firstRuntime.execute("DELETE FROM schema_migrations WHERE id = '0013'");
+    await firstRuntime.execute("DELETE FROM schema_migrations WHERE id = '0014'");
     firstRuntime.getDatabase().close();
 
     vi.resetModules();
@@ -125,8 +175,29 @@ describe("numbered database migrations", () => {
     const responderPermissions = JSON.parse(String((await restartedRuntime.firstRow("SELECT permissions_json FROM roles WHERE name = 'Legacy Contact Responder'"))?.permissions_json));
     expect(responderPermissions).toEqual(["contact.enquiry.view", "contact.enquiry.reply"]);
     expect(Number((await restartedRuntime.firstRow("SELECT COUNT(*) AS count FROM content_placements WHERE surface = 'insights.explore'"))?.count)).toBe(0);
+    expect(await restartedRuntime.rows(
+      "SELECT content_id, position FROM content_placements WHERE surface = 'library.current' ORDER BY position",
+    )).toEqual([
+      expect.objectContaining({ content_id: firstPublication, position: 1 }),
+      expect.objectContaining({ content_id: secondPublication, position: 2 }),
+    ]);
+    expect(await restartedRuntime.firstRow(
+      "SELECT id FROM content_placements WHERE content_id = ?",
+      [stalePublication],
+    )).toBeUndefined();
     expect(await restartedRuntime.firstRow("SELECT is_published, is_searchable FROM content_entries WHERE slug = 'retired-explore-placement'"))
       .toMatchObject({ is_published: 1, is_searchable: 1 });
+    expect(await restartedRuntime.firstRow("SELECT sender_email FROM system_email_settings WHERE id = 1"))
+      .toMatchObject({ sender_email: "saksham@gnsrl.com" });
+    expect(Number((await restartedRuntime.firstRow(
+      "SELECT COUNT(*) AS count FROM email_message_templates WHERE sender_email = 'saksham@gnsrl.com'",
+    ))?.count)).toBeGreaterThan(0);
+    expect(await restartedRuntime.firstRow(
+      "SELECT sender_email FROM email_delivery_logs WHERE recipient = 'queued@example.test'",
+    )).toMatchObject({ sender_email: "saksham@gnsrl.com" });
+    expect(await restartedRuntime.firstRow(
+      "SELECT sender_email FROM email_delivery_logs WHERE recipient = 'accepted@example.test'",
+    )).toMatchObject({ sender_email: "namrata@gnsrl.com" });
     restartedRuntime.getDatabase().close();
   }, 15_000);
 });

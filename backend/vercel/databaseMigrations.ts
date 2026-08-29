@@ -414,6 +414,60 @@ export const migrations: NumberedMigration[] = [
   },
   { id: "0011", name: "provider-accepted-email-delivery-evidence", statements: ["ALTER TABLE email_delivery_logs ADD COLUMN accepted_at TEXT", "ALTER TABLE email_delivery_logs ADD COLUMN provider_message_id TEXT NOT NULL DEFAULT ''", "UPDATE email_delivery_logs SET status = 'accepted', accepted_at = COALESCE(accepted_at, sent_at) WHERE status = 'sent'"] },
   { id: "0012", name: "ordered-library-authors-and-affiliations", run: ensureContentColumns },
+  {
+    id: "0013",
+    name: "repair-public-content-placement-sequences",
+    statements: [
+      `DELETE FROM content_placements
+       WHERE NOT EXISTS (
+         SELECT 1 FROM content_entries
+         WHERE content_entries.id = content_placements.content_id
+           AND content_entries.is_published = 1
+           AND content_entries.is_searchable = 1
+           AND content_entries.workflow_status IN ('live', 'record')
+           AND (
+             (content_entries.kind = 'publication' AND content_placements.surface IN ('library.current', 'library.latest'))
+             OR (content_entries.kind = 'insight' AND content_placements.surface = 'insights.featured')
+           )
+       )`,
+      `UPDATE content_placements
+       SET position = position + 1000000, updated_at = CURRENT_TIMESTAMP`,
+      `WITH ranked AS (
+         SELECT id, ROW_NUMBER() OVER (PARTITION BY surface ORDER BY position, id) AS repaired_position
+         FROM content_placements
+       )
+       UPDATE content_placements
+       SET position = (SELECT repaired_position FROM ranked WHERE ranked.id = content_placements.id),
+           updated_at = CURRENT_TIMESTAMP`,
+    ],
+  },
+  {
+    id: "0014",
+    name: "synchronize-active-delivery-system-sender",
+    statements: [
+      `UPDATE system_email_settings
+       SET sender_email = LOWER(TRIM((SELECT smtp_username FROM email_delivery_active_settings WHERE id = 1))),
+           updated_by = (SELECT activated_by FROM email_delivery_active_settings WHERE id = 1),
+           updated_at = CURRENT_TIMESTAMP
+       WHERE id = 1 AND EXISTS (
+         SELECT 1 FROM email_delivery_active_settings
+         WHERE id = 1 AND TRIM(smtp_username) LIKE '%_@_%._%'
+       )`,
+      `UPDATE email_message_templates
+       SET sender_email = LOWER(TRIM((SELECT smtp_username FROM email_delivery_active_settings WHERE id = 1))),
+           updated_at = CURRENT_TIMESTAMP
+       WHERE EXISTS (
+         SELECT 1 FROM email_delivery_active_settings
+         WHERE id = 1 AND TRIM(smtp_username) LIKE '%_@_%._%'
+       )`,
+      `UPDATE email_delivery_logs
+       SET sender_email = LOWER(TRIM((SELECT smtp_username FROM email_delivery_active_settings WHERE id = 1)))
+       WHERE status IN ('queued', 'scheduled', 'failed') AND EXISTS (
+         SELECT 1 FROM email_delivery_active_settings
+         WHERE id = 1 AND TRIM(smtp_username) LIKE '%_@_%._%'
+       )`,
+    ],
+  },
 ];
 
 /**

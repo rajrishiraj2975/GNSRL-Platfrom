@@ -46,7 +46,7 @@ describe("Admin E-mail test controls", () => {
     expect(panel).toContain("result.sender");
     expect(panel).toContain("senderEmailLocked");
     expect(panel).toContain("readOnly={senderEmailLocked}");
-    expect(panel).toContain("This verified delivery mailbox is the locked System Sender E-mail");
+    expect(panel).toContain("This follows the active verified Delivery mailbox. Verify a new mailbox under Delivery to replace it everywhere.");
     expect(panel).toContain("onActivated={refreshSender}");
   });
 

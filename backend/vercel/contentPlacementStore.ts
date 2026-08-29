@@ -1,8 +1,7 @@
 import type { InStatement } from "@libsql/client/web";
-import {
-  contentPlacementChanges,
-  type ContentPlacementItem,
-  type ContentShowcaseSection,
+import type {
+  ContentPlacementItem,
+  ContentShowcaseSection,
 } from "../modules/content/contentPlacement";
 import { rows } from "./database";
 
@@ -18,6 +17,29 @@ export const sectionBySurface = Object.fromEntries(
   Object.entries(surfaceBySection).map(([section, surface]) => [surface, section]),
 ) as Record<string, ContentShowcaseSection>;
 
+const placementSurfaces: Record<ManagedContentKind, readonly string[]> = {
+  publication: [surfaceBySection.current_research, surfaceBySection.latest_research],
+  insight: [surfaceBySection.featured],
+};
+
+/**
+ * Older deployments could retain gaps after a placed record was retired. Keep
+ * the Admin board operable while the numbered migration repairs persisted data.
+ */
+export const normalizePlacementBoard = (
+  items: readonly ContentPlacementItem[],
+): ContentPlacementItem[] => {
+  const next = items.map((item) => ({ ...item }));
+  const sections = [...new Set(next.flatMap((item) => item.showcaseSection ? [item.showcaseSection] : []))];
+  for (const section of sections) {
+    next
+      .filter((item) => item.showcaseSection === section)
+      .sort((left, right) => Number(left.position) - Number(right.position) || left.id - right.id)
+      .forEach((item, index) => { item.position = index + 1; });
+  }
+  return next;
+};
+
 export const loadPlacementBoard = async (kind: ManagedContentKind): Promise<ContentPlacementItem[]> => {
   const records = await rows(
     `SELECT entries.*, placements.surface AS showcase_surface, placements.position AS showcase_position
@@ -28,35 +50,43 @@ export const loadPlacementBoard = async (kind: ManagedContentKind): Promise<Cont
      ORDER BY entries.id`,
     [kind],
   );
-  return records.map((record) => ({
-    id: Number(record.id),
-    kind: kind === "publication" ? "library" : "insight",
-    isPublished: Boolean(Number(record.is_published)),
-    isSearchable: Boolean(Number(record.is_searchable)),
-    showcaseSection: sectionBySurface[String(record.showcase_surface ?? "")] ?? null,
-    position: record.showcase_position === null || record.showcase_position === undefined
-      ? null
-      : Number(record.showcase_position),
-    contentType: String(record.content_type ?? ""),
-    interviewFormat: String(record.interview_format ?? ""),
-    publishedAt: String(record.published_at || record.created_at || ""),
+  return normalizePlacementBoard(records.map((record) => {
+    const storedSurface = String(record.showcase_surface ?? "");
+    const showcaseSection = placementSurfaces[kind].includes(storedSurface)
+      ? sectionBySurface[storedSurface] ?? null
+      : null;
+    return {
+      id: Number(record.id),
+      kind: kind === "publication" ? "library" : "insight",
+      isPublished: Boolean(Number(record.is_published)),
+      isSearchable: Boolean(Number(record.is_searchable)),
+      showcaseSection,
+      position: showcaseSection && record.showcase_position !== null && record.showcase_position !== undefined
+        ? Number(record.showcase_position)
+        : null,
+      contentType: String(record.content_type ?? ""),
+      interviewFormat: String(record.interview_format ?? ""),
+      publishedAt: String(record.published_at || record.created_at || ""),
+    } satisfies ContentPlacementItem;
   }));
 };
 
 export const placementStatements = (
-  before: readonly ContentPlacementItem[],
+  kind: ManagedContentKind,
   after: readonly ContentPlacementItem[],
   actorId: number,
 ): InStatement[] => {
-  const changes = contentPlacementChanges(before, after);
-  const deletes = changes.map((change) => ({
-    sql: "DELETE FROM content_placements WHERE content_id = ?",
-    args: [change.id],
-  }));
-  const inserts = changes.filter((change) => change.showcaseSection && change.position).map((change) => ({
+  const surfaces = placementSurfaces[kind];
+  const reset = {
+    sql: `DELETE FROM content_placements
+      WHERE surface IN (${surfaces.map(() => "?").join(", ")})
+        OR content_id IN (SELECT id FROM content_entries WHERE kind = ?)`,
+    args: [...surfaces, kind],
+  };
+  const inserts = after.filter((item) => item.showcaseSection && item.position).map((item) => ({
     sql: `INSERT INTO content_placements(content_id, surface, position, created_by)
       VALUES (?, ?, ?, ?)`,
-    args: [change.id, surfaceBySection[change.showcaseSection!], change.position!, actorId],
+    args: [item.id, surfaceBySection[item.showcaseSection!], item.position!, actorId],
   }));
-  return [...deletes, ...inserts];
+  return [reset, ...inserts];
 };

@@ -7,7 +7,7 @@
 - Architecture: Vinext/React frontend with same-origin TypeScript API
 - Database: one external Turso database
 - Release date: 29 August 2026
-- Deployment targets: GitHub source control and Vercel
+- Deployment targets: GitHub source control, Vercel and AWS/OCI container hosts
 
 ## Final production state
 
@@ -17,11 +17,20 @@
 - Role, permission, Super Admin, password and single-session controls included
 - Audit, e-mail outbox, scheduled delivery and protected workflow records included
 - Library and Insights placement, ordering, searchable records and detail pages included
+- Numbered migration `0013` repairs legacy Library Current/Latest ordering gaps on
+  deployment, and every later placement change persists a complete contiguous sequence
+- Numbered migration `0014` makes the active verified Delivery mailbox the authoritative
+  System Sender, replacing any prefilled Sender/template address and updating unsent mail
+  while preserving accepted delivery history
 - Managed Website, Contact and Access settings included
 - Shared contracts, access control, design tokens and architecture boundaries included
 - Responsive interface and image-display standards included
 - Optimized production assets included under `public/images`
 - GitHub validation and Vercel deployment configuration included
+- Docker/OCI standalone build, AWS deployment guide and runtime health check included
+- Branded PDF downloads embed their complete fonts and do not rely on host-installed files
+- Every workflow E-mail dispatches immediately after a successful transaction; Vercel
+  retains a daily safety worker and AWS uses an hourly worker for delays and durable retries
 - The handover folder contains a private, import-ready Turso data snapshot and source
   upload archive under `deployment-data`; both are explicitly excluded from Git and
   the Vercel bundle
@@ -62,8 +71,10 @@ Before export, the release passed lint, strict TypeScript, unit and integration
 tests, workspace tests, architecture, line-count, asset and route validation,
 Python compilation and the production build.
 
-Final evidence: 55 test files and 294 tests passed; 438 named production images
+Final evidence: 57 test files and 302 tests passed; 438 named production images
 were present and referenced; the production dependency audit reported zero known
 vulnerabilities; local Website, Admin, Library, Insights, Membership, managed-image
-and health requests returned HTTP 200. The health response identified `3.5.2` and
-reported the copied local database as configured, connected and initialized.
+and health requests returned HTTP 200. Both the ordinary Vercel-style production build
+and the AWS/self-hosted standalone build served a branded PDF as `application/pdf`.
+The health response identified `3.5.2` and reported the copied local database as
+configured, connected and initialized.
