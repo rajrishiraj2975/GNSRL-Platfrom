@@ -16,6 +16,7 @@ import { clearMemberVisibility, reorderMemberList, setMemberVisibility } from ".
 import {
   approveMembershipApplication,
   changeMemberActivation,
+  recoverDeletedMember,
   rejectMembershipApplication,
 } from "./modules/membership/membershipLifecycleService";
 import { memberView, membershipFormView, membershipIdView, membershipRequestView } from "./serializers";
@@ -336,6 +337,20 @@ export const handleAdminMembershipRoutes = async (request: Request, path: string
       await execute("UPDATE admin_sessions SET ended_at = CURRENT_TIMESTAMP WHERE user_id = ? AND ended_at IS NULL", [Number(linkedUser.id)]);
     }
     return json({ status: "deleted", id: memberId, membership_id: stringValue(member.membership_id) });
+  }
+
+  const restoreMemberMatch = path.match(/^admin\/members\/(\d+)\/restore$/);
+  if (request.method === "POST" && restoreMemberMatch) {
+    const user = await authorizePermission(request, "membership.member.change_status");
+    if (!user.is_super_admin) throw new ApiError(403, "Only the Super Admin can recover deleted member records");
+    const memberId = Number(restoreMemberMatch[1]);
+    const member = await firstRow("SELECT * FROM members WHERE id = ?", [memberId]);
+    if (!member) throw new ApiError(404, "Member not found");
+    if (!booleanFromDb(member.is_deleted)) throw new ApiError(409, "Only a deleted member can be recovered");
+    await recoverDeletedMember({
+      request, actor: user, member: member as Record<string, unknown>, memberId,
+    });
+    return json(await memberWithAdminView(memberId));
   }
 
   const profileMatch = path.match(/^admin\/members\/(\d+)\/profile$/);

@@ -39,4 +39,11 @@ describe("Admin page alignment standards", () => {
     expect(members).toContain('className="memberPlacementAction"');
     expect(members).toContain('className="memberProfileImageUrl"');
   });
+
+  test("offers Super Admin recovery for deleted members with the same Membership ID", () => {
+    const members = source("../../app/admin/components/MembersPanel.tsx");
+    expect(members).toContain("Recover ${member.full_name} with the same Membership ID");
+    expect(members).toContain("/admin/members/${member.id}/restore");
+    expect(members).toContain("previous Admin access will remain disabled");
+  });
 });

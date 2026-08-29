@@ -99,6 +99,14 @@ Vercel function bundle are loaded from the trusted public deployment origin. A s
 download must return HTTP 200 with `Content-Type: application/pdf`; a `.json` browser
 download indicates an API error response and must not be treated as a generated PDF.
 
+Member deletion is recoverable from **Membership → Members → Inactive** by a Super
+Admin. Recovery updates the existing soft-deleted record instead of creating a new
+member, so the internal record, Membership ID, application link and any retained form
+answers stay unchanged. Recovery deliberately leaves the membership inactive (or
+Expired when its end date has passed), hidden from public pages, and without former
+Admin roles or login access. Review and reactivate or renew it separately. A membership
+application that was independently deleted before recovery is not recreated.
+
 ## Environment isolation
 
 - Production uses the production Turso database, production Blob store,

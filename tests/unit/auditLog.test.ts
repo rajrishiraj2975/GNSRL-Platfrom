@@ -36,6 +36,7 @@ describe("central Admin mutation Audit policy", () => {
     expect(transactionallyAuditedPath("admin/membership-requests/12/approve")).toBe(true);
     expect(transactionallyAuditedPath("admin/membership-requests/12/reject")).toBe(true);
     expect(transactionallyAuditedPath("admin/members/9/activation")).toBe(true);
+    expect(transactionallyAuditedPath("admin/members/9/restore")).toBe(true);
     expect(requiresCentralMutationAudit("PUT", "admin/members/9")).toBe(true);
     expect(requiresCentralMutationAudit("GET", "admin/members/9")).toBe(false);
   });

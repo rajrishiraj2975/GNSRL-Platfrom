@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowUpDown, ChevronDown, ChevronUp, GripVertical, Pencil, Trash2, UserRoundCheck, UserRoundX } from "lucide-react";
+import { ArrowUpDown, ChevronDown, ChevronUp, GripVertical, Pencil, RotateCcw, Trash2, UserRoundCheck, UserRoundX } from "lucide-react";
 import { createAdminResource, deleteAdminResource, getAdminResource, updateAdminResource, uploadAdminImage } from "../api";
 import type { AdminPermission, MemberProfileDraft, MembershipRecord } from "../types";
 import { AdminMediaGuidance } from "./AdminMediaGuidance";
@@ -54,6 +54,7 @@ export const MembersPanel = ({ isSuperAdmin, permissions, token }: MembersPanelP
   const [isSaving, setIsSaving] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [deletingId, setDeletingId] = useState<number | null>(null);
+  const [recoveringId, setRecoveringId] = useState<number | null>(null);
   const [togglingId, setTogglingId] = useState<number | null>(null);
   const [appliedSortBy, setAppliedSortBy] = useState<MemberSort>("id");
   const [appliedSortOrder, setAppliedSortOrder] = useState<SortOrder>("asc");
@@ -240,6 +241,20 @@ export const MembersPanel = ({ isSuperAdmin, permissions, token }: MembersPanelP
     finally { setDeletingId(null); }
   };
 
+  const recoverMember = async (member: MembershipRecord) => {
+    if (!window.confirm(`Recover ${member.full_name} with Membership ID ${member.membership_id}?\n\nThe same record and ID will be restored as inactive. Public visibility and previous Admin access will remain disabled until separately reviewed.`)) return;
+    setRecoveringId(member.id); setMessage("");
+    try {
+      const recovered = await createAdminResource<undefined, MembershipRecord>(`/admin/members/${member.id}/restore`, token);
+      setMembers((current) => current.map((item) => item.id === recovered.id ? recovered : item));
+      await loadMemberCounts();
+      setMessage(recovered.membership_status === "expired"
+        ? `${member.full_name} was recovered with the same Membership ID ${member.membership_id}. The membership remains Expired and must be renewed.`
+        : `${member.full_name} was recovered with the same Membership ID ${member.membership_id}. Reactivate the membership after review.`);
+    } catch (error) { setMessage(error instanceof Error ? error.message : "Unable to recover this member"); }
+    finally { setRecoveringId(null); }
+  };
+
   const toggleActivation = async (member: MembershipRecord, keepEditorOpen = false) => {
     const nextActive = !member.is_active;
     let reason = "";
@@ -301,11 +316,13 @@ export const MembersPanel = ({ isSuperAdmin, permissions, token }: MembersPanelP
           <strong>{member.membership_id}</strong>
           <span className="memberIdentity"><i aria-hidden="true" className={`memberStatusDot ${member.membership_status}`} title={membershipStatusLabels[member.membership_status]} /><span>{member.full_name}<small>{member.email}</small></span></span>
           {activeTab === "admins" ? <><span className="memberAdminRoles">{member.admin_roles.length ? member.admin_roles.map((role) => <small key={role}>{role}</small>) : <small>No role assigned</small>}</span><span className={`memberLoginState${member.admin_login_active ? " active" : ""}`}>{member.admin_login_active ? "Enabled" : "Disabled"}</span><span>{member.end_date}</span><span className="memberListStatus"><i className={`memberStatusDot ${member.membership_status}`} />{membershipStatusLabels[member.membership_status]}</span></> : activeTab === "inactive" ? <><span>{member.start_date}</span><span>{member.end_date}</span><span className="memberInactiveDetail">{member.membership_status === "deactivated" ? member.deactivation_reason || "Manually deactivated" : member.membership_status === "deleted" ? `Deleted ${member.deleted_at || ""}` : "Membership ended"}</span><span className="memberListStatus"><i className={`memberStatusDot ${member.membership_status}`} />{membershipStatusLabels[member.membership_status]}</span></> : <><span>{member.start_date}</span><span>{member.renewed_on || "—"}</span><span>{member.end_date}</span><span className="memberPositionCell"><strong>{visibilityLabels[member.public_visibility]}</strong><small>{member.public_visibility === "about" ? "Shown first on Team" : member.public_visibility === "team" ? "Team page only" : "Hidden publicly"}</small></span></>}
-          <div className="adminRowActions">{!member.is_deleted ? <>
+          <div className="adminRowActions">{member.is_deleted ? <>
+            {isSuperAdmin ? <button aria-label={`Recover ${member.full_name} with the same Membership ID`} disabled={recoveringId === member.id} onClick={() => void recoverMember(member)} title={`Recover ${member.membership_id}`} type="button"><RotateCcw /></button> : null}
+          </> : <>
             <button aria-label={`Edit ${member.full_name}`} onClick={() => editMember(member)} title={`Edit ${member.full_name}`} type="button"><Pencil /></button>
             {isSuperAdmin && member.membership_status !== "expired" && !member.admin_is_super_admin ? <button aria-label={`${member.is_active ? "Deactivate" : "Activate"} ${member.full_name}`} disabled={togglingId === member.id} onClick={() => void toggleActivation(member)} type="button">{member.is_active ? <UserRoundX /> : <UserRoundCheck />}</button> : null}
             {isSuperAdmin && !member.admin_is_super_admin ? <button aria-label={`Delete ${member.full_name}`} className="dangerIconButton" disabled={deletingId === member.id} onClick={() => void deleteMember(member)} type="button"><Trash2 /></button> : null}
-          </> : null}</div>
+          </>}</div>
         </article>)}
       </div> : null}
 

@@ -58,7 +58,7 @@ export const transactionallyAuditedPath = (path: string) => [
   /^admin\/super-admins(?:\/|$)/,
   /^admin\/users\/\d+\/roles$/,
   /^admin\/membership-requests\/\d+\/(?:approve|reject)$/,
-  /^admin\/members\/\d+\/activation$/,
+  /^admin\/members\/\d+\/(?:activation|restore)$/,
 ].some((pattern) => pattern.test(path));
 
 export const requiresCentralMutationAudit = (method: string, path: string) => (
@@ -78,6 +78,7 @@ const actionFor = (method: string, segments: string[]) => {
     order: "Reordered",
     placement: "Changed placement",
     reject: "Rejected",
+    restore: "Recovered",
     return: "Returned",
     roles: "Changed roles",
     visibility: "Changed visibility",

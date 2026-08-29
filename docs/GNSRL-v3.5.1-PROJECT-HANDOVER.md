@@ -584,7 +584,22 @@ Deactivation is an audited transaction. It:
 Reactivation is explicit. Deleted members must be restored and deactivated members must
 be reactivated before renewal.
 
-### 11.4 About and Team ordering
+### 11.4 Deleted-member recovery
+
+A Super Admin can use **Recover** on a Deleted row in the Inactive tab. The operation
+restores the existing soft-deleted row, not a replacement, and therefore preserves the
+same internal member record, Membership ID and `request_id`. The linked membership
+application and every stored answer remain available when that application data was not
+independently deleted earlier. Missing or separately deleted application data is never
+manufactured or overwritten by recovery.
+
+Recovery is intentionally conservative: the member remains inactive (or Expired when
+the saved end date has passed), is hidden from About and Team, and receives no former
+Admin roles or login access. The Super Admin must separately review and reactivate a
+valid membership or complete a renewal for an expired membership. The recovery itself
+is written to the Audit Log with the retained Membership ID.
+
+### 11.5 About and Team ordering
 
 About and Team lists support ordered placement and drag behavior. About membership has
 the first positions on Team according to the approved public-display rule. Visibility
@@ -1471,6 +1486,7 @@ test recipients.
 | `integration/databaseMigrations.test.ts` | Fresh and restarted database migration behavior. |
 | `integration/databaseTransactions.test.ts` | Audit rollback and request-scoped transaction reuse. |
 | `integration/membershipLifecycleAtomicity.test.ts` | Approval/rejection/deactivation plus Audit/outbox atomicity. |
+| `integration/memberRecovery.test.ts` | Same-record recovery, Membership ID and application-answer retention, access safety and Audit. |
 | `integration/renewalConcurrency.test.ts` | Competing renewal transitions. |
 | `unit/adminAlignmentStandards.test.ts` | Admin grid/control alignment contracts. |
 | `unit/adminAuditRoutes.test.ts` | SA-only Audit deletion archive, notification and lock. |

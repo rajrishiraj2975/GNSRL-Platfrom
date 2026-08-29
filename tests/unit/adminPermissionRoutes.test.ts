@@ -50,7 +50,7 @@ vi.mock("../../backend/vercel/memberPositions", () => ({
   clearMemberVisibility: vi.fn(), reorderMemberList: vi.fn(), setMemberVisibility: vi.fn(),
 }));
 vi.mock("../../backend/vercel/modules/membership/membershipLifecycleService", () => ({
-  approveMembershipApplication: vi.fn(), changeMemberActivation: vi.fn(), rejectMembershipApplication: vi.fn(),
+  approveMembershipApplication: vi.fn(), changeMemberActivation: vi.fn(), recoverDeletedMember: vi.fn(), rejectMembershipApplication: vi.fn(),
 }));
 vi.mock("../../backend/vercel/modules/adminAccess/adminOnboardingService", () => ({ assignAdminRolesWithOnboarding: vi.fn() }));
 vi.mock("../../backend/vercel/transactionalEvents", () => ({ executeAuditedMutation: vi.fn() }));

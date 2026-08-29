@@ -14,6 +14,9 @@
 - Public website and administration panel included
 - Real public and Admin routes with same-origin API handlers included
 - Membership application, approval, member, renewal and payment workflows included
+- Deleted members can be recovered by a Super Admin on the same database record and
+  Membership ID. Their retained application and form answers remain linked, while
+  public visibility, former Admin roles and login access stay disabled pending review
 - Role, permission, Super Admin, password and single-session controls included
 - Audit, e-mail outbox, scheduled delivery and protected workflow records included
 - Library and Insights placement, ordering, searchable records and detail pages included
@@ -72,7 +75,7 @@ Before export, the release passed lint, strict TypeScript, unit and integration
 tests, workspace tests, architecture, line-count, asset and route validation,
 Python compilation and the production build.
 
-Final evidence: 57 test files and 303 tests passed; 438 named production images
+Final evidence: 58 test files and 305 tests passed; 438 named production images
 were present and referenced; the production dependency audit reported zero known
 vulnerabilities; local Website, Admin, Library, Insights, Membership, managed-image
 and health requests returned HTTP 200. Both the ordinary Vercel-style production build

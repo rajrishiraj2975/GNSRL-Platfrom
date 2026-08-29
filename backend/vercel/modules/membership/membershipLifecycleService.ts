@@ -42,6 +42,13 @@ type ActivationInput = {
   eventKey?: string;
 };
 
+type RecoveryInput = {
+  request: Request;
+  actor: AuthorizedUser;
+  member: DatabaseRecord;
+  memberId: number;
+};
+
 const dateString = (date: Date) => date.toISOString().slice(0, 10);
 
 const addMonths = (start: Date, months: number) => {
@@ -278,4 +285,45 @@ export const changeMemberActivation = async (input: ActivationInput) => {
     }
     throw error;
   }
+};
+
+/**
+ * Restores the same soft-deleted member row and Membership ID. Membership and
+ * Admin access deliberately remain inactive until separately reviewed.
+ */
+export const recoverDeletedMember = async (input: RecoveryInput) => {
+  const email = stringValue(input.member.email).toLowerCase();
+  const fullName = stringValue(input.member.full_name);
+  const membershipId = stringValue(input.member.membership_id);
+  await executeAuditedMutation({
+    request: input.request,
+    user: input.actor,
+    statements: [
+      {
+        sql: `UPDATE members SET is_deleted = 0, deleted_at = NULL, deleted_by = NULL,
+          is_active = 0, show_on_about = 0, show_on_team = 0, display_order = 0,
+          position_code = '', deactivated_at = CURRENT_TIMESTAMP,
+          deactivation_reason = 'Recovered from Deleted; Super Admin activation required'
+          WHERE id = ? AND is_deleted = 1`,
+        args: [input.memberId],
+      },
+      {
+        sql: "UPDATE admin_users SET is_active = 0 WHERE username = ? OR secondary_email = ?",
+        args: [email, email],
+      },
+      {
+        sql: `UPDATE admin_sessions SET ended_at = CURRENT_TIMESTAMP WHERE ended_at IS NULL
+          AND user_id IN (SELECT id FROM admin_users WHERE username = ? OR secondary_email = ?)`,
+        args: [email, email],
+      },
+    ],
+    audit: {
+      action: "Recovered member",
+      area: "Members",
+      summary: `${input.actor.full_name || input.actor.username} recovered ${fullName} with the same Membership ID ${membershipId}; Membership and Admin access remain inactive pending review.`,
+      method: "POST",
+      path: `admin/members/${input.memberId}/restore`,
+      targetId: String(input.memberId),
+    },
+  });
 };
