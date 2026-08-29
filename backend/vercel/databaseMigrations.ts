@@ -465,7 +465,7 @@ export const migrations: NumberedMigration[] = [
        WHERE status IN ('queued', 'scheduled', 'failed') AND EXISTS (
          SELECT 1 FROM email_delivery_active_settings
          WHERE id = 1 AND TRIM(smtp_username) LIKE '%_@_%._%'
-      )`,
+       )`,
     ],
   },
   {

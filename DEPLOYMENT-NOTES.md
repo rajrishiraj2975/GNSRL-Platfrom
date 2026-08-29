@@ -144,6 +144,10 @@ must use the Super Admins screen and this variable cannot replace the owner.
    not remove published Library records or their Search List eligibility.
    Numbered migration `0014` then synchronises the System Sender, message templates and
    unsent mail to the currently active verified Delivery mailbox.
+   Migration `0014` is checksum-locked to the production value
+   `96706c0e56d6bb331ebe53d04fa68cefd527f7207289ba0b15a3a74d7f276ab8`.
+   Never reformat or edit an applied migration; place every later database change in a
+   new migration number. The automated migration test enforces this production checksum.
    Numbered migration `0015` keeps only the first four ranked documents in each of
    Current Research and Latest Research. Older overflow is not deleted or unpublished;
    it automatically returns to the unlimited Search List.

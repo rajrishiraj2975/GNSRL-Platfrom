@@ -73,6 +73,10 @@ describe("numbered database migrations", () => {
       .toBe("74e65d2d7b212b1821cc6cc9a4b590ed7855afccedc63a3350d8a404de2c5bd9");
     expect(applied.find((row) => row.id === "0010")?.checksum)
       .toBe("93911bb4272b9a7cc9dce917370a2de32317d70db635d152c240da7b9d2a9f76");
+    // Released migrations are immutable. This guard catches whitespace-only edits too,
+    // because production databases compare the exact recorded checksum at startup.
+    expect(applied.find((row) => row.id === "0014")?.checksum)
+      .toBe("96706c0e56d6bb331ebe53d04fa68cefd527f7207289ba0b15a3a74d7f276ab8");
     expect(await firstRuntime.firstRow(
       "SELECT provider, smtp_host, smtp_port, smtp_security, encrypted_credential FROM email_delivery_settings WHERE id = 1",
     )).toMatchObject({

@@ -24,7 +24,8 @@
   deployment, and every later placement change persists a complete contiguous sequence
 - Numbered migration `0014` makes the active verified Delivery mailbox the authoritative
   System Sender, replacing any prefilled Sender/template address and updating unsent mail
-  while preserving accepted delivery history
+  while preserving accepted delivery history. Its production checksum is regression-tested
+  so even formatting-only edits cannot block Turso initialization
 - Numbered migration `0015` enforces four-document Current Research and Latest Research
   sections. Any older overflow safely returns to Search List without unpublishing content
 - Library placement now supports explicit full-section replacement, two-way movement and
