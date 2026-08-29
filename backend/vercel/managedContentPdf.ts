@@ -2,6 +2,7 @@ import PDFDocument from "pdfkit";
 import { managedPdfBlocks, type PdfContentBlock, type PdfTableCell } from "./managedContentPdfBlocks";
 import { managedPdfFonts } from "./managedContentPdfFont";
 import { managedPdfImage } from "./managedContentPdfImages";
+import { managedPdfBrandLogo } from "./managedContentPdfLogo";
 
 type PdfAuthor = { name?: string; affiliation?: string };
 type ManagedPdfEntry = Record<string, unknown> & {
@@ -217,8 +218,6 @@ export const createManagedContentPdf = async (entry: ManagedPdfEntry, requestOri
     doc.on("error", reject);
   });
   const origins = [requestOrigin, text(process.env.PUBLIC_SITE_URL)].filter(Boolean);
-  const logo = await managedPdfImage("/images/shared/brand/gnsrl-primary-logo.png", origins);
-
   doc.font("Helvetica-Bold").fontSize(9).fillColor(colors.orange)
     .text(`GNSRL ${labelFor(text(entry.kind))}`, { characterSpacing: 1.2 }).moveDown(0.7);
   doc.font("Helvetica-Bold").fontSize(27).fillColor(colors.navy)
@@ -248,7 +247,7 @@ export const createManagedContentPdf = async (entry: ManagedPdfEntry, requestOri
     sectionLabel(doc, "Citation");
     doc.font("Helvetica").fontSize(9.5).fillColor(colors.ink).text(text(entry.citation_text), { lineGap: 2 });
   }
-  decoratePages(doc, logo.buffer);
+  decoratePages(doc, managedPdfBrandLogo);
   doc.end();
   return completed;
 };

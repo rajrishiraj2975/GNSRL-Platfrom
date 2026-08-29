@@ -1,8 +1,11 @@
-import { describe, expect, test } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { managedPdfBlocks } from "../../backend/vercel/managedContentPdfBlocks";
 import { createManagedContentPdf } from "../../backend/vercel/managedContentPdf";
+import { managedPdfImage } from "../../backend/vercel/managedContentPdfImages";
+
+afterEach(() => vi.unstubAllGlobals());
 
 describe("GNSRL managed-content PDF", () => {
   test("supplies portable font data instead of relying on host package aliases", async () => {
@@ -16,6 +19,34 @@ describe("GNSRL managed-content PDF", () => {
     expect(source).toContain('registerFont("Helvetica"');
     expect(source).toContain('registerFont("Helvetica-Bold"');
     expect(source).toContain('registerFont("Helvetica-Oblique"');
+    expect(source).toContain('from "./managedContentPdfLogo"');
+    expect(source).toContain("decoratePages(doc, managedPdfBrandLogo)");
+    expect(source).not.toContain('managedPdfImage("/images/shared/brand/gnsrl-primary-logo.png"');
+  });
+
+  test("loads public content images from the deployment origin when Vercel does not trace the file", async () => {
+    const logo = await readFile(
+      new URL("../../public/images/shared/brand/gnsrl-primary-logo.png", import.meta.url),
+    );
+    const fetchMock = vi.fn().mockResolvedValue(new Response(logo, {
+      status: 200,
+      headers: { "Content-Type": "image/png", "Content-Length": String(logo.length) },
+    }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const image = await managedPdfImage(
+      "/images/not-traced-into-the-serverless-function.png",
+      ["https://gnsrl-vercel-deployment-v01.vercel.app"],
+    );
+
+    expect(fetchMock).toHaveBeenCalledOnce();
+    expect(String(fetchMock.mock.calls[0]?.[0])).toBe(
+      "https://gnsrl-vercel-deployment-v01.vercel.app/images/not-traced-into-the-serverless-function.png",
+    );
+    expect(fetchMock.mock.calls[0]?.[1]).toMatchObject({ redirect: "error" });
+    expect(image.width).toBe(110);
+    expect(image.height).toBe(111);
+    expect(image.buffer.subarray(1, 4).toString()).toBe("PNG");
   });
 
   test("preserves document order, images, captions and table structure", () => {

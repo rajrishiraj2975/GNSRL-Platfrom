@@ -12,7 +12,8 @@ container host.
 - AWS/self-hosted container configuration and standalone runtime build
 - Single Turso database architecture
 - Safe environment-variable templates
-- Host-independent branded PDF generation with complete embedded Manrope fonts
+- Host-independent branded PDF generation with complete embedded Manrope fonts and
+  an embedded approved GNSRL page-header logo
 
 Local build outputs, dependencies, caches, secrets and large master-image working files
 are excluded from the Vercel bundle. At the owner's request, this handover folder also
@@ -91,6 +92,12 @@ Custom SMTP accepts ports 1–65535 for legitimate hosted-provider variants, but
 and pins only public DNS addresses and requires TLS or STARTTLS. Prefer the provider's
 documented submission ports—normally 465 (TLS), 587 or 2525 (STARTTLS)—and never point it
 at an unrelated public service.
+
+PDF generation does not read the page-header logo from the deployed filesystem. The logo
+is embedded in the server function, and managed content images that are not present in a
+Vercel function bundle are loaded from the trusted public deployment origin. A successful
+download must return HTTP 200 with `Content-Type: application/pdf`; a `.json` browser
+download indicates an API error response and must not be treated as a generated PDF.
 
 ## Environment isolation
 

@@ -38,9 +38,21 @@ const remoteImage = async (source: string, allowedOrigins: readonly string[]) =>
 
 /** Rasterize managed images so PNG, JPG, WebP, GIF and SVG are safely embedded. */
 export const managedPdfImage = async (source: string, allowedOrigins: readonly string[]) => {
-  const raw = /^https?:\/\//i.test(source)
-    ? await remoteImage(source, allowedOrigins)
-    : await localImage(source);
+  let raw: Buffer;
+  if (/^https?:\/\//i.test(source)) {
+    raw = await remoteImage(source, allowedOrigins);
+  } else {
+    try {
+      raw = await localImage(source);
+    } catch (error) {
+      if (!(error instanceof Error && "code" in error && error.code === "ENOENT")) throw error;
+      const origin = allowedOrigins.find((candidate) => {
+        try { return ["http:", "https:"].includes(new URL(candidate).protocol); } catch { return false; }
+      });
+      if (!origin) throw error;
+      raw = await remoteImage(new URL(source, origin).toString(), allowedOrigins);
+    }
+  }
   const converted = await sharp(raw, { limitInputPixels: 40_000_000, animated: false })
     .rotate()
     .resize({ width: 1800, height: 1800, fit: "inside", withoutEnlargement: true })

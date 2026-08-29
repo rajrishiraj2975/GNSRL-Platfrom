@@ -28,7 +28,8 @@
 - Optimized production assets included under `public/images`
 - GitHub validation and Vercel deployment configuration included
 - Docker/OCI standalone build, AWS deployment guide and runtime health check included
-- Branded PDF downloads embed their complete fonts and do not rely on host-installed files
+- Branded PDF downloads embed their complete fonts and approved header logo, and deployed
+  content images fall back to the trusted site origin instead of relying on Vercel function files
 - Every workflow E-mail dispatches immediately after a successful transaction; Vercel
   retains a daily safety worker and AWS uses an hourly worker for delays and durable retries
 - The handover folder contains a private, import-ready Turso data snapshot and source
@@ -71,7 +72,7 @@ Before export, the release passed lint, strict TypeScript, unit and integration
 tests, workspace tests, architecture, line-count, asset and route validation,
 Python compilation and the production build.
 
-Final evidence: 57 test files and 302 tests passed; 438 named production images
+Final evidence: 57 test files and 303 tests passed; 438 named production images
 were present and referenced; the production dependency audit reported zero known
 vulnerabilities; local Website, Admin, Library, Insights, Membership, managed-image
 and health requests returned HTTP 200. Both the ordinary Vercel-style production build
