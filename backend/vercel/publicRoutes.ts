@@ -20,6 +20,11 @@ import {
   socialView,
 } from "./serializers";
 import { surfaceBySection } from "./contentPlacementStore";
+import {
+  COMPLETE_SEARCH_INITIAL_LIMIT,
+  FEATURED_INSIGHT_SHOWCASE_LIMIT,
+  LIBRARY_SHOWCASE_VISIBLE_LIMIT,
+} from "../modules/content/contentPlacement";
 import { createManagedContentPdf } from "./managedContentPdf";
 import { outboxInsertStatement } from "./transactionalEvents";
 
@@ -187,15 +192,14 @@ export const handlePublicRoutes = async (request: Request, path: string) => {
       return { items: matches.slice(0, limit).map(publicContentView), total: matches.length, has_more: matches.length > limit };
     };
     if (kind === "publication") {
-      const current = placed("current_research", 4);
-      const latest = placed("latest_research", 4);
-      const fallback = allRows.filter((item) => !item.showcase_surface);
+      const current = placed("current_research", LIBRARY_SHOWCASE_VISIBLE_LIMIT);
+      const latest = placed("latest_research", LIBRARY_SHOWCASE_VISIBLE_LIMIT);
       return freshJson({
-        current_research: current.total ? current : { items: fallback.slice(0, 4).map(publicContentView), total: Math.min(4, fallback.length), has_more: false },
-        latest_research: latest.total ? latest : { items: fallback.slice(4, 8).map(publicContentView), total: Math.max(0, Math.min(4, fallback.length - 4)), has_more: false },
+        current_research: current,
+        latest_research: latest,
       });
     }
-    const featured = placed("featured", 2);
+    const featured = placed("featured", FEATURED_INSIGHT_SHOWCASE_LIMIT);
     const fallback = allRows.filter((item) => !item.showcase_surface);
     const fallbackFeatured = fallback.filter((item) => Boolean(Number(item.is_featured))).slice(0, 2);
     return freshJson({
@@ -214,13 +218,19 @@ export const handlePublicRoutes = async (request: Request, path: string) => {
     const domain = kind === "program" ? (url.searchParams.get("domain") ?? "").trim() : "";
     const category = kind === "publication" ? (url.searchParams.get("category") ?? "").trim() : "";
     const showcase = (url.searchParams.get("showcase") ?? "").trim();
+    const searchListOnly = url.searchParams.get("search_list") === "true";
     const sort = url.searchParams.get("sort") === "oldest" ? "oldest" : "newest";
     const requestAll = url.searchParams.get("all") === "true";
+    if (searchListOnly && kind !== "publication") throw new ApiError(422, "Search List is available only for Library records");
     const showcaseSurface = Object.entries(surfaceBySection).find(([section]) => section === showcase)?.[1] ?? "";
     if (showcase && !showcaseSurface) throw new ApiError(422, "Showcase filter is invalid");
     const archiveQuery = Boolean(search || domain || category || showcaseSurface || requestAll);
-    const effectiveLimit = archiveQuery ? limit : Math.min(limit, 8);
-    const ordering = !archiveQuery
+    const effectiveLimit = searchListOnly
+      ? Math.min(limit, COMPLETE_SEARCH_INITIAL_LIMIT)
+      : archiveQuery ? limit : Math.min(limit, COMPLETE_SEARCH_INITIAL_LIMIT);
+    const ordering = searchListOnly
+      ? "content_entries.published_at DESC, content_entries.created_at DESC, content_entries.id DESC"
+      : !archiveQuery
       ? "CASE WHEN content_entries.display_order > 0 THEN 0 ELSE 1 END ASC, content_entries.display_order ASC, content_entries.created_at DESC, content_entries.id DESC"
       : kind === "insight"
         ? `content_entries.published_at ${sort === "oldest" ? "ASC" : "DESC"}, content_entries.created_at DESC, content_entries.id DESC`
@@ -240,6 +250,13 @@ export const handlePublicRoutes = async (request: Request, path: string) => {
       validVideo,
     ];
     const argumentsList: Array<string | number> = [kind];
+    if (searchListOnly) {
+      conditions.push(`NOT EXISTS (
+        SELECT 1 FROM content_placements
+        WHERE content_placements.content_id = content_entries.id
+          AND content_placements.surface IN ('library.current', 'library.latest')
+      )`);
+    }
     if (search) {
       conditions.push(searchFilter);
       argumentsList.push(...(kind === "insight"

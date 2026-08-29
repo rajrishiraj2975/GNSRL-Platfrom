@@ -465,7 +465,35 @@ export const migrations: NumberedMigration[] = [
        WHERE status IN ('queued', 'scheduled', 'failed') AND EXISTS (
          SELECT 1 FROM email_delivery_active_settings
          WHERE id = 1 AND TRIM(smtp_username) LIKE '%_@_%._%'
+      )`,
+    ],
+  },
+  {
+    id: "0015",
+    name: "enforce-four-document-library-showcases",
+    statements: [
+      `DELETE FROM content_placements
+       WHERE id IN (
+         SELECT id FROM (
+           SELECT id,
+             ROW_NUMBER() OVER (PARTITION BY surface ORDER BY position, id) AS section_rank
+           FROM content_placements
+           WHERE surface IN ('library.current', 'library.latest')
+         ) AS ranked
+         WHERE section_rank > 4
        )`,
+      `UPDATE content_placements
+       SET position = position + 1000000, updated_at = CURRENT_TIMESTAMP
+       WHERE surface IN ('library.current', 'library.latest')`,
+      `WITH ranked AS (
+         SELECT id, ROW_NUMBER() OVER (PARTITION BY surface ORDER BY position, id) AS repaired_position
+         FROM content_placements
+         WHERE surface IN ('library.current', 'library.latest')
+       )
+       UPDATE content_placements
+       SET position = (SELECT repaired_position FROM ranked WHERE ranked.id = content_placements.id),
+           updated_at = CURRENT_TIMESTAMP
+       WHERE id IN (SELECT id FROM ranked)`,
     ],
   },
 ];

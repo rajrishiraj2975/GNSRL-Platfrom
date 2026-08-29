@@ -25,6 +25,10 @@
 - Numbered migration `0014` makes the active verified Delivery mailbox the authoritative
   System Sender, replacing any prefilled Sender/template address and updating unsent mail
   while preserving accepted delivery history
+- Numbered migration `0015` enforces four-document Current Research and Latest Research
+  sections. Any older overflow safely returns to Search List without unpublishing content
+- Library placement now supports explicit full-section replacement, two-way movement and
+  gap-free ordering; the public page shows 4 Current, 4 Latest and the first 8 Search List records
 - Managed Website, Contact and Access settings included
 - Shared contracts, access control, design tokens and architecture boundaries included
 - Responsive interface and image-display standards included
@@ -75,7 +79,7 @@ Before export, the release passed lint, strict TypeScript, unit and integration
 tests, workspace tests, architecture, line-count, asset and route validation,
 Python compilation and the production build.
 
-Final evidence: 58 test files and 305 tests passed; 438 named production images
+Final evidence: 59 test files and 309 tests passed; 438 named production images
 were present and referenced; the production dependency audit reported zero known
 vulnerabilities; local Website, Admin, Library, Insights, Membership, managed-image
 and health requests returned HTTP 200. Both the ordinary Vercel-style production build

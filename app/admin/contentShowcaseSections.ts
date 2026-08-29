@@ -12,8 +12,8 @@ export type ShowcaseSectionOption = {
 
 export const showcaseSections: Record<ManagedShowcaseKind, readonly ShowcaseSectionOption[]> = {
   publication: [
-    { value: "current_research", label: "Current Research", surface: "library.current", capacity: null, visibleLimit: 4 },
-    { value: "latest_research", label: "Latest Research", surface: "library.latest", capacity: null, visibleLimit: 4 },
+    { value: "current_research", label: "Current Research", surface: "library.current", capacity: 4, visibleLimit: 4 },
+    { value: "latest_research", label: "Latest Research", surface: "library.latest", capacity: 4, visibleLimit: 4 },
   ],
   insight: [
     { value: "featured", label: "Featured", surface: "insights.featured", capacity: 2, visibleLimit: 2 },

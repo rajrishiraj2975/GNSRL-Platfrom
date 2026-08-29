@@ -1,4 +1,5 @@
-export const LIBRARY_SHOWCASE_VISIBLE_LIMIT = 4;
+export const LIBRARY_SHOWCASE_CAPACITY = 4;
+export const LIBRARY_SHOWCASE_VISIBLE_LIMIT = LIBRARY_SHOWCASE_CAPACITY;
 export const FEATURED_INSIGHT_SHOWCASE_LIMIT = 2;
 export const COMPLETE_SEARCH_INITIAL_LIMIT = 8;
 
@@ -49,16 +50,18 @@ export class ContentPlacementError extends Error {
 }
 
 const librarySectionSet = new Set<ContentShowcaseSection>(libraryShowcaseSections);
-const insightSectionSet = new Set<ContentShowcaseSection>(insightShowcaseSections);
 const contentSectionSet = new Set<ContentShowcaseSection>([
   ...libraryShowcaseSections,
   ...insightShowcaseSections,
 ]);
 
-const sectionCapacity = (section: ContentShowcaseSection) => {
-  if (section !== "featured") throw new ContentPlacementError(422, "INVALID_SECTION", "Only Featured Insights has curated positions");
-  return FEATURED_INSIGHT_SHOWCASE_LIMIT;
-};
+export const showcaseSectionCapacity = (section: ContentShowcaseSection) => (
+  librarySectionSet.has(section) ? LIBRARY_SHOWCASE_CAPACITY : FEATURED_INSIGHT_SHOWCASE_LIMIT
+);
+
+const sectionCapacityMessage = (section: ContentShowcaseSection) => librarySectionSet.has(section)
+  ? `This Library section can contain no more than ${showcaseSectionCapacity(section)} documents`
+  : `Featured Insights can contain no more than ${showcaseSectionCapacity(section)} records`;
 
 export const isContentShowcaseSection = (value: unknown): value is ContentShowcaseSection => (
   typeof value === "string" && contentSectionSet.has(value as ContentShowcaseSection)
@@ -158,8 +161,8 @@ export const assertContentPlacementIntegrity = (items: readonly ContentPlacement
     if (positions.some((position, index) => position !== index + 1)) {
       throw new ContentPlacementError(409, "NON_CONTIGUOUS_POSITIONS", "Showcase positions must be contiguous", { section });
     }
-    if (insightSectionSet.has(section) && sectionItems.length > sectionCapacity(section)) {
-      throw new ContentPlacementError(409, "SECTION_OVER_CAPACITY", `This Insight showcase can contain no more than ${sectionCapacity(section)} records`, { section });
+    if (sectionItems.length > showcaseSectionCapacity(section)) {
+      throw new ContentPlacementError(409, "SECTION_OVER_CAPACITY", sectionCapacityMessage(section), { section });
     }
   }
 };
@@ -195,13 +198,17 @@ export const placeContent = (
 
   let targetIds = orderedInSection(working, request.targetSection).map((candidate) => candidate.id);
   let replacementIndex: number | undefined;
-  if (insightSectionSet.has(request.targetSection) && targetIds.length >= sectionCapacity(request.targetSection)) {
+  if (targetIds.length >= showcaseSectionCapacity(request.targetSection)) {
     if (request.replaceItemId === undefined) {
       throw new ContentPlacementError(
         409,
         "REPLACEMENT_REQUIRED",
         "Section full: select an item to replace or cancel",
-        { section: request.targetSection, replaceableItemIds: targetIds },
+        {
+          section: request.targetSection,
+          capacity: showcaseSectionCapacity(request.targetSection),
+          replaceableItemIds: targetIds,
+        },
       );
     }
     replacementIndex = targetIds.indexOf(request.replaceItemId);

@@ -68,7 +68,7 @@ describe("numbered database migrations", () => {
     const firstRuntime = await import("../../backend/vercel/database");
     await expect(firstRuntime.prepareDatabase()).resolves.toBeUndefined();
     const applied = await firstRuntime.rows("SELECT id, checksum FROM schema_migrations ORDER BY id");
-    expect(applied.map((row) => String(row.id))).toEqual(["0001", "0002", "0003", "0004", "0005", "0006", "0007", "0008", "0009", "0010", "0011", "0012", "0013", "0014"]);
+    expect(applied.map((row) => String(row.id))).toEqual(["0001", "0002", "0003", "0004", "0005", "0006", "0007", "0008", "0009", "0010", "0011", "0012", "0013", "0014", "0015"]);
     expect(applied.find((row) => row.id === "0009")?.checksum)
       .toBe("74e65d2d7b212b1821cc6cc9a4b590ed7855afccedc63a3350d8a404de2c5bd9");
     expect(applied.find((row) => row.id === "0010")?.checksum)
@@ -115,14 +115,14 @@ describe("numbered database migrations", () => {
       [Number(retiredExplore?.id)],
     );
     const repairCandidates = await firstRuntime.rows(
-      "SELECT id FROM content_entries WHERE kind = 'publication' ORDER BY id LIMIT 3",
+      "SELECT id FROM content_entries WHERE kind = 'publication' ORDER BY id LIMIT 6",
     );
-    expect(repairCandidates).toHaveLength(3);
-    const [firstPublication, secondPublication, stalePublication] = repairCandidates.map((row) => Number(row.id));
+    expect(repairCandidates).toHaveLength(6);
+    const [firstPublication, secondPublication, thirdPublication, fourthPublication, overflowPublication, stalePublication] = repairCandidates.map((row) => Number(row.id));
     await firstRuntime.execute(
       `UPDATE content_entries SET workflow_status = 'live', is_published = 1, is_searchable = 1
-       WHERE id IN (?, ?)`,
-      [firstPublication, secondPublication],
+       WHERE id IN (?, ?, ?, ?, ?)`,
+      [firstPublication, secondPublication, thirdPublication, fourthPublication, overflowPublication],
     );
     await firstRuntime.execute(
       "UPDATE content_entries SET workflow_status = 'deleted', is_published = 0 WHERE id = ?",
@@ -137,7 +137,19 @@ describe("numbered database migrations", () => {
       [secondPublication],
     );
     await firstRuntime.execute(
+      "INSERT INTO content_placements(content_id, surface, position) VALUES (?, 'library.current', 10)",
+      [thirdPublication],
+    );
+    await firstRuntime.execute(
       "INSERT INTO content_placements(content_id, surface, position) VALUES (?, 'library.current', 12)",
+      [fourthPublication],
+    );
+    await firstRuntime.execute(
+      "INSERT INTO content_placements(content_id, surface, position) VALUES (?, 'library.current', 14)",
+      [overflowPublication],
+    );
+    await firstRuntime.execute(
+      "INSERT INTO content_placements(content_id, surface, position) VALUES (?, 'library.current', 16)",
       [stalePublication],
     );
     await firstRuntime.execute(
@@ -166,6 +178,7 @@ describe("numbered database migrations", () => {
     await firstRuntime.execute("DELETE FROM schema_migrations WHERE id = '0007'");
     await firstRuntime.execute("DELETE FROM schema_migrations WHERE id = '0013'");
     await firstRuntime.execute("DELETE FROM schema_migrations WHERE id = '0014'");
+    await firstRuntime.execute("DELETE FROM schema_migrations WHERE id = '0015'");
     firstRuntime.getDatabase().close();
 
     vi.resetModules();
@@ -180,7 +193,13 @@ describe("numbered database migrations", () => {
     )).toEqual([
       expect.objectContaining({ content_id: firstPublication, position: 1 }),
       expect.objectContaining({ content_id: secondPublication, position: 2 }),
+      expect.objectContaining({ content_id: thirdPublication, position: 3 }),
+      expect.objectContaining({ content_id: fourthPublication, position: 4 }),
     ]);
+    expect(await restartedRuntime.firstRow(
+      "SELECT id FROM content_placements WHERE content_id = ?",
+      [overflowPublication],
+    )).toBeUndefined();
     expect(await restartedRuntime.firstRow(
       "SELECT id FROM content_placements WHERE content_id = ?",
       [stalePublication],

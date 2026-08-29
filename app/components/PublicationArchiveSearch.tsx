@@ -28,10 +28,17 @@ export const PublicationArchiveSearch = () => {
 
   useEffect(() => {
     const controller = new AbortController();
-    const parameters = new URLSearchParams({ kind: "publication", limit: "100", sort: sortOrder });
+    const hasCriteria = Boolean(deferredQuery || category !== "all" || domain !== "all" || published !== "all" || showcase !== "all");
+    const parameters = new URLSearchParams({
+      kind: "publication",
+      limit: hasCriteria ? "100" : "8",
+      sort: sortOrder,
+    });
     if (deferredQuery) parameters.set("search", deferredQuery);
     if (category !== "all") parameters.set("category", category);
     if (showcase !== "all") parameters.set("showcase", showcase);
+    if (!hasCriteria) parameters.set("search_list", "true");
+    if (domain !== "all" || published !== "all") parameters.set("all", "true");
     fetch(`${apiRoot}/public/content?${parameters}`, { signal: controller.signal })
       .then((response) => response.ok ? response.json() : Promise.reject(new Error("Search unavailable")))
       .then(setEntries)

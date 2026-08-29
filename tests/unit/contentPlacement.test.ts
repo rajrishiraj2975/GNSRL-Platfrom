@@ -88,42 +88,79 @@ describe("Content placement integrity", () => {
       placed(1, "current_research", 1, { isSearchable: false }),
     ]), "CONTENT_NOT_PUBLIC");
   });
+
+  test("rejects more than four documents in either Library showcase", () => {
+    expectPlacementError(() => assertContentPlacementIntegrity(
+      Array.from({ length: 5 }, (_, index) => placed(index + 1, "current_research", index + 1)),
+    ), "SECTION_OVER_CAPACITY");
+    expectPlacementError(() => assertContentPlacementIntegrity(
+      Array.from({ length: 5 }, (_, index) => placed(index + 1, "latest_research", index + 1)),
+    ), "SECTION_OVER_CAPACITY");
+  });
 });
 
 describe("Library placement", () => {
-  test("shows four cards per row while retaining ranked overflow and complete search", () => {
+  test("shows four cards in each curated section and the newest eight in complete search", () => {
     const board = [
-      ...Array.from({ length: 6 }, (_, index) => placed(index + 1, "current_research", index + 1)),
-      ...Array.from({ length: 5 }, (_, index) => placed(index + 7, "latest_research", index + 1)),
-      record(12),
-      record(13, { isPublished: false, isSearchable: false }),
+      ...Array.from({ length: 4 }, (_, index) => placed(index + 1, "current_research", index + 1)),
+      ...Array.from({ length: 4 }, (_, index) => placed(index + 5, "latest_research", index + 1)),
+      ...Array.from({ length: 5 }, (_, index) => record(index + 9)),
+      record(14, { isPublished: false, isSearchable: false }),
     ];
 
     const projection = projectLibraryPlacement(board);
 
     expect(ids(projection.currentResearch.visible)).toEqual([1, 2, 3, 4]);
-    expect(projection.currentResearch.total).toBe(6);
-    expect(projection.currentResearch.hasMore).toBe(true);
-    expect(ids(projection.latestResearch.visible)).toEqual([7, 8, 9, 10]);
-    expect(projection.latestResearch.total).toBe(5);
-    expect(projection.latestResearch.hasMore).toBe(true);
-    expect(projection.completeSearch.total).toBe(12);
+    expect(projection.currentResearch.total).toBe(4);
+    expect(projection.currentResearch.hasMore).toBe(false);
+    expect(ids(projection.latestResearch.visible)).toEqual([5, 6, 7, 8]);
+    expect(projection.latestResearch.total).toBe(4);
+    expect(projection.latestResearch.hasMore).toBe(false);
+    expect(projection.completeSearch.total).toBe(13);
     expect(projection.completeSearch.initial).toHaveLength(8);
-    expect(ids(projection.completeSearch.all)).toContain(5);
-    expect(ids(projection.completeSearch.all)).toContain(11);
-    expect(ids(projection.completeSearch.all)).not.toContain(13);
+    expect(ids(projection.completeSearch.all)).toContain(4);
+    expect(ids(projection.completeSearch.all)).toContain(13);
+    expect(ids(projection.completeSearch.all)).not.toContain(14);
   });
 
-  test("allows unlimited ranked Library records and places a record in one category only", () => {
-    const board = Array.from({ length: 5 }, (_, index) => placed(index + 1, "current_research", index + 1));
-    const moved = placeContent(board, { itemId: 2, targetSection: "latest_research" });
+  test("requires an explicit replacement when a four-document Library section is full", () => {
+    const board = [
+      ...Array.from({ length: 4 }, (_, index) => placed(index + 1, "current_research", index + 1)),
+      record(5),
+    ];
+    expectPlacementError(() => placeContent(board, {
+      itemId: 5,
+      targetSection: "current_research",
+    }), "REPLACEMENT_REQUIRED");
 
-    expect(ids(moved.filter((item) => item.showcaseSection === "current_research"))).toEqual([1, 3, 4, 5]);
-    expect(moved.filter((item) => item.showcaseSection === "current_research").map((item) => item.position)).toEqual([1, 2, 3, 4]);
-    expect(moved.find((item) => item.id === 2)).toMatchObject({
-      showcaseSection: "latest_research",
-      position: 1,
+    const moved = placeContent(board, {
+      itemId: 5,
+      targetSection: "current_research",
+      replaceItemId: 2,
     });
+
+    expect(ids(moved.filter((item) => item.showcaseSection === "current_research").sort(byPosition))).toEqual([1, 5, 3, 4]);
+    expect(moved.filter((item) => item.showcaseSection === "current_research").sort(byPosition).map((item) => item.position)).toEqual([1, 2, 3, 4]);
+    expect(moved.find((item) => item.id === 2)).toMatchObject({
+      showcaseSection: null,
+      position: null,
+    });
+  });
+
+  test("moves between two full Library sections without blocking and returns the replacement to Search List", () => {
+    const board = [
+      ...Array.from({ length: 4 }, (_, index) => placed(index + 1, "current_research", index + 1)),
+      ...Array.from({ length: 4 }, (_, index) => placed(index + 5, "latest_research", index + 1)),
+    ];
+    const moved = placeContent(board, {
+      itemId: 1,
+      targetSection: "latest_research",
+      replaceItemId: 5,
+    });
+
+    expect(ids(moved.filter((item) => item.showcaseSection === "current_research").sort(byPosition))).toEqual([2, 3, 4]);
+    expect(ids(moved.filter((item) => item.showcaseSection === "latest_research").sort(byPosition))).toEqual([1, 6, 7, 8]);
+    expect(moved.find((item) => item.id === 5)).toMatchObject({ showcaseSection: null, position: null });
   });
 
   test("supports drag placement at an explicit zero-based index", () => {

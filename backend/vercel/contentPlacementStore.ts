@@ -1,7 +1,8 @@
 import type { InStatement } from "@libsql/client/web";
-import type {
-  ContentPlacementItem,
-  ContentShowcaseSection,
+import {
+  showcaseSectionCapacity,
+  type ContentPlacementItem,
+  type ContentShowcaseSection,
 } from "../modules/content/contentPlacement";
 import { rows } from "./database";
 
@@ -23,8 +24,8 @@ const placementSurfaces: Record<ManagedContentKind, readonly string[]> = {
 };
 
 /**
- * Older deployments could retain gaps after a placed record was retired. Keep
- * the Admin board operable while the numbered migration repairs persisted data.
+ * Older deployments could retain gaps or more records than a section now permits.
+ * Keep the Admin board operable while the numbered migration repairs persisted data.
  */
 export const normalizePlacementBoard = (
   items: readonly ContentPlacementItem[],
@@ -32,10 +33,17 @@ export const normalizePlacementBoard = (
   const next = items.map((item) => ({ ...item }));
   const sections = [...new Set(next.flatMap((item) => item.showcaseSection ? [item.showcaseSection] : []))];
   for (const section of sections) {
-    next
+    const ordered = next
       .filter((item) => item.showcaseSection === section)
-      .sort((left, right) => Number(left.position) - Number(right.position) || left.id - right.id)
-      .forEach((item, index) => { item.position = index + 1; });
+      .sort((left, right) => Number(left.position) - Number(right.position) || left.id - right.id);
+    ordered.forEach((item, index) => {
+      if (index >= showcaseSectionCapacity(section)) {
+        item.showcaseSection = null;
+        item.position = null;
+      } else {
+        item.position = index + 1;
+      }
+    });
   }
   return next;
 };

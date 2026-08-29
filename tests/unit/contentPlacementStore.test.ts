@@ -36,6 +36,24 @@ describe("content placement persistence", () => {
       ]);
   });
 
+  test("returns legacy Library overflow to Search List so movement never starts blocked", () => {
+    const normalized = normalizePlacementBoard(
+      Array.from({ length: 6 }, (_, index) => libraryItem(index + 1, "current_research", index + 10)),
+    );
+
+    expect(normalized.slice(0, 4).map(({ showcaseSection, position }) => ({ showcaseSection, position })))
+      .toEqual([
+        { showcaseSection: "current_research", position: 1 },
+        { showcaseSection: "current_research", position: 2 },
+        { showcaseSection: "current_research", position: 3 },
+        { showcaseSection: "current_research", position: 4 },
+      ]);
+    expect(normalized.slice(4)).toEqual(expect.arrayContaining([
+      expect.objectContaining({ showcaseSection: null, position: null }),
+      expect.objectContaining({ showcaseSection: null, position: null }),
+    ]));
+  });
+
   test("rewrites the complete Library placement board before inserting clean ranks", () => {
     const statements = placementStatements("publication", [
       libraryItem(1, "current_research", 1),

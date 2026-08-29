@@ -33,6 +33,7 @@ describe("published content status movement", () => {
 
     expect(component).toContain("!showcaseManaged && canManagePlacement ? <>");
     expect(showcaseSections.publication.map((section) => section.label)).toEqual(["Current Research", "Latest Research"]);
+    expect(showcaseSections.publication.map((section) => section.capacity)).toEqual([4, 4]);
     expect(showcaseSections.insight.map((section) => section.label)).toEqual(["Featured"]);
     expect(showcaseSections.insight.map((section) => section.capacity)).toEqual([2]);
     expect(insights).toContain("insightShowcaseGroups.map");
@@ -41,6 +42,7 @@ describe("published content status movement", () => {
     expect(insights).toContain("<strong>Market Watch</strong>");
     expect(library).toContain("publicationShowcaseGroups.map");
     expect(library).toContain("<strong>Search List</strong>");
+    expect(library).toContain("Search List has no Admin limit; its first eight appear initially on the public page");
   });
 
   test("uses placement surfaces as the authoritative grouping and preserves section order", () => {

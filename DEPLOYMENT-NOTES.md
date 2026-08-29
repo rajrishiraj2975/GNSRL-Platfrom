@@ -144,6 +144,9 @@ must use the Super Admins screen and this variable cannot replace the owner.
    not remove published Library records or their Search List eligibility.
    Numbered migration `0014` then synchronises the System Sender, message templates and
    unsent mail to the currently active verified Delivery mailbox.
+   Numbered migration `0015` keeps only the first four ranked documents in each of
+   Current Research and Latest Research. Older overflow is not deleted or unpublished;
+   it automatically returns to the unlimited Search List.
 6. Verify `/api/health` after deployment. It should report version `3.5.2` and the
    database as configured, connected, and initialized.
 7. In **E-mail**, save a Delivery candidate, verify it to promote it as Active, and

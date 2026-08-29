@@ -6,11 +6,18 @@ const source = (path: string) => readFileSync(new URL(path, import.meta.url), "u
 describe("public showcase layout contracts", () => {
   test("Current and Latest Research both use one four-card desktop grid", () => {
     const component = source("../../app/components/LibraryShowcases.tsx");
+    const search = source("../../app/components/PublicationArchiveSearch.tsx");
+    const publicRoutes = source("../../backend/vercel/publicRoutes.ts");
     const styles = source("../../app/styles/publications-page.css");
 
     expect(component.match(/className="libraryRecordGrid/g)).toHaveLength(2);
     expect(component).toContain("showcases.current_research.items.slice(0, 4)");
     expect(component).toContain("showcases.latest_research.items.slice(0, 4)");
+    expect(search).toContain('parameters.set("search_list", "true")');
+    expect(search).toContain("filtered.slice(0, 8)");
+    expect(publicRoutes).toContain("COMPLETE_SEARCH_INITIAL_LIMIT");
+    expect(publicRoutes).toContain("content_placements.surface IN ('library.current', 'library.latest')");
+    expect(publicRoutes).not.toContain("current.total ? current");
     expect(styles).toMatch(/\.libraryRecordGrid\{[^}]*grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
   });
 

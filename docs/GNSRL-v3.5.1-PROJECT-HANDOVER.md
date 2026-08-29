@@ -817,14 +817,21 @@ contributions, funding, conflict, acknowledgements and references where applicab
 
 | Section | Backend capacity | Public first view |
 |---|---:|---:|
-| Current Research | Ranked without a fixed stored capacity | 4 cards |
-| Latest Research | Ranked without a fixed stored capacity | 4 cards |
-| Search List | Every other approved/searchable record | Complete searchable catalogue |
+| Current Research | 4 documents | 4 cards |
+| Latest Research | 4 documents | 4 cards |
+| Search List | Unlimited approved/searchable records | First 8 unplaced records |
 
-When a ranked section has more than four records, the public page shows a section-specific
-search link. An Admin can move a published record between Current Research, Latest
-Research and Search List, use up/down buttons, drag by the order handle or use keyboard
-reordering. A placement transaction rewrites only affected positions.
+An Admin can move a published record between Current Research, Latest Research and Search
+List, use up/down buttons, drag by the order handle or use keyboard reordering. When the
+target section already has four documents, the Admin must explicitly choose which record
+returns to Search List; no record is silently displaced. The placement transaction writes
+the complete board atomically with unique, contiguous positions.
+
+Search List has no Admin-side capacity. The public Library page initially displays its
+newest eight unplaced records. Entering a search or choosing a Library filter searches the
+complete approved catalogue, including Current and Latest records. Numbered migration
+`0015` returns any legacy fifth-or-later Current/Latest assignments to Search List while
+preserving their publication and search eligibility.
 
 ### 17.3 Library appearance
 
@@ -1485,6 +1492,7 @@ test recipients.
 | `architecture/architecture-boundaries.test.ts` | Frontend/backend/package import rules. |
 | `integration/databaseMigrations.test.ts` | Fresh and restarted database migration behavior. |
 | `integration/databaseTransactions.test.ts` | Audit rollback and request-scoped transaction reuse. |
+| `integration/libraryPlacementMovement.test.ts` | Four-document Library limits, explicit replacement, two-way movement, Search List and public projection. |
 | `integration/membershipLifecycleAtomicity.test.ts` | Approval/rejection/deactivation plus Audit/outbox atomicity. |
 | `integration/memberRecovery.test.ts` | Same-record recovery, Membership ID and application-answer retention, access safety and Audit. |
 | `integration/renewalConcurrency.test.ts` | Competing renewal transitions. |
